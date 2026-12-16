@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -94 1500 1100">
+<title>Baker street landmarks from Denver’s 2020 plan</title>
+<path d="M555 493L614 532H803" stroke="#fcf9ef" stroke-width="8" fill="none"/>
+<path d="M555 493L614 532H803" stroke="#34483f" stroke-width="2.7" fill="none"/>
+<circle cx="555" cy="493" r="6" fill="#34483f" stroke="#fcf9ef" stroke-width="2"/>
+<g text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" letter-spacing=".7" stroke="#faf8ef" stroke-width="8" stroke-linejoin="round" paint-order="stroke"><text transform="translate(1164 108) rotate(0)" font-size="26" fill="#3b4539">W 6th Ave</text><text transform="translate(1205 298) rotate(0)" font-size="26" fill="#3b4539">W 4th Ave</text><text transform="translate(1310 484) rotate(0)" font-size="26" fill="#3b4539">W 2nd Ave</text><text transform="translate(1215 543) rotate(0)" font-size="26" fill="#3b4539">W 1st Ave</text><text transform="translate(1232 649) rotate(0)" font-size="26" fill="#3b4539">Ellsworth Ave</text><text transform="translate(1240 967) rotate(0)" font-size="26" fill="#3b4539">Alameda Ave</text><text transform="translate(1344 780) rotate(-90)" font-size="26" fill="#3b4539">Broadway</text><text transform="translate(1192 779) rotate(-90)" font-size="26" fill="#3b4539">Bannock St</text><text transform="translate(838 788) rotate(-90)" font-size="26" fill="#3b4539">Santa Fe Dr</text><text transform="translate(939 705) rotate(-90)" font-size="23" fill="#3b4539">Galapago St</text><text transform="translate(426 203) rotate(-90)" font-size="23" fill="#3b4539">Quivas St</text><text transform="translate(548 211) rotate(-90)" font-size="23" fill="#3b4539">Osage St</text><text transform="translate(704 561) rotate(0)" font-size="24" fill="#3b4539">Rio Grande Blvd</text><text transform="translate(260 425) rotate(49)" font-size="30" fill="#225d70">South Platte River</text><text transform="translate(237 222) rotate(47)" font-size="27" fill="#3b4539">I-25</text></g>
+<g fill="#34483f" font-family="Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="middle">
+ <text x="1384" y="-48">N</text><path d="M1384 -40L1371 15L1384 5L1397 15Z"/>
+ <path d="M1384 -40V5L1397 15Z" fill="#a39168"/>
+ <rect x="7" y="897" width="278" height="84" fill="#faf8ef" fill-opacity=".95"/>
+ <text x="147" y="935">¼ mile</text>
+ <path d="M40 949V961H252.985V949" stroke="#34483f" stroke-width="4" fill="none"/>
+</g></svg>
