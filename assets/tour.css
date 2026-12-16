@@ -509,7 +509,7 @@ section:has(.theatre) {overflow:hidden}
 .docket .details .link {text-align:left;font-size:18px}
 
 /* Records and streets surrounding the rental years */
-.resale h2,.station h2,.broadway h2,.rooms h2 {font-size:62px;margin-bottom:25px}
+.resale h2,.station h2,.broadway h2,.corridor h2,.rooms h2 {font-size:62px;margin-bottom:25px}
 .resale p,.broadway p,.station p,.district p,.vacant p,.lawlor>div>p,.theatre p {font-size:27px}
 .theatre h2 {font-size:65px;margin-bottom:24px}
 .resale .scan img {max-height:475px}
@@ -570,6 +570,7 @@ section:has(.theatre) {overflow:hidden}
 .viewSwitch {display:flex;width:fit-content;border:1px solid var(--muted);padding:4px;gap:3px}
 .viewSwitch button {font:600 18px var(--sans);padding:11px 17px;color:var(--muted)}
 .viewSwitch [aria-pressed=true] {background:#34483f;color:#fff9ee}
+.dark .viewSwitch [aria-pressed=true] {background:var(--brick);color:#202c26}
 .viewSwitch button:hover {text-decoration:underline;text-underline-offset:4px}
 #profile {cursor:crosshair;touch-action:none;user-select:none}
 #profile svg {display:block;width:100%}
@@ -580,14 +581,14 @@ section:has(.theatre) {overflow:hidden}
 .yard p {font-size:26px;margin-top:20px}
 .lumber {position:absolute;left:69%;top:32%;transform:translate(-50%,-100%);background:#34483f;color:#fff9ee;font:600 18px var(--sans);padding:6px 10px}
 .lumber:after {content:"";position:absolute;left:50%;top:100%;height:24px;border-left:2px solid #34483f}
-:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.roomsRent,.tenure) aside {min-height:490px}
-:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.station,.neighbors,.roomsRent,.tenure) .viewSwitch {margin:0 auto 18px}
+:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.roomsRent,.tenure,.transit,.annex) aside {min-height:490px}
+:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.station,.neighbors,.roomsRent,.tenure,.transit,.annex) .viewSwitch {margin:0 auto 18px}
 .neighbors .scan img {max-height:290px}
-:is(.homestead,.byers,.hotel,.blood) figure:not([hidden]) {display:grid;grid-template-rows:408px auto;align-items:center}
-:is(.homestead,.byers,.hotel,.blood,.address,.alterations) figcaption {margin-top:12px}
+:is(.homestead,.byers,.hotel,.blood,.transit,.annex) figure:not([hidden]) {display:grid;grid-template-rows:408px auto;align-items:center}
+:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.transit,.annex) figcaption {margin-top:12px}
 .recovery div:first-of-type strong:after {width:35.33%}
 .recovery div+div strong:after {width:100%}
-:is(.homestead,.byers,.blood) .scan img {max-height:400px}
+:is(.homestead,.byers,.blood,.transit,.annex) .scan img {max-height:400px}
 .buying {font:20px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
 .buying>span {white-space:nowrap}
 .buying>span:first-child {font-size:17px;font-weight:bold;color:var(--muted)}
