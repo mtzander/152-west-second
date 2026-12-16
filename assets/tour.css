@@ -629,16 +629,13 @@ footer.buying:has(>span:nth-child(5))>span+span {padding-left:17px}
 .salePrices table {width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;margin-top:20px;font:23px var(--sans);font-variant-numeric:tabular-nums}
 .salePrices thead th {font:700 16px var(--sans);letter-spacing:1.6px;text-transform:uppercase;padding-bottom:10px;color:var(--muted);border-bottom:2px solid var(--rule)}
 .salePrices th:first-child {width:234px}
-.salePrices tr:not(.priceGap)>:nth-child(2) {text-align:right;width:177px;padding-right:46px}
+.salePrices tr>:nth-child(2) {text-align:right;width:177px;padding-right:46px}
 .salePrices tbody tr {border-bottom:1px solid #96a48d60;height:37px}
 .salePrices tbody th {font-weight:400;white-space:nowrap}
 .salePrices tbody tr:last-child {border-bottom:0}
-.salePrices tbody td:last-child:not([colspan]) {padding:0 150px 0 0;border-left:1px solid var(--rule);white-space:nowrap;font-weight:600}
+.salePrices tbody td:last-child {padding:0 150px 0 0;border-left:1px solid var(--rule);white-space:nowrap;font-weight:600}
 .priceBar {display:inline-block;height:20px;background:#476958;margin-right:14px;vertical-align:middle}
 .salePrices tbody tr:is(:first-child,:last-child) .priceBar {background:var(--brick)}
-.priceGap {background:#e9ede3;color:var(--muted);font:22px/1.2 var(--serif)}
-.priceGap th,.priceGap td {padding:7px 14px}
-.priceGap th {font:20px var(--sans)}
 .salePrices .cite {vertical-align:middle}
 .salePrices footer {font-size:16px}
 
@@ -656,9 +653,9 @@ dialog:has(.tourIndex) {width:min(94vw,1110px)}
 #panel .tourIndex+.hint {margin:15px 0 0}
 #eras {gap:clamp(6px,1.45vw,24px)}
 
-.borders .annals p,.sale89 .annals p {font-size:25px}
+.borders .annals p {font-size:25px}
 
-section:has(.obit) p,.sale89 p {font-size:27px}
+section:has(.obit) p {font-size:27px}
 
 .titleStops {border-block:4px double #51665b;padding-top:22px}
 .titleStops b {display:block;margin-bottom:22px}
