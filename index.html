@@ -10,14 +10,14 @@
 <body>
 <main aria-label="152 West 2nd Avenue">
 <div id="stage">
-<section class="dark front" data-title="152 West Second Avenue" data-era="0" data-date="Baker   /   Denver, Colorado" data-credit="Denver building permit 67, January 1890  ·  Sanborn insurance map, sheet 36  ·  Listing photographs">
+<section class="dark front" data-title="152 West Second Avenue" data-era="0" data-date="Baker   /   Denver, Colorado" data-credit="">
 <div class="pair opening">
 <div><h1><em>152</em> West Second Avenue</h1>
 <p data-ref="brantigan sanborn-1890">Built in 1890 in Denver’s Baker neighborhood</p>
+<p class="introNote">Many slides are interactive—click maps, photos, charts and source notes to explore.</p>
 </div>
-<figure data-ref="house brantigan" data-label="The house on West Second Avenue">
+<figure>
 <div class="house"></div>
-<figcaption>View from West Second Avenue</figcaption>
 </figure>
 </div>
 </section>
@@ -330,14 +330,18 @@
 </div>
 </section>
 
-<section class="founding outskirts" data-era="2" data-date="South of town   /   1870s–1880" data-credit="Baker Historic District nomination, section 8, pp. 2–3  ·  J. O. Patterson, Rocky Mountain News, April 23, 1880, p. 8  ·  U.S. township surveys, 1862">
+<section class="founding outskirts" data-era="2" data-date="South of town   /   1870s–1880" data-credit="Baker Historic District nomination, section 8, pp. 2–3  ·  J. O. Patterson, Rocky Mountain News, April 23, 1880, p. 8  ·  William G. Chamberlain, Cherry Creek floods, 1864 & 1878 (Denver Public Library, X-19143 & X-29351)">
 <div class="pair">
 <div><h2>Crossing Cherry Creek</h2>
 <p data-ref="nrhp-baker" data-page="14">In the early 1870s, South Side residents heading downtown on Broadway had to cross the bed of Cherry Creek. The alternative was a detour of several miles to the Larimer Street bridge.</p>
 <p data-ref="nrhp-baker" data-page="9">A plank bridge made the trip easier until a flood swept it away. Its replacement, built in 1878, could carry horse-drawn streetcars.</p>
 <p data-ref="news-1880-04-23 robinson-1887">In 1880, writing to the <i>Rocky Mountain News</i>, J. O. Patterson worried that flood reports were scaring buyers away from all of West Denver. He reminded readers that Broadway Terrace, where 152 stands, sat on a “broad and beautiful plateau.”</p>
 </div>
-<figure class="artifact" data-ref="survey-plat-1862 survey-plat-1862-north"><div data-scan="survey-plat-1862" data-detail="towns"></div><figcaption>The site of 152 lay just over two miles south of Denver’s first streets.<br>U.S. township surveys, 1862</figcaption></figure>
+<aside>
+<div class="viewSwitch" role="group" aria-label="Cherry Creek flood photographs"><button aria-pressed="true">1864 flood</button><button aria-pressed="false">1878 flood</button></div>
+<figure class="artifact" data-ref="dpl-x19143-cherry-creek"><div data-scan="dpl-x19143-cherry-creek" aria-label="A man standing on the eroded high bank of Cherry Creek in 1864 as floodwaters fill the wide channel past frame buildings along Blake Street"></div><figcaption>Cherry Creek flooding Blake Street · 1864<br>William G. Chamberlain · Denver Public Library, X-19143</figcaption></figure>
+<figure class="artifact" data-ref="dpl-x29351-cherry-creek" hidden><div data-scan="dpl-x29351-cherry-creek" aria-label="Floodwaters filling Cherry Creek on May 22, 1878, looking upstream from Blake Street past timber retaining pilings toward a washed-out wooden bridge and onlookers gathered along the far bank"></div><figcaption>Flood in Cherry Creek, looking upstream from Blake Street · May 22, 1878<br>William G. Chamberlain · Denver Public Library, X-29351</figcaption></figure>
+</aside>
 </div>
 </section>
 
@@ -1028,7 +1032,7 @@
 <div><h2>Tracing the title</h2>
 <p>Each deed names a seller and a buyer. Together the deeds, wills and foreclosure records trace the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Chain_of_title">chain of title</a> for 152 back to John Dailey’s patent.</p>
 <p>The chart begins with the land before Dailey’s claim. Arrows branch where people shared ownership. Select a name for the owner’s story or a deed to read the document.</p>
-<button class="link" data-graph="0">Open the chart from the beginning →</button>
+<button class="cta" data-graph="0">Open the chain of title →</button>
 </div>
 <aside class="titleStops"><b>Jump to a moment in the chart</b>
 <button data-graph="2"><time>1865</time>Dailey receives 160 acres</button>
@@ -1047,11 +1051,11 @@
 <button id="contents" aria-label="Contents" title="Contents (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 <div id="eras"></div>
 <button id="compare">Maps</button>
-<button id="tree">Title graph</button>
+<button id="tree">Chain of title</button>
 <button id="sources" title="Search all sources">Sources</button>
-<button id="back" title="Previous slide (←)" aria-label="Previous slide">←</button>
+<button id="back" title="Previous slide (←)" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
 <output id="counter" aria-live="polite"></output>
-<button id="forward" title="Next slide (→)" aria-label="Next slide">→</button>
+<button id="forward" title="Next slide (→)" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 <button id="full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
 </nav>
 <dialog aria-labelledby="panelTitle">
