@@ -129,11 +129,14 @@ dialog.expanded {width:100vw;height:100dvh;max-width:none;max-height:none}
   section:last-child {break-after:auto}
   nav,dialog,button {display:none!important}
   body.night {--ink:#302834;--muted:#475546;--paper:#faf8ef;--brick:#8c2850;--rule:#96a48d}
+  section a:not(.link) {text-decoration:none}
 }
 /* Archive plates and marginal references */
 .cite {display:inline-block;margin:0 0 0 7px;padding:2px 1px;vertical-align:super;font:600 14px/1 var(--sans);letter-spacing:0;color:var(--brick);border-radius:3px;white-space:nowrap;text-indent:0}
 .cite button:hover,.cite button:focus-visible,.refrow[aria-current] span,.refrow:hover span {background:var(--brick);color:var(--paper)}
 .link,.below button {display:block;margin-top:24px;color:var(--brick);font:600 19px var(--sans);text-decoration:underline;text-underline-offset:5px}
+section a:not(.link) {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+section a:not(.link):is(:hover,:focus-visible) {color:var(--brick);text-decoration-color:currentColor}
 .opening figure {align-self:center}
 .opening figure figcaption {font-size:16px}
 .opening .house {height:549px}
