@@ -741,10 +741,21 @@ function prepareSlide(slide){
   const plat=slide.querySelector('#plat');
   if(plat){
     const overview=new Image();
-    overview.src=mapAsset('plat','1873');
-    overview.alt='Fifteen blocks in Broadway Terrace. Block 14 is the center block along West First.';
+    overview.src='assets/archive/plat-1873.webp';
+    overview.alt='Original 1873 Broadway Terrace plat. Block 14 is the center block along West First.';
     plat.append(overview);
     pin(plat,570/1530,2399/2760);
+    if(slide.querySelector('.viewSwitch')){
+      const cap=plat.nextElementSibling;
+      const captions=[
+        'Broadway Terrace plat, July 26, 1873 (Book 1, p. 46)<br>Aligned to the modern street grid',
+        '1873 Broadway Terrace diagram · Modern street names<br>Northern tract unlotted until later replats'
+      ];
+      switchViews(slide,i=>{
+        overview.src=i?'assets/archive/plat-1873.svg':'assets/archive/plat-1873.webp';
+        if(cap)cap.innerHTML=captions[i];
+      });
+    }
   }
   if(slide.querySelector('#swipe'))compareMap($('#swipe'),{...mapState});
   if(slide.querySelector('#rowmap'))compareMap($('#rowmap'),{...blockState});
@@ -792,8 +803,7 @@ addEventListener('beforeprint',preparePrint);
 
 
 function mapAsset(mode,year){
-  const file=mode+'-'+year+(year==='1873'?'.svg':'.webp');
-  return 'assets/archive/'+file;
+  return 'assets/archive/'+mode+'-'+year+'.webp';
 }
 // Both sides use the same fixed ground frame. The divider only clips
 // the upper layer. Archive photos and full sheets stay in the reader.
@@ -842,7 +852,8 @@ function compareMap(root,state,large=false){
     const [value,name,source,index]=selected[left?0:1];
     const mosaic=value==='1890' && !block;
     const pair=value==='robinson' && !block;
-    const id=value==='1873'?'plat-1873-broadway-terrace robinson-1887 grantor-index-d wd-1889-dailey-pike wd-1890-12b':mosaic?'dpl-time-travelers':pair?'robinson-1887 robinson-1887-south':source;
+    const pair1873=value==='1873' && !block;
+    const id=pair1873?'plat-1873-broadway-terrace plat-1882-alkire':value==='1873'?'plat-1873-broadway-terrace':mosaic?'dpl-time-travelers':pair?'robinson-1887 robinson-1887-south':source;
     const page=value==='2026' && block?1:mosaic?0:index;
     const heading=document.createElement('b');
     heading.textContent=label;
@@ -881,7 +892,7 @@ function compareMap(root,state,large=false){
   const below=root.querySelector('.below'),note=document.createElement('span');
   const info=[];
   const has=year=>selected.some(item=>item[0]===year);
-  if(has('1873'))info.push('1873 Broadway Terrace plat (Book 1, p. 46) aligned to the modern street grid.');
+  if(has('1873'))info.push(block?'1873 Broadway Terrace plat (Book 1, p. 46).':'1873 Broadway Terrace plat north of West First; 1882 Alkire Bro’s Addition to the south.');
   if(has('robinson')&&!block)info.push('Robinson’s plates 30 and 31 meet at Lake Avenue, now West First.');
   if(has('1929'))info.push('The 1929 Sanborn includes changes through 1954.');
   if(!info.length && (has('1890')||has('1903')))info.push('On Sanborn maps, pink means brick and yellow means wood.');
