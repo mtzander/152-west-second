@@ -842,7 +842,7 @@ function compareMap(root,state,large=false){
     const [value,name,source,index]=selected[left?0:1];
     const mosaic=value==='1890' && !block;
     const pair=value==='robinson' && !block;
-    const id=value==='1873'?'robinson-1887 grantor-index-d wd-1889-dailey-pike wd-1890-12b':mosaic?'dpl-time-travelers':pair?'robinson-1887 robinson-1887-south':source;
+    const id=value==='1873'?'plat-1873-broadway-terrace robinson-1887 grantor-index-d wd-1889-dailey-pike wd-1890-12b':mosaic?'dpl-time-travelers':pair?'robinson-1887 robinson-1887-south':source;
     const page=value==='2026' && block?1:mosaic?0:index;
     const heading=document.createElement('b');
     heading.textContent=label;
@@ -881,7 +881,7 @@ function compareMap(root,state,large=false){
   const below=root.querySelector('.below'),note=document.createElement('span');
   const info=[];
   const has=year=>selected.some(item=>item[0]===year);
-  if(has('1873'))info.push('1873 layout reconstructed from Robinson’s atlas and deeds. Lot lines are approximate.');
+  if(has('1873'))info.push('1873 Broadway Terrace plat (Book 1, p. 46) aligned to the modern street grid.');
   if(has('robinson')&&!block)info.push('Robinson’s plates 30 and 31 meet at Lake Avenue, now West First.');
   if(has('1929'))info.push('The 1929 Sanborn includes changes through 1954.');
   if(!info.length && (has('1890')||has('1903')))info.push('On Sanborn maps, pink means brick and yellow means wood.');
