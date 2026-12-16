@@ -715,12 +715,21 @@ function prepareSlide(slide){
       lake.append(img);
       return img;
     };
-    layer('archer-streets.webp','Baker in Denver’s 2020 plan, with the South Platte west of I-25.').className='streetBase';
-    layer('archer-labels.svg','West Second runs west from Bannock toward Santa Fe Drive.').className='streetLabels';
+    const streets=layer('archer-streets.webp','Baker in Denver’s 2020 plan, with the South Platte west of I-25.');
+    streets.className='streetBase';
+    const labels=layer('archer-labels.svg','West Second runs west from Bannock toward Santa Fe Drive.');
+    labels.className='streetLabels';
     const water=layer('archer-water.svg','Lake Avenue was today’s West First. Lake Archer stretched north from Ellsworth past Sixth Avenue, with an island near Fourth. The Merchants’ Mill Ditch passed east of the lake.');
+    const clason=layer('archer-clason.webp','Clason’s 1917 Guide Map of Denver registered to the same bounds, showing Lake Archer along the South Platte west of Baker and West Second Avenue.');
+    clason.hidden=true;
     pin(lake,1228/1500,580/1100);
-    const figs=[...slide.querySelectorAll('.pair>figure')];
-    switchViews(slide,i=>figs.forEach((f,j)=>f.hidden=i!==j));
+    const caption=lake.nextElementSibling.firstChild;
+    const original=caption.textContent;
+    switchViews(slide,i=>{
+      streets.hidden=labels.hidden=water.hidden=i!==0;
+      clason.hidden=i!==1;
+      caption.textContent=i===0 ? original : 'Clason’s Guide Map of Denver, 1917 · Same bounds, Lake Archer along the South Platte';
+    });
   }
   const rails=slide.querySelector('#railLinks');
   if(rails){
