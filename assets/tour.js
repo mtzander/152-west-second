@@ -719,12 +719,8 @@ function prepareSlide(slide){
     layer('archer-labels.svg','West Second runs west from Bannock toward Santa Fe Drive.').className='streetLabels';
     const water=layer('archer-water.svg','Lake Avenue was today’s West First. Lake Archer stretched north from Ellsworth past Sixth Avenue, with an island near Fourth. The Merchants’ Mill Ditch passed east of the lake.');
     pin(lake,1228/1500,580/1100);
-    const caption=lake.nextElementSibling.firstChild;
-    const original=caption.textContent;
-    switchViews(slide,i=>{
-      water.hidden=i!==0;
-      caption.textContent=i===0 ? original : 'Baker’s streets and the South Platte · Denver’s 2020 map';
-    });
+    const figs=[...slide.querySelectorAll('.pair>figure')];
+    switchViews(slide,i=>figs.forEach((f,j)=>f.hidden=i!==j));
   }
   const rails=slide.querySelector('#railLinks');
   if(rails){
