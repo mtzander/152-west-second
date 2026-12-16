@@ -6,8 +6,8 @@ const chapters = [
   ['Land','Cheyenne and Arapaho homeland, the land claim and railroads'],
   ['Broadway','The subdivision, farms and streetcars'],
   ['Building','The six houses, first sales and foreclosure'],
-  ['Residents','Tenants, families and landlords at 152'],
-  ['Neighborhood','Housing in Baker, South Broadway and preservation'],
+  ['Residents','Tenants, families and landlords from 1891 to 1950'],
+  ['Baker','Postwar rentals, South Broadway and historic preservation'],
   ['Today','Renovations, sale prices and the house today']
 ];
 const eras = chapters.map(([name])=>name);
@@ -695,7 +695,7 @@ function landscape(slide){
   }
   slide.querySelectorAll('aside').forEach(aside=>{
     if(aside.querySelector('.viewSwitch')){
-      switchViews(aside,i=>aside.querySelectorAll('figure').forEach((f,j)=>f.hidden=i!==j));
+      switchViews(aside,i=>aside.querySelectorAll(':scope > :not(.viewSwitch)').forEach((el,j)=>el.hidden=i!==j));
     }
   });
 }
