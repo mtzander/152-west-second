@@ -10,7 +10,6 @@ const chapters = [
   ['Baker','Postwar rentals, South Broadway and historic preservation'],
   ['Today','Renovations, sale prices and the house today']
 ];
-const eras = chapters.map(([name])=>name);
 const sources = new Map();
 const dialog = $('dialog'), panel = $('#panel');
 let current = 0;
@@ -1064,24 +1063,11 @@ slides.forEach((slide,n)=>{
   }else foot.innerHTML='<span>'+slide.dataset.credit+'</span>';
   slide.prepend(head);slide.append(foot);
 });
-eras.forEach((name,i)=>{
-  const n=slides.findIndex(slide=>Number(slide.dataset.era)===i);
-  const jump=action(name,()=>show(n));
-  jump.title=chapters[i].join(' · ');
-  $('#eras').append(jump);
-});
-function syncEraBar(){
-  const erasEl=$('#eras'),active=erasEl.querySelector('button[aria-current]');
-  if(!active)return;
-  erasEl.style.setProperty('--era-x',active.offsetLeft+'px');
-  erasEl.style.setProperty('--era-w',active.offsetWidth+'px');
-}
 function fit(){
   const scale=Math.min(innerWidth/1440,$('main').clientHeight/810);
   $('#stage').style.transform='scale('+scale+')';
   $('#stage').style.width=1440*scale+'px';
   $('#stage').style.height=810*scale+'px';
-  syncEraBar();
 }
 function show(n){
   current=Math.min(slides.length-1,Math.max(0,n));
@@ -1089,11 +1075,6 @@ function show(n){
   const slide=slides[current];
   prepareSlide(slide);
   document.body.classList.toggle('night',slide.classList.contains('dark'));
-  document.querySelectorAll('#eras button').forEach((btn,i)=>{
-    if(i===Number(slide.dataset.era)) btn.setAttribute('aria-current','step');
-    else btn.removeAttribute('aria-current');
-  });
-  syncEraBar();
   $('#counter').textContent=pad(current+1)+' / '+slides.length;
   $('#back').disabled=current===0;
   $('#forward').disabled=current===slides.length-1;
@@ -1124,7 +1105,6 @@ addEventListener('keydown',e=>{
 addEventListener('hashchange',fromHash);
 addEventListener('resize',fit);
 fromHash();fit();
-requestAnimationFrame(()=>$('#eras').classList.add('ready'));
 if(new URLSearchParams(location.search).get('view')==='maps')explore();
 
 // A schematic cable car and the route south from downtown.
