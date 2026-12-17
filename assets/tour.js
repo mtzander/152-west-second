@@ -513,9 +513,17 @@ function bibliography(all=false){
   panel.append(action(all?'← This slide':'Search all '+sources.size+' sources',()=>bibliography(!all),'action'));
   const list=document.createElement('div');
   function entry(token,page=0){
+    const id=idOf(token),count=files[id]?.length,url=sources.get(id).url;
+    if(!count&&!records.has(id)){
+      // Nothing to open beyond the citation itself: show it, with a link out.
+      const d=document.createElement('div');
+      d.className='source';d.innerHTML=citeText(token);
+      if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+        a.innerHTML='<span>Original source →</span>';d.append(a);}
+      return d;
+    }
     const b=action('',()=>read(token,0,page),'source');
-    const id=idOf(token),count=files[id]?.length;
-    b.innerHTML=citeText(token)+`<span>${count?count+(count===1?' image':' images'):records.has(id)?'Record':'Citation'} →</span>`;
+    b.innerHTML=citeText(token)+`<span>${count?count+(count===1?' image':' images'):'Record'} →</span>`;
     return b;
   }
   if(all){
@@ -531,7 +539,7 @@ function bibliography(all=false){
     const scope=document.createElement('select');
     scope.setAttribute('aria-label','Where sources appear');
     scope.add(new Option('All sources',''));
-    scope.add(new Option('Tour slides','slides'));
+    scope.add(new Option('Slides','slides'));
     scope.add(new Option('Maps','maps'));
     const uses={slides:new Set(),maps:new Set(atlas.map(item=>item[2]))};
     uses.maps.add('robinson-1887-south');
@@ -565,7 +573,7 @@ function bibliography(all=false){
         if(!spots)return item;
         const wrap=document.createElement('div'),links=document.createElement('div');
         links.className='sourceJumps';
-        links.append('In the tour');
+        links.append('In the slides');
         for(const n of spots.keys()){
           const b=action(pad(n+1),()=>{dialog.close();show(n)});
           b.title=slides[n].dataset.name;
