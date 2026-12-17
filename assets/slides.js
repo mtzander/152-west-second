@@ -1030,12 +1030,12 @@ function priceBand(host,pairs){
 }
 function contents(){
   openPanel('Contents');
-  panel.innerHTML=`<div class="tourIndex">
+  panel.innerHTML=`<div class="slideIndex">
     <div><input type="search" aria-label="Search slides" placeholder="Find a name, year or topic">
       <div class="chapters"></div></div>
     <div class="results"></div></div>
     <p class="hint">Use ← and → to move, C for contents, S for sources, M for maps, O for title and F for full screen.</p>`;
-  const field=$('.tourIndex input'), results=$('.tourIndex .results'), buttons=$('.chapters');
+  const field=$('.slideIndex input'), results=$('.slideIndex .results'), buttons=$('.chapters');
   const rows=slides.map((slide,n)=>{
     const {era,name,date}=slide.dataset;
     const button=action('',()=>{dialog.close();show(n)},'jump');

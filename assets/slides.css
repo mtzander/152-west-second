@@ -651,18 +651,18 @@ footer.buying:has(>span:nth-child(5))>span+span {padding-left:17px}
 .salePrices .cite {vertical-align:middle}
 .salePrices footer {font-size:16px}
 
-/* Keep the chapter list in view while browsing or searching the tour. */
-dialog:has(.tourIndex) {width:min(94vw,1110px)}
-.tourIndex {display:grid;grid-template-columns:34% 1fr;gap:26px}
-.tourIndex .results,.tourIndex>div:first-child {height:min(640px,65vh);overflow:auto;overscroll-behavior:contain}
-.tourIndex>div:first-child {display:flex;flex-direction:column}
+/* Keep the chapter list in view while browsing or searching the slides. */
+dialog:has(.slideIndex) {width:min(94vw,1110px)}
+.slideIndex {display:grid;grid-template-columns:34% 1fr;gap:26px}
+.slideIndex .results,.slideIndex>div:first-child {height:min(640px,65vh);overflow:auto;overscroll-behavior:contain}
+.slideIndex>div:first-child {display:flex;flex-direction:column}
 .chapters {margin-top:12px;display:grid;flex:1;grid-template-rows:repeat(7,1fr)}
 .chapters button {font:600 23px/1.05 Cormorant,serif;text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .chapters button[aria-pressed=true] {background:#34483f;color:#fbf6eb}
 .chapters button span {display:block;font:14px/1.3 var(--sans);margin-top:4px}
 #panel .results .jump {width:100%;grid-template-columns:30px 1fr auto;font-size:21px;padding:12px 6px}
 .results .jump[aria-current] {background:#efe6dc}
-#panel .tourIndex+.hint {margin:15px 0 0}
+#panel .slideIndex+.hint {margin:15px 0 0}
 
 .borders .annals p {font-size:25px}
 
