@@ -342,6 +342,12 @@ async function withSources(container,resume){
 }
 const reader=$('#reader');
 const idOf=token=>token.split('@')[0];
+// A token such as "nrhp-baker@19" opens PDF page 19 when the reader holds it.
+const locPage=(token,fallback=0)=>{
+  const [id,loc]=token.split('@'),n=parseInt(loc);
+  const k=loc?(files[id]||[]).findIndex(f=>f.page===n):-1;
+  return k>=0?k:fallback;
+};
 function setImage(img,key,index=0,preview){
   img.alt=titles[key];
   img.onerror=()=>{img.alt='Could not load '+titles[key]+'.'};
@@ -444,7 +450,7 @@ function read(tokens,first=0,start=0){
     if(refs.length>1){
       list.innerHTML='<b>Other sources for this passage</b>';
       refs.forEach((t,j)=>{
-        if(n!==j)list.append(sourceButton(idOf(t),()=>select(j,j===0?start:0)));
+        if(n!==j)list.append(sourceButton(idOf(t),()=>select(j,j===0?start:locPage(t))));
       });
     }
     $('.annotation').scrollTop=0;
@@ -498,7 +504,7 @@ function read(tokens,first=0,start=0){
     }
     view.scrollTop=view.scrollLeft=0;
   }
-  select(first,first===0?start:0);
+  select(first,first===0?start:locPage(refs[first]));
 }
 reader.onclose=()=>{if(!reader.open)reader.replaceChildren()};
 function bibliography(all=false){
@@ -532,11 +538,11 @@ function bibliography(all=false){
     const locations=new Map();
     slides.forEach((slide,n)=>{
       slide.querySelectorAll('[data-ref],[data-story]').forEach(el=>{
-        const ids=(el.dataset.ref||el.dataset.story).split(/\s+/).map(idOf);
+        const toks=(el.dataset.ref||el.dataset.story).split(/\s+/),ids=toks.map(idOf);
         ids.forEach((id,i)=>{
           uses.slides.add(id);
           if(!locations.has(id))locations.set(id,new Map());
-          if(!locations.get(id).has(n))locations.get(id).set(n,i?0:+el.dataset.page||0);
+          if(!locations.get(id).has(n))locations.get(id).set(n,i?locPage(toks[i]):+el.dataset.page||locPage(toks[i]));
         });
       });
     });
@@ -577,7 +583,7 @@ function bibliography(all=false){
       const title=document.createElement('p');
       title.className='excerpted';
       title.textContent=claim.dataset.label;
-      list.append(title,...claim.dataset.ref.split(/\s+/).map((t,i)=>entry(t,i?0:+claim.dataset.page||0)));
+      list.append(title,...claim.dataset.ref.split(/\s+/).map((t,i)=>entry(t,i?locPage(t):+claim.dataset.page||locPage(t))));
     });
   }
 }
@@ -609,7 +615,7 @@ function attachClaims(root){
       node.querySelector('figcaption,small:last-child,.directory>b') ||
       node.querySelector('p:last-child, small, b') || node;
     node.dataset.label ||= node.textContent.trim().replace(/\s+/g,' ');
-    flag(anchor,node.dataset.ref,+node.dataset.page||0);
+    flag(anchor,node.dataset.ref,+node.dataset.page||locPage(node.dataset.ref.trim().split(/\s+/)[0]));
   });
 }
 // The instrument follows every grid sample. Keep both axes linear and apply
