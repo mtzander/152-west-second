@@ -515,10 +515,10 @@ section:has(.theatre) {overflow:hidden}
 /* Records and streets surrounding the rental years */
 .resale h2,.station h2,.broadway h2,.corridor h2,.rooms h2 {font-size:62px;margin-bottom:25px}
 .resale p,.broadway p,.station p,.district p,.vacant p,.lawlor>div>p,.theatre p {font-size:27px}
-.corridor h2 {margin-bottom:16px}
-.corridor p {font-size:25px}
-.tenure .pair>div>p,.wigman .pair>div>p {font-size:26px}
-.wigman h2 {margin-bottom:10px}
+.corridor .pair {grid-template-columns:1.25fr 1fr}
+.tenure .pair {grid-template-columns:1.1fr 1fr}
+.tenure .shares {padding-block:14px}
+.wigman .pair {grid-template-columns:1.12fr 1fr}
 .roomsRent .ads {padding-top:16px}
 .roomsRent .ads>div {padding-block:11px}
 .theatre h2 {font-size:65px;margin-bottom:24px}
@@ -681,10 +681,10 @@ body.night .titleGuide .cta:hover {background:#f6deb0;color:#202c26}
 .financing .scan img {width:100%;max-height:440px}
 .financing figcaption {line-height:1.4}
 
-.archer .pair {grid-template-columns:480px 1fr;gap:42px}
+.archer .pair {grid-template-columns:560px 1fr;gap:42px}
 .archer h2 {font-size:57px;margin-bottom:18px}
-.archer p {font-size:25px;line-height:1.24}
-.archer p+p {margin-top:12px}
+.archer p {font-size:26px;line-height:1.26}
+.archer p+p {margin-top:16px}
 .archer .viewSwitch {margin-top:21px}
 #lakeMap {position:relative;aspect-ratio:15/11;background:#f1eddc;outline:1px solid #859078;outline-offset:4px;overflow:hidden}
 #lakeMap img {position:absolute;width:100%;height:100%;left:0;top:0}
