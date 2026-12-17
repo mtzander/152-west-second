@@ -13,7 +13,7 @@ button {background:none;border:0;font:inherit;cursor:pointer;padding:0}
 button:disabled {cursor:default;opacity:.32}
 button:hover:not(:disabled),a:hover {color:var(--brick)}
 :focus-visible {outline:3px solid var(--brick);outline-offset:3px}
-main {height:calc(100dvh - var(--bar));display:grid;place-items:center;overflow:hidden}
+main {position:relative;height:calc(100dvh - var(--bar));display:grid;place-items:center;overflow:hidden}
 #stage {position:relative;width:1440px;height:810px;transform-origin:top left}
 section {display:none;position:absolute;top:0;left:0;width:1440px;height:810px;padding:41px 78px 26px;background:var(--paper);color:var(--ink)}
 section.active {display:grid;grid-template-rows:49px minmax(0,1fr) 48px}
@@ -256,7 +256,8 @@ header {position:relative;border-bottom:3px double var(--rule)}
 header b,header span {font:600 19px Cormorant,Georgia,serif;letter-spacing:2px}
 header svg {width:106px;position:absolute;left:50%;top:-10px;transform:translateX(-50%);color:var(--brick)}
 footer {font-size:17px}
-section:not(.dark):before {content:"";position:absolute;inset:0 0 auto;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}
+@media screen{body:not(.night) main:before {content:"";position:absolute;inset:0 0 auto;z-index:1;pointer-events:none;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}}
+@media print{section:not(.dark):before {content:"";position:absolute;inset:0 0 auto;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}}
 nav {background:#312633;color:#fff9ee;--muted:#e1e7d8;--brick:#f3cb8a;--rule:#47333b}
 .front,.sewing {--paper:#461e35;--muted:#e9dcca;--rule:#a37577;--brick:#efce96}
 body:has(.front.active,.sewing.active) {background:#461e35}
