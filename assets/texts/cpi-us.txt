@@ -1,9 +1,0 @@
-How the tour compares prices
-
-Each comparison uses the year printed beside the original amount. The figure after ≈ gives the estimated buying power in August 2026. The length of time stays the same. A week’s rent still covers one week.
-
-For 1913 onward, divide the August 2026 index (334.980) by the average for the historical year. Multiply the original price by that ratio and round the result. For example, the 1938 index was 14.1. A room rental of $4.50 a week comes to about $107 a week.
-
-Earlier estimates use the Minneapolis Fed table through 2024, then the same calculation from the 2024 annual average (313.689) to August 2026. Both series use their own 2024 value so their different scales cancel out.
-
-U.S. city average, all items, without seasonal adjustment. Data via the cpi 2.1.0 archive.

@@ -1,9 +1,0 @@
-What could the same money buy?
-
-The comparisons use average U.S. prices for everyday goods and services. They tell you how far money went. The value of this particular house depends on the local housing market.
-
-For years before 1913, economists reconstructed living costs from historical prices. The Minneapolis Fed combines work by Ethel Hoover and Albert Rees with the later federal price index. The earlier amounts are rough estimates.
-
-The index was 27 in 1890 and 944.9 in 2024, on a scale where 1967 equals 100. So $6,000 in 1890 bought about as much as $210,000 in 2024. Updating that figure to August 2026 with the Bureau of Labor Statistics index gives about $224,000.
-
-Historical table via rOpenSci’s historydata collection.
