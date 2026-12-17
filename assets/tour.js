@@ -719,7 +719,7 @@ function prepareSlide(slide){
     const labels=layer('archer-labels.svg','West Second runs west from Bannock toward Santa Fe Drive.');
     labels.className='streetLabels';
     const water=layer('archer-water.svg','Lake Avenue was today’s West First. Lake Archer stretched north from Ellsworth past Sixth Avenue, with an island near Fourth. The Merchants’ Mill Ditch passed east of the lake.');
-    const clason=layer('archer-clason.webp','Clason’s 1917 Guide Map of Denver registered to the same bounds, showing Lake Archer along the South Platte west of Baker and West Second Avenue.');
+    const clason=layer('archer-clason.webp','Clason’s 1917 Guide Map of Denver, showing Lake Archer along the South Platte west of Baker and West Second Avenue.');
     clason.hidden=true;
     pin(lake,1228/1500,580/1100);
     const caption=lake.nextElementSibling.firstChild;
@@ -727,7 +727,7 @@ function prepareSlide(slide){
     switchViews(slide,i=>{
       streets.hidden=labels.hidden=water.hidden=i!==0;
       clason.hidden=i!==1;
-      caption.textContent=i===0 ? original : 'Clason’s Guide Map of Denver, 1917 · Same bounds, Lake Archer along the South Platte';
+      caption.textContent=i===0 ? original : 'Clason’s Guide Map of Denver, 1917 · Lake Archer along the South Platte';
     });
   }
   const rails=slide.querySelector('#railLinks');
@@ -747,7 +747,7 @@ function prepareSlide(slide){
     if(slide.querySelector('.viewSwitch')){
       const cap=plat.nextElementSibling;
       const captions=[
-        'Broadway Terrace plat, July 26, 1873 (Book 1, p. 46)<br>Aligned to the modern street grid',
+        'Broadway Terrace plat, July 26, 1873 (Book 1, p. 46)',
         '1873 Broadway Terrace diagram · Modern street names<br>Northern tract unlotted until later replats'
       ];
       switchViews(slide,i=>{
@@ -909,7 +909,7 @@ $('#compare').onclick=()=>explore();
 // Positions measured on sheet 36 in the same 896 × 724 crop as the aerial.
 function sanbornRow(){
   const edges=[78,232,350,468,588,706,818], houses=[93,246,360,479,599,718];
-  return `<svg viewBox="0 0 896 724" role="img" aria-label="Tracing of the six brick dwellings with wooden porches. The lot at 152 is outlined in burgundy.">
+  return `<svg viewBox="0 0 896 724" role="img" aria-label="The six brick dwellings with wooden porches on the 1890 Sanborn map. The lot at 152 is outlined in burgundy.">
     <rect width="896" height="724" fill="#f8f6ed"/>
     <g stroke="#413c36" stroke-width="2.6" fill="none">
       <path d="M78 97H818L817 692H79Z" stroke-width="4"/>
@@ -935,7 +935,7 @@ function sanbornRow(){
 }
 document.querySelectorAll('.atlas').forEach(fig=>{
   const y=fig.dataset.map;
-  const caption=y==='1890'?'Traced from Sanborn sheet 36, 1890':'Aerial photograph, 2026';
+  const caption=y==='1890'?'Sanborn map, sheet 36, 1890':'Aerial photograph, 2026';
   const detail=y==='1890'?sanbornRow():`<img alt="${caption} · Six houses on West Second Avenue, with the lot of 152 outlined">`;
   fig.innerHTML=`<div class="lotMat"><div class="lotDetail">${detail}</div></div><figcaption><span>${caption}</span></figcaption>`;
   fig.lastChild.append(action('Compare years →',()=>explore(y)));

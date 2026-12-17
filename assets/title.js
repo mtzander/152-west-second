@@ -7,9 +7,9 @@ const instruments=[
   ['federal','Treaty of Fort Wise','Federal claim to the land'],
   ['federal','Patent · 160 acres','Warrant 100563  ·  MW-0233-113'],
   ['context','Subdivision · northern 80 acres','Index D  ·  Map p. 46'],
-  ['context','Both signed a trust deed','85 / 184  ·  recited in release 173 / 531'],
+  ['context','Both signed a trust deed','85 / 184  ·  released 1882, 173 / 531'],
   ['deed','Warranty deed · $7,000','472 / 311  ·  John signed alone'],
-  ['deed','Sale · $10,500','595 / 467  ·  index and press'],
+  ['deed','Sale · $10,500','595 / 467'],
   ['deed','Fairnie conveys his share · $13,000','667 / 572  ·  both strips, subject to loans'],
   ['deed','Separate warranty deeds','667 / 573–574'],
   ['court','Trustee’s deed · $2,100','1075 / 203  ·  E. H. Webb, successor trustee'],
@@ -20,7 +20,7 @@ const instruments=[
   ['deed','Warranty deed · $10 stated','4347 / 626  ·  Mary signed individually'],
   ['quit','Quitclaim to the company','4488 / 192'],
   ['deed','Joint tenancy · $1,000 loan assumed','4789 / 330'],
-  ['deed','Sale recorded in index and ledger','5330 / 49'],
+  ['deed','Sale to Howard Knox','5330 / 49'],
   ['deed','Warranty deed · joint tenancy','5643 / 81  ·  Howard signed alone'],
   ['deed','Warranty deed · joint tenancy','6022 / 417'],
   ['deed','Deed to the two couples','6458 / 302  ·  four joint tenants'],
@@ -39,7 +39,7 @@ const instruments=[
 const descriptions={
   0:['Homeland recognized in 1851'],1:['Treaty of Fort Wise','Assigned the land warrant'],
   2:['Printer and publisher'],3:['Broadway Terrace · Block 14'],
-  4:['Mortgagor','Co-signer · interest uncertain'],5:['Lots 1, 2 and part of 3'],
+  4:['Mortgagor','Co-signer'],5:['Lots 1, 2 and part of 3'],
   6:['Co-owner','Carpenter and builder'],7:['Nos. 156 and 152'],
   8:['No. 152 · 30 × 144 ft','No. 156 · corner property'],9:['High bidder · August 4'],
   10:['Auction purchaser','Wife and co-grantor'],11:['Intermediary'],12:['Landlord'],
@@ -172,13 +172,13 @@ function drawGraph(target,start,end,onPick){
 // One group per entry in chain.yaml. Related parties terminate on their own
 // branch unless they contribute an interest to a subsequent instrument.
 const notes=[
-  ['Homeland','The 1851 treaty recognized this territory as Cheyenne and Arapaho homeland. The first two entries explain the federal claim to land here.','fort-laramie-1851'],
+  ['Homeland','The 1851 treaty recognized this territory as Cheyenne and Arapaho homeland.','fort-laramie-1851'],
   ['Fort Wise treaty','A group of Cheyenne and Arapaho leaders signed the treaty. The United States claimed the land beneath the future house. Pineda separately assigned Dailey the right to locate a warrant for 160 acres.','fort-wise-1861 nps-sand-overview patent-1865'],
   ['Federal patent','Dailey used Pedro Pineda’s warrant to claim 160 acres in 1864. In 1865 the government gave him ownership of the four parcels.','tract-book'],
   ['Subdivision plat','Dailey filed a map of Broadway Terrace with the county. It divided the northern 80 acres of his grant into streets, blocks and lots.','robinson-1887'],
-  ['Mortgage evidence','The 1882 release names Helen and John on the 1876 trust deed. Both signed the loan papers.'],
+  ['Trust deed','Helen and John Dailey both signed an 1876 trust deed on the land. It was released in 1882.'],
   ['Warranty deed','John alone conveyed Lots 1 and 2 and the north 44 feet of Lot 3. Dan Pike paid him $7,000.','news-1889-02-21'],
-  ['Indexed sale','The grantee index and newspaper document the $10,500 purchase. The builders mortgaged the No. 152 strip to secure $3,000.','grantee-index-f-1890 news-1890-03-27 brantigan'],
+  ['Sale','Abram Fairnie and Price Johnson bought the lots from Dan Pike for $10,500. The builders mortgaged the No. 152 strip to secure $3,000.','grantee-index-f-1890 news-1890-03-27 brantigan'],
   ['Warranty deed','Fairnie conveyed his interest in both strips to his co-owner Johnson for $13,000, subject to the existing loans.'],
   ['Two separate deeds','Sarah bought the corner house. Charles bought the house next door for $6,000 and took over its $3,000 loan. The chart follows his house, 152.','news-1890-12-19'],
   ['Trustee’s deed','After default, successor trustee E. H. Webb auctioned No. 152 on August 4. John Hicks bid $2,100. The deed was recorded in September.','news-1896-07-03 dot-1890'],
@@ -189,7 +189,7 @@ const notes=[
   ['Warranty deed','Settle lent Mary $2,000 in 1926. He became the owner in February 1930. The deed states $10 without giving a full sale price. The mortgage stayed with the house, and the Kallstroms took over the remaining $1,000 in 1934.','dot-1926 wd-1934 release-1939'],
   ['Quitclaim','Settle moved the property into the investment company that bore his name.'],
   ['Joint tenancy','The Kallstroms agreed to repay the $1,000 left on the loan Mary Mullen took out in 1926.','assessor-ledger release-1939'],
-  ['Indexed sale','Howard Knox bought the house in 1939. He and Bertha took out a mortgage that day and listed 152 as their address.','grantor-index-k-1939 assessor-ledger'],
+  ['Sale','Howard Knox bought the house in 1939. He and Bertha took out a mortgage that day and listed 152 as their address.','grantor-index-k-1939 assessor-ledger'],
   ['Joint tenancy','Howard alone appears as grantor on the deed to the Schmaltzes. The earlier mortgage also named Bertha.','dot-1939'],
   ['Joint tenancy','The Schmaltzes sold to Samuel Morris and Robert Lolovich. A second loan included a mortgage on the furniture and furnishings. Both loans were released when four owners refinanced in 1948.','dot-1946-schmaltz rel-1948-schmaltz rel-1948-otoole'],
   ['Joint tenancy','The two couples became joint tenants, a form of shared ownership. If one died, the survivors would inherit that person’s share automatically.','census-1950 news-1948-11-10'],
@@ -280,7 +280,7 @@ function openHistory(index=0){
     }
     detail.insertAdjacentHTML('beforeend','<b>Records</b>');
     new Set(refs).forEach(id=>detail.append(sourceButton(id,()=>read(id))));
-    detail.insertAdjacentHTML('beforeend','<p class="guide">Choose a name for its history or a transfer for the record. Dotted arrows show a related or uncertain interest.</p>');
+    detail.insertAdjacentHTML('beforeend','<p class="guide">Choose a name for its history or a transfer for the record. Dotted arrows show a related interest.</p>');
     sheet.scrollTop=0;
     if(move)scroll.scrollTop=i===0?0:scroll.scrollTop+$('#owners-'+i).getBoundingClientRect().top-scroll.getBoundingClientRect().top-scroll.clientHeight*.46;
   }
