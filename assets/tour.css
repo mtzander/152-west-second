@@ -13,7 +13,7 @@ button {background:none;border:0;font:inherit;cursor:pointer;padding:0}
 button:disabled {cursor:default;opacity:.32}
 button:hover:not(:disabled),a:hover {color:var(--brick)}
 :focus-visible {outline:3px solid var(--brick);outline-offset:3px}
-main {position:relative;height:calc(100dvh - var(--bar));display:grid;place-items:center;overflow:hidden}
+main {height:calc(100dvh - var(--bar));display:grid;place-items:center;overflow:hidden}
 #stage {position:relative;width:1440px;height:810px;transform-origin:top left}
 section {display:none;position:absolute;top:0;left:0;width:1440px;height:810px;padding:41px 78px 26px;background:var(--paper);color:var(--ink)}
 section.active {display:grid;grid-template-rows:49px minmax(0,1fr) 48px}
@@ -256,8 +256,8 @@ header {position:relative;border-bottom:3px double var(--rule)}
 header b,header span {font:600 19px Cormorant,Georgia,serif;letter-spacing:2px}
 header svg {width:106px;position:absolute;left:50%;top:-10px;transform:translateX(-50%);color:var(--brick)}
 footer {font-size:17px}
-@media screen{body:not(.night) main:before {content:"";position:absolute;inset:0 0 auto;z-index:1;pointer-events:none;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}}
-@media print{section:not(.dark):before {content:"";position:absolute;inset:0 0 auto;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}}
+section:not(.dark):before {content:"";position:absolute;inset:0 -1980px auto;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}
+@media print{section:not(.dark):before {inset:0 0 auto}}
 nav {background:#312633;color:#fff9ee;--muted:#e1e7d8;--brick:#f3cb8a;--rule:#47333b}
 .front,.sewing {--paper:#461e35;--muted:#e9dcca;--rule:#a37577;--brick:#efce96}
 body:has(.front.active,.sewing.active) {background:#461e35}
@@ -343,9 +343,10 @@ body:has(.front.active,.sewing.active) {background:#461e35}
 #reader.single .annotation {width:100%;padding:32px 40px;border:0}
 #reader.single .citation {font-size:24px}
 #reader.single .repro,.other:empty {display:none}
-.platrecord {display:grid;gap:40px}
-.platrecord .scan img {height:auto}
-.platrecord figure+figure {border-top:3px double var(--rule);padding-top:32px}
+.platrecord {display:grid;gap:20px}
+.platrecord .scan img {height:auto;max-height:330px}
+.platrecord figure+figure .scan img {max-height:140px}
+.platrecord figure+figure {border-top:3px double var(--rule);padding-top:18px}
 .tram svg {width:100%}
 .transit figcaption {color:var(--muted)}
 
@@ -514,6 +515,12 @@ section:has(.theatre) {overflow:hidden}
 /* Records and streets surrounding the rental years */
 .resale h2,.station h2,.broadway h2,.corridor h2,.rooms h2 {font-size:62px;margin-bottom:25px}
 .resale p,.broadway p,.station p,.district p,.vacant p,.lawlor>div>p,.theatre p {font-size:27px}
+.corridor h2 {margin-bottom:16px}
+.corridor p {font-size:25px}
+.tenure .pair>div>p,.wigman .pair>div>p {font-size:26px}
+.wigman h2 {margin-bottom:10px}
+.roomsRent .ads {padding-top:16px}
+.roomsRent .ads>div {padding-block:11px}
 .theatre h2 {font-size:65px;margin-bottom:24px}
 .resale .scan img {max-height:475px}
 .station .pair,.broadway .pair {grid-template-columns:1.1fr 1fr;gap:85px}
@@ -676,8 +683,8 @@ body.night .titleGuide .cta:hover {background:#f6deb0;color:#202c26}
 
 .archer .pair {grid-template-columns:480px 1fr;gap:42px}
 .archer h2 {font-size:57px;margin-bottom:18px}
-.archer p {font-size:26px;line-height:1.26}
-.archer p+p {margin-top:16px}
+.archer p {font-size:25px;line-height:1.24}
+.archer p+p {margin-top:12px}
 .archer .viewSwitch {margin-top:21px}
 #lakeMap {position:relative;aspect-ratio:15/11;background:#f1eddc;outline:1px solid #859078;outline-offset:4px;overflow:hidden}
 #lakeMap img {position:absolute;width:100%;height:100%;left:0;top:0}
