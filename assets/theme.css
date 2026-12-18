@@ -98,10 +98,6 @@ body:has(.front.active,.sewing.active) {background:#461e35}
 #reader.single .annotation {width:100%;padding:32px 40px;border:0}
 #reader.single .citation {font-size:24px}
 #reader.single .repro,.other:empty {display:none}
-.platrecord {display:grid;gap:20px}
-.platrecord .scan img {height:auto;max-height:330px}
-.platrecord figure+figure .scan img {max-height:140px}
-.platrecord figure+figure {border-top:3px double var(--rule);padding-top:18px}
 .transit figcaption {color:var(--muted)}
 
 
