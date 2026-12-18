@@ -190,9 +190,10 @@ section [data-scan="robinson-1887"][data-page="1"] .sheet:after {content:"";posi
 }
 section:has(.theatre) {overflow:hidden}
 .cableCar {
-  position:absolute;right:-60px;bottom:-14px;width:1060px;pointer-events:none;
-  color:#efc88c;opacity:.1;
-  mask-image:linear-gradient(to right,transparent 4%,#000 40%);
+  position:absolute;right:-60px;top:430px;width:1060px;pointer-events:none;
+  color:#efc88c;opacity:.15;
+  mask-image:linear-gradient(to right,transparent 4%,#000 40%),linear-gradient(#000 32%,transparent 60%);
+  mask-composite:intersect;
 }
 section.transit {overflow:hidden}
 .transit .pair {position:relative}
