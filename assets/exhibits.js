@@ -188,11 +188,11 @@ function elevation(){
   ${pair(486,308,86,142,0)+shade(486,308,86,4,.18)+sill(480,449,98,10)}
   ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
   <path d="M745 337v84M727 365h36M727 393h36" stroke="#dedcd3" stroke-width="2"/>
-  ${pair(482,529,94,111)+r(482,507,94,27,trim)+r(486,511,86,18,'url(#glass)')+sill(476,639,106,10)}
-  <path d="M472 507V493Q529 472 586 493V507Z" fill="${trim}"/>
-  <path d="M472 493Q529 472 586 493" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
-  <path d="M473 499Q529 479 585 499" fill="none" stroke="#b1b3ab" stroke-width="1.2"/>
-  ${shade(482,507,94,4,.22)}
+  ${pair(482,529,94,111)+r(482,496,94,38,trim)+shade(482,496,94,12,.1)+r(486,511,86,18,'url(#glass)')+sill(476,639,106,10)}
+  <path d="M471 492Q529 460 587 492L578 506Q529 488 480 506Z" fill="${trim}"/>
+  <path d="M480 507.5Q529 489.5 578 507.5" fill="none" stroke="#26232b" stroke-opacity=".22" stroke-width="2.5"/>
+  <path d="M472 496.5Q529 465 586 496.5" fill="none" stroke="#b1b3ab" stroke-width="1.2"/>
+  <path d="M471 492Q529 460 587 492" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
   ${r(650,531,270,169,'url(#underPorch)')}
   ${r(714,513,78,187,trim)+r(720,518,66,11,'url(#glass)')+r(719,532,68,168,'#d9ceb6')}
   ${r(726,539,54,75,'url(#glass)')+stained}
