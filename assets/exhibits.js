@@ -211,7 +211,7 @@ function garden(){
     <path fill="#98a06e" d="M0 376Q260 395 630 379V540H0Z"/>
     <path fill="#c28467" d="M380 464H472Q474 494 540 514H359Z"/>
     ${repeat(6,i=>`<use href="#crown" x="${i%2?600:0}" y="${214+i*41}"/>`)}
-    ${elevation().replace('<svg ','<svg x="111" y="23" width="418" height="489" ')}
+    <g transform="translate(111 23) scale(${418/590}) translate(-345 -105)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
     ${repeat(16,i=>`<use href="#frond" transform="translate(${i%2?588:55} 534) rotate(${i%2?(i*31)%100/2-6:(i*31)%100-50}) scale(${.74+(i%4)*.16})"/>`)}
     ${repeat(14,i=>`<use href="#rosette" transform="translate(${i%2?604-(i*29)%58:38+(i*41)%118} ${383+(i*43)%126}) scale(${.52+(i%5)*.134})"/>`)}
     </g>
