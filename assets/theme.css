@@ -289,15 +289,12 @@ section.transit {overflow:hidden}
 .marquee h3 {font-size:36px;margin:17px 0 5px;font-style:italic}
 .marquee h3+p {margin:0}
 .marquee p+p {border-top:1px solid var(--rule);padding-top:20px}
-.roomOffers {display:grid;grid-template-columns:repeat(3,1fr);gap:42px}
-.roomOffers article {border-top:3px double var(--rule);padding-top:19px}
+.rooms .pair {grid-template-columns:1fr 1.3fr;gap:64px}
+.roomOffers {display:grid;gap:30px}
+.roomOffers article {border-top:3px double var(--rule);padding-top:16px}
 .roomOffers b {display:block;margin-bottom:12px}
-.roomOffers p {font:italic 30px/1.3 var(--serif)}
-.adkey p {font-size:26px}
-.adkey {display:grid;grid-template-columns:48% 1fr;gap:56px;align-items:center;border-top:1px solid var(--rule);padding-top:32px;margin-top:35px}
-.adkey .scan,.adkey .scan img {width:100%}
-.adkey figcaption {margin-top:13px}
-.adkey p {font-size:25px;font-style:italic}
+.roomOffers .scan,.roomOffers .scan img {width:100%;height:auto}
+.roomNote {font-size:27px}
 .householdOutline {position:absolute;left:8%;top:23.45%;width:84.8%;height:8.15%;box-shadow:0 0 0 2px #92224e,0 0 0 3px #fff9ec;pointer-events:none}
 .sourceJumps {display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:14px var(--sans);color:var(--muted);padding:0 0 14px;border-bottom:1px solid var(--rule)}
 #panel .source:has(+.sourceJumps) {border:0;padding-bottom:9px}
