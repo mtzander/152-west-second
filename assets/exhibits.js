@@ -744,24 +744,14 @@ Deck.keys.o=()=>ownership();
 Deck.ready.push(()=>{if(new URLSearchParams(location.search).get('view')==='maps')explore()});
 Deck.ready.push(()=>{
 
-// A schematic cable car and the route south from downtown.
-$('#streetcar').innerHTML=`<svg viewBox="0 0 620 506" role="img" aria-label="Illustrated Broadway cable car. Horse cars to Alameda in 1878, cable cars to Alameda in 1888 and electric service south from Alameda in 1889.">
-<defs><pattern id="siding" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#942844"/><path d="M0 0v9" stroke="#602139" stroke-width="2"/></pattern></defs>
-<circle cx="310" cy="201" r="195" fill="#536c59"/>
-<path fill="#a5b69a" d="M4 201l67-68 38 19 40-53 96 95 80-29 64 31 90-99 52 40 33-27 52 64v110H4Z"/>
-<path d="M0 273l68-79 33 25 40-68 105 132 131-12 89-93 49 26 59-41 46 37v86H0Z" fill="#758d78"/>
-<g stroke="#292835" stroke-width="4">
-<path fill="#e5bf75" d="M2 325H618M6 338H614"/>
-${repeat(2,i=>`<g transform="translate(${168+284*i} 293)"><circle r="30" fill="#514745"/><circle r="19" fill="#ad8d66"/><circle r="9" fill="#54453c"/></g>`)}
-<path d="M86 262H534v34H86z" fill="#372936"/>
-<path d="M66 118H555V274H66Z" fill="url(#siding)"/>
-<path d="M97 75h425l25 23H73Z" fill="#f6db96"/>
-<path d="M42 113Q43 97 73 97H548Q577 97 578 113v6H42Z" fill="#992945"/>
-<path d="M61 200h499v9H61zM57 268h506v10H57z" fill="#f6ce87"/>
-${repeat(10,i=>`<g transform="translate(${78+47.5*i} 131)"><path d="M0 64V8Q19-7 38 8V64Z" fill="#bcd5cc" stroke-width="3"/><path d="M3 55L34 19M4 40L29 11" opacity=".4" stroke="#fff5d7" stroke-width="3"/></g>`)}
-<rect x="135" y="216" width="350" height="45" fill="#34483f" stroke="#f5c678" stroke-width="2"/>
-</g><g text-anchor="middle" fill="#fcdf9d" font-family="Georgia,serif"><text x="310" y="248" font-size="28" letter-spacing="7">BROADWAY</text>
-<path d="M73 416H550" stroke="#efc88c" stroke-width="3"/>
-${['Horse cars','Cable cars','Electric cars'].map((s,i)=>`<circle cx="${80+230*i}" cy="416" r="9" fill="#8c2850" stroke="#f6cb87" stroke-width="3"/><text x="${80+230*i}" y="453" font-size="24" fill="#fcf6e6">${s}</text><text x="${80+230*i}" y="483" font-size="21" fill="#fcf6e6">${i===2?"from":"to"} Alameda</text><text x="${80+230*i}" y="391" font-size="21">${['1878','1888','1889'][i]}</text>`).join('')}
-</g></svg>`;
+// A faint cable car behind the Broadway streetcars slide.
+$('.transit').insertAdjacentHTML('afterbegin',`<svg class="cableCar" viewBox="0 0 1000 420" aria-hidden="true" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round">
+  <path stroke-width="4" d="M120 112Q122 95 170 95H830Q878 95 880 112V120H120ZM205 95 228 70H772L795 95"/>
+  <path d="M160 120H840V300H160ZM160 225H840M160 233H840M125 120V300M875 120V300M120 300H160M840 300H880M110 312H170M830 312H890"/>
+  ${repeat(10,i=>`<path transform="translate(${183+64*i} 136)" d="M0 76V12Q21-5 42 12V76Z"/><path transform="translate(${183+64*i} 136)" d="M0 76V12Q21-5 42 12V76Z" fill="currentColor" opacity=".25"/>`)}
+  ${repeat(13,i=>`<path d="M${255+40*i} 74V91"/>`)}
+  <path d="M290 245H710V285H290ZM180 300H820V330H180Z"/>
+  ${[300,700].map(x=>`<circle cx="${x}" cy="360" r="38" stroke-width="4"/><circle cx="${x}" cy="360" r="24"/><circle cx="${x}" cy="360" r="9" fill="currentColor"/>`).join('')}
+  <path stroke-width="4" d="M0 398H1000"/><path d="M0 408H1000M0 418H1000"/>
+</svg>`);
 });

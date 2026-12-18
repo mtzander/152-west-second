@@ -101,7 +101,6 @@ body:has(.front.active,.sewing.active) {background:#461e35}
 .platrecord .scan img {height:auto;max-height:330px}
 .platrecord figure+figure .scan img {max-height:140px}
 .platrecord figure+figure {border-top:3px double var(--rule);padding-top:18px}
-.tram svg {width:100%}
 .transit figcaption {color:var(--muted)}
 
 
@@ -190,6 +189,13 @@ section [data-scan="robinson-1887"][data-page="1"] .sheet:after {content:"";posi
   mask-image:linear-gradient(to right,transparent 11%,#0005 27%,#0005 57%,#000 65%,#000 71%,transparent 78%);
 }
 section:has(.theatre) {overflow:hidden}
+.cableCar {
+  position:absolute;right:-60px;bottom:-14px;width:1060px;pointer-events:none;
+  color:#efc88c;opacity:.1;
+  mask-image:linear-gradient(to right,transparent 4%,#000 40%);
+}
+section.transit {overflow:hidden}
+.transit .pair {position:relative}
 .theatre {position:relative;grid-template-columns:1.1fr 1fr;gap:98px}
 .theatre h2 {max-width:530px;font-size:73px}
 .theatre p {font-size:30px}
@@ -342,7 +348,7 @@ section:has(.theatre) {overflow:hidden}
 .lumber {position:absolute;left:69%;top:32%;transform:translate(-50%,-100%);background:#34483f;color:#fff9ee;font:600 18px var(--sans);padding:6px 10px}
 .lumber:after {content:"";position:absolute;left:50%;top:100%;height:24px;border-left:2px solid #34483f}
 :is(.homestead,.byers,.hotel,.blood,.address,.alterations,.roomsRent,.tenure,.transit,.annex,.outskirts) aside {min-height:490px}
-:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.station,.neighbors,.roomsRent,.tenure,.transit,.annex,.outskirts) .viewSwitch {margin:0 auto 18px}
+:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.station,.neighbors,.roomsRent,.tenure,.annex,.outskirts) .viewSwitch {margin:0 auto 18px}
 .neighbors .scan img {max-height:290px}
 :is(.homestead,.byers,.hotel,.blood,.transit,.annex,.outskirts) figure:not([hidden]) {display:grid;grid-template-rows:408px auto;align-items:center}
 :is(.homestead,.byers,.hotel,.blood,.address,.alterations,.transit,.annex,.outskirts) figcaption {margin-top:12px}
