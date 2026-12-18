@@ -154,7 +154,7 @@ function elevation(){
     r(x,y+h*.48-2,w,4,'#878b86')+r(x,y+h*.24-.75,w,1.5,'#878b86')+r(x,y+h*.73-.75,w,1.5,'#878b86');
   // Pair of sashes in a thin white casing with a centre mullion; head=0 leaves no casing across the top.
   const pair=(x,y,w,h,head=4)=>{const o=(w-15)/2; return r(x,y,w,h,trim)+sash(x+4,y+head,o,h-head-2)+sash(x+11+o,y+head,o,h-head-2);};
-  const sill=(x,y,w)=>r(x,y,w,7,trim)+shade(x+3,y+7,w-6,4,.2);
+  const sill=(x,y,w,h=7)=>r(x,y,w,h,trim)+shade(x+3,y+h,w-6,4,.2);
   // Raised stucco course: olive body, lit top edge, shadow beneath.
   const course=(x,y,w,h)=>r(x,y,w,h,'#899080')+r(x,y,w,2,'#aab09f')+shade(x,y+h,w,3,.2);
   // Porch column: square shaft and base, turned middle in white with rose rings.
@@ -180,15 +180,15 @@ function elevation(){
   <g stroke="none">
   ${r(377,300,513,460,wall)}
   ${r(377,684,513,76,wallDark)}
-  ${course(377,457,285,10)+course(377,503,273,7)+course(377,646,513,10)+course(377,680,513,4)}
+  ${course(377,450,285,10)+course(377,503,273,7)+course(377,640,513,10)+course(377,680,513,4)}
   ${r(884,300,6,460,'#26232b','opacity=".08"')}
   <g clip-path="url(#mainGable)">${gable(627,38,1,308,188,116)}</g>
   ${gable(529,140,1,308,237)}
   ${shade(377,308,513,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
-  ${pair(486,308,86,142,0)+shade(486,308,86,4,.18)+sill(480,450,98)}
+  ${pair(486,308,86,142,0)+shade(486,308,86,4,.18)+sill(480,449,98,10)}
   ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
   <path d="M745 337v84M727 365h36M727 393h36" stroke="#dedcd3" stroke-width="2"/>
-  ${pair(482,529,94,111)+r(482,507,94,27,trim)+r(486,511,86,18,'url(#glass)')+sill(476,639,106)}
+  ${pair(482,529,94,111)+r(482,507,94,27,trim)+r(486,511,86,18,'url(#glass)')+sill(476,639,106,10)}
   <path d="M472 507V493Q529 472 586 493V507Z" fill="${trim}"/>
   <path d="M472 493Q529 472 586 493" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
   <path d="M473 499Q529 479 585 499" fill="none" stroke="#b1b3ab" stroke-width="1.2"/>
