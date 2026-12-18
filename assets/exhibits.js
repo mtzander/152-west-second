@@ -178,13 +178,13 @@ function elevation(){
     <path d="M16 0v23M31 0v23M48 0v23M8 23.5v23M29 23.5v23M44 23.5v23M58 23.5v23" stroke="#647c7c" stroke-width="1.3"/>
     <path d="M0 22.5h62M0 46h62" stroke="#5d7474" stroke-width="2"/></pattern></defs>
   <g stroke="none">
-  ${r(377,300,513,460,wall)}
-  ${r(377,684,513,76,wallDark)}
-  ${course(377,450,285,10)+course(377,503,273,7)+course(377,640,513,10)+course(377,680,513,4)}
+  ${r(386,300,504,460,wall)}
+  ${r(386,684,504,76,wallDark)}
+  ${course(386,450,276,10)+course(386,503,264,7)+course(386,640,504,10)+course(386,680,504,4)}
   ${r(884,300,6,460,'#26232b','opacity=".08"')}
   <g clip-path="url(#mainGable)">${gable(627,38,1,308,188,116)}</g>
   ${gable(529,140,1,308,237)}
-  ${shade(377,308,513,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
+  ${shade(386,308,504,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
   ${pair(486,308,86,142,0)+shade(486,308,86,4,.18)+sill(480,449,98,10)}
   ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
   <path d="M745 337v84M727 365h36M727 393h36" stroke="#dedcd3" stroke-width="2"/>
@@ -198,7 +198,8 @@ function elevation(){
   ${r(726,539,54,75,'url(#glass)')+stained}
   <path d="M744 539v75M762 539v75M726 554h54M726 569h54M726 584h54M726 599h54" stroke="#d9ceb6" stroke-width="2"/>
   ${r(723,606,3,9,'#4a4650')}
-  ${r(693,553,8,15,'#2c2a30')+r(695,557,4,7,'#e8c77a','opacity=".8"')+r(689,582,17,16,'#5e4436')}<circle cx="697.5" cy="590" r="4.5" fill="none" stroke="${trim}" stroke-width="1.5"/>
+  ${r(696,552,2,3,'#26232b')+'<path d="M690.5 559L697 554.5 703.5 559Z" fill="#26232b"/>'+r(691.5,559,11,5,'#2c2a30')+r(692,564,10,13,'#2c2a30')+r(693.3,565.3,3.2,10.4,'#efe2bd')+r(697.5,565.3,3.2,10.4,'#efe2bd')+r(690.5,577,13,2.5,'#26232b')+r(695.5,579.5,3,2,'#26232b')}
+  ${r(688,583,19,18,'#7a5a3e')+r(689.5,584.5,16,15,'#9a7650')}<circle cx="697.5" cy="592" r="6" fill="#2c2a30" stroke="#cdb88c" stroke-width="1"/>
   <ellipse cx="826" cy="578" rx="15" ry="11.5" fill="#2c2a30" stroke="${trim}" stroke-width="1.2"/>
   <text x="826" y="582.5" font-size="12" font-family="Georgia, serif" text-anchor="middle" fill="#f2f1ea">152</text>
   ${r(811,597,30,14,'#875a37')+r(811,597,30,3,'#a06d45')}
@@ -245,14 +246,17 @@ function garden(){
     <path fill="#98a06e" d="M0 376Q260 395 630 379V540H0Z"/>
     ${repeat(6,i=>`<use href="#crown" x="${i%2?600:0}" y="${214+i*41}"/>`)}
     <g transform="translate(-95.2 -2.6) scale(.648)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
-    <g transform="translate(-25.2 490) scale(1.08 .55) translate(0 -455)"><path fill="url(#bricks)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H500Q521 455 521 461Q519 467 470 468Q448 469 444 474C434 486 424 498 412 512H322C338 498 352 486 362 476Q364 469 344 468Q328 467 328 461Z"/></g>
+    <g transform="translate(-25.2 490) scale(1.08 .55) translate(0 -455)"><path fill="url(#bricks)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H492Q508 455 508 461Q506 467 470 468Q448 469 444 474C434 486 424 498 412 512H322C338 498 352 486 362 476Q364 469 344 468Q328 467 328 461Z"/></g>
     <g transform="translate(-25.2 -1.7) scale(1.08)">
     <path fill="#a7b39b" d="M147 448Q150 432 170 433Q190 426 212 432Q236 425 258 431Q282 425 302 432Q322 429 326 446Z"/>
     ${repeat(44,i=>{const x=150+i*4+(i*7)%3, y=437+(i*13)%9; return `<ellipse cx="${x}" cy="${y}" rx="${4.5+(i*3)%3}" ry="${2.6+(i%3)*.6}" transform="rotate(${(i*47)%60-30} ${x} ${y})" fill="${['#c9d1bd','#9fab93','#b6c0a9','#dde2d3','#8e9b85'][i%5]}"/>`;})}
     <path fill="url(#bricks)" stroke="#8f5848" stroke-width=".8" d="M146 443Q236 447 327 445V457Q236 460 146 456Z"/>
     <path fill="none" stroke="#d39a7c" stroke-width="1.2" d="M146 443Q236 447 327 445"/>
-    ${repeat(13,i=>{const a=-160+i*11.5, x=474+Math.cos(a*Math.PI/180)*10, y=456+Math.sin(a*Math.PI/180)*11; return `<ellipse cx="${x}" cy="${y}" rx="9" ry="4.2" transform="rotate(${a} ${x} ${y})" fill="${['#4f7a4a','#6a9a58','#3f6a42','#5d8a50'][i%4]}"/>`;})}
     </g>
+    <use href="#crown" transform="translate(580 470) scale(.55)"/><use href="#crown" transform="translate(36 472) scale(.55)"/>
+    <g transform="translate(484 492)">${repeat(13,i=>{const a=-84+i*14, L=[20,23,19,24,21][i%5], f=['#3e6638','#4e7a45','#5a8a4c','#476f40'][(i*3)%4];
+      return `<g transform="rotate(${a}) scale(${L/20})"><path d="M0 0C-10-2-11-15 0-20C11-15 10-2 0 0Z" fill="${f}"/><path d="M0-1Q.8-10 0-18" fill="none" stroke="#8fb575" stroke-width=".7" opacity=".6"/></g>`;})}
+      ${repeat(6,i=>{const a=-55+i*22; return `<g transform="rotate(${a}) scale(.68)"><path d="M0 0C-10-2-11-15 0-20C11-15 10-2 0 0Z" fill="${['#6a9757','#79a563'][i%2]}"/><path d="M0-1Q.8-10 0-18" fill="none" stroke="#b0d096" stroke-width=".8" opacity=".6"/></g>`;})}</g>
     ${repeat(16,i=>`<use href="#frond" transform="translate(${i%2?588:55} 534) rotate(${i%2?(i*31)%100/2-6:(i*31)%100-50}) scale(${.74+(i%4)*.16})"/>`)}
     ${repeat(14,i=>`<use href="#rosette" transform="translate(${i%2?604-(i*29)%58:38+(i*41)%118} ${383+(i*43)%126}) scale(${.52+(i%5)*.134})"/>`)}
     </g>
