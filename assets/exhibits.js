@@ -200,9 +200,10 @@ function elevation(){
   ${r(723,606,3,9,'#4a4650')}
   ${r(696,552,2,3,'#26232b')+'<path d="M690.5 559L697 554.5 703.5 559Z" fill="#26232b"/>'+r(691.5,559,11,5,'#2c2a30')+r(692,564,10,13,'#2c2a30')+r(693.3,565.3,3.2,10.4,'#efe2bd')+r(697.5,565.3,3.2,10.4,'#efe2bd')+r(690.5,577,13,2.5,'#26232b')+r(695.5,579.5,3,2,'#26232b')}
   ${r(688,583,19,18,'#7a5a3e')+r(689.5,584.5,16,15,'#9a7650')}<circle cx="697.5" cy="592" r="6" fill="#2c2a30" stroke="#cdb88c" stroke-width="1"/>
-  <ellipse cx="826" cy="578" rx="15" ry="11.5" fill="#2c2a30" stroke="${trim}" stroke-width="1.2"/>
-  <text x="826" y="582.5" font-size="12" font-family="Georgia, serif" text-anchor="middle" fill="#f2f1ea">152</text>
-  ${r(811,597,30,14,'#875a37')+r(811,597,30,3,'#a06d45')}
+  <ellipse cx="842" cy="571" rx="31" ry="22" fill="#2c2a30" stroke="${trim}" stroke-width="2.5"/>
+  <ellipse cx="842" cy="571" rx="26.5" ry="17.5" fill="none" stroke="#f2f1ea" stroke-width=".9" opacity=".5"/>
+  <text x="842" y="579" font-size="23" font-weight="bold" font-family="Georgia, serif" text-anchor="middle" fill="#f2f1ea">152</text>
+  ${r(827,603,30,14,'#875a37')+r(827,603,30,3,'#a06d45')}
   ${r(658,453,244,16,wall)+shade(658,465,244,4,.15)+[662,776,888].map(x=>r(x,455,14,14,rail)).join('')}
   ${[664,778,889].map(x=>r(x,397,10,56,'#adb3a7')).join('')}
   ${repeat(7,i=>r(681+i*13.6,405,6,42,rail))+repeat(7,i=>r(792+i*13.6,405,6,42,rail))}
