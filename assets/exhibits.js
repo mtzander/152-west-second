@@ -147,9 +147,13 @@ function elevation(){
     <path fill="none" stroke="#d6d8d1" stroke-width="2.5" d="M${cx-at(foot+2)} ${foot+2}L${cx} ${top+1.2}L${cx+at(foot+2)} ${foot+2}"/>
     ${dot(0)+dot(db)+dot(db,-1)+dot(w-10)+dot(w-10,-1)}`;
   }
-  // One double-hung sash: thin frame, tinted glass with a faint reflection, meeting rail.
-  const sash=(x,y,w,h)=>r(x,y,w,h,'#e3e2db')+r(x+3,y+3,w-6,h-6,'url(#glass)')+
-    `<path d="M${x+3} ${y+h*.62}L${x+w-3} ${y+h*.3}V${y+h*.42}L${x+3} ${y+h*.74}Z" fill="#fff" opacity=".08"/>`+r(x,y+h/2-2,w,4,'#e3e2db');
+  // One sash opening: gray sash and storm frames, dark glass with a faint reflection,
+  // the meeting rail and the two thin storm-sash rails.
+  const sash=(x,y,w,h)=>r(x,y,w,h,'#878b86')+r(x+2.5,y+2.5,w-5,h-5,'url(#glass)')+
+    `<path d="M${x+3} ${y+h*.62}L${x+w-3} ${y+h*.3}V${y+h*.42}L${x+3} ${y+h*.74}Z" fill="#fff" opacity=".07"/>`+
+    r(x,y+h*.48-2,w,4,'#878b86')+r(x,y+h*.24-.75,w,1.5,'#878b86')+r(x,y+h*.73-.75,w,1.5,'#878b86');
+  // Pair of sashes in a thin white casing with a centre mullion.
+  const pair=(x,y,w,h)=>{const o=(w-15)/2; return r(x,y,w,h,trim)+sash(x+4,y+4,o,h-6)+sash(x+11+o,y+4,o,h-6);};
   const sill=(x,y,w)=>r(x,y,w,7,trim)+shade(x+3,y+7,w-6,4,.2);
   // Raised stucco course: olive body, lit top edge, shadow beneath.
   const course=(x,y,w,h)=>r(x,y,w,h,'#899080')+r(x,y,w,2,'#aab09f')+shade(x,y+h,w,3,.2);
@@ -176,20 +180,19 @@ function elevation(){
   <g stroke="none">
   ${r(377,300,513,460,wall)}
   ${r(377,684,513,76,wallDark)}
-  ${course(377,452,285,11)+course(377,503,273,7)+course(377,642,513,11)+course(377,680,513,4)}
+  ${course(377,457,285,10)+course(377,503,273,7)+course(377,646,513,10)+course(377,680,513,4)}
   ${r(884,300,6,460,'#26232b','opacity=".08"')}
   <g clip-path="url(#mainGable)">${gable(627,38,1,308,188,116)}</g>
   ${gable(529,140,1,308,237)}
   ${shade(377,308,513,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
-  ${r(481,314,96,140,trim)+sash(489,321,37,126)+sash(532,321,37,126)+sill(475,452,108)}
+  ${pair(486,312,86,138)+sill(480,450,98)}
   ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
   <path d="M745 337v84M727 365h36M727 393h36" stroke="#dedcd3" stroke-width="2"/>
-  ${shade(469,503,120,5,.18)}
-  <path d="M470 503Q529 477 588 503V490Q529 461 470 490Z" fill="${trim}"/>
-  <path d="M475 491Q529 466 583 491" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
-  ${r(481,503,96,142,trim)+r(489,510,80,21,'url(#glass)')}
-  <path d="M509 510v21M529 510v21M549 510v21" stroke="#6b6a6c" stroke-width="1.2"/>
-  ${sash(489,537,37,101)+sash(532,537,37,101)+sill(475,643,108)}
+  ${pair(482,529,94,111)+r(482,507,94,27,trim)+r(486,511,86,18,'url(#glass)')+sill(476,639,106)}
+  <path d="M472 507V493Q529 472 586 493V507Z" fill="${trim}"/>
+  <path d="M472 493Q529 472 586 493" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
+  <path d="M473 499Q529 479 585 499" fill="none" stroke="#b1b3ab" stroke-width="1.2"/>
+  ${shade(482,507,94,4,.22)}
   ${r(650,531,270,169,'url(#underPorch)')}
   ${r(714,513,78,187,trim)+r(720,518,66,11,'url(#glass)')+r(719,532,68,168,'#d9ceb6')}
   ${r(726,539,54,75,'url(#glass)')+stained}
