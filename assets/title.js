@@ -184,7 +184,7 @@ const notes=[
   ['Trustee’s deed','After default, successor trustee E. H. Webb auctioned No. 152 on August 4. John Hicks bid $2,100. The deed was recorded in September.','news-1896-07-03 dot-1890'],
   ['Both sign the sale','John bought the house at auction. He and Sarah both signed the deed when they sold it in 1899.','news-1899-10-02 news-1899-11-30'],
   ['Warranty deed','Concordia bought the house from John and Sarah Hicks for $2,000 on December 2. It sold the house ten days later.'],
-  ['Warranty deed','Concordia sold to Thomas Mullen for $2,250. Machinist John Lawlor continued to live at the house.','directories-1892-1936'],
+  ['Warranty deed','Concordia sold to Thomas Mullen for $2,250. Machinist John Lawlor continued to live at the house.','directory-1900'],
   ['Will and trust','Thomas Mullen left the house to Mary to hold in trust for her brother. In 1926 Mary mortgaged it in her own name.','dot-1926'],
   ['Warranty deed','Settle lent Mary $2,000 in 1926. He became the owner in February 1930. The deed states $10 without giving a full sale price. The mortgage stayed with the house, and the Kallstroms took over the remaining $1,000 in 1934.','dot-1926 wd-1934 release-1939'],
   ['Quitclaim','Settle moved the property into the investment company that bore his name.'],
