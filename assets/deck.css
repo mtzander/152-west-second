@@ -97,6 +97,7 @@ nav svg {display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1
 #back svg,#forward svg {width:20px;height:20px;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #back {margin-left:1vw}
 #full {margin-left:1vw}
+#home img {display:block;width:28px;height:28px}
 @media(max-width:950px){nav {padding-inline:1%}}
 dialog {--ink:#302834;--muted:#475546;--paper:#faf8ef;--brick:#8c2850;--rule:#96a48d;background:var(--paper);color:var(--ink);border:none;width:min(94vw,920px);max-height:92vh;padding:0;box-shadow:0 12px 60px #071c1b40}
 dialog[open] {display:flex;flex-direction:column}

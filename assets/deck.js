@@ -432,6 +432,7 @@ function start(){
   attachClaims($('#stage'));
   $('#sources').onclick=()=>bibliography(true);
   $('#contents').onclick=contents;
+  $('#home').onclick=()=>show(0);
   const label=window.ARCHIVE.project.label||'';
   slides.forEach((slide,n)=>{
     const title=slide.dataset.title || slide.querySelector('h1,h2').innerHTML.replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
