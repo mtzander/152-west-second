@@ -167,7 +167,6 @@ section:has(.obit) p {font-size:27px}
 .oldStreets th {background:#34483f;color:#fff8e9;font:600 16px var(--sans);letter-spacing:2px;text-transform:uppercase}
 .oldStreets th,.oldStreets td {padding:17px 13px}
 .oldStreets td {border-top:1px solid var(--rule)}
-.oldStreets tbody tr:first-child {background:#eee1ce}
 .oldStreets figcaption {line-height:1.5}
 .listings {padding:24px 42px 25px;border-block:4px double var(--rule);background:#f4efdf}
 .listings small {margin:25px 0 8px}
