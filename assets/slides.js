@@ -345,7 +345,7 @@ const idOf=token=>token.split('@')[0];
 // A token such as "nrhp-baker@19" opens PDF page 19 when the reader holds it.
 const locPage=(token,fallback=0)=>{
   const [id,loc]=token.split('@'),n=parseInt(loc);
-  const k=loc?(files[id]||[]).findIndex(f=>f.page===n):-1;
+  const k=loc?(files[id]||[]).findIndex(f=>f.page===n||f.n===n):-1;
   return k>=0?k:fallback;
 };
 function setImage(img,key,index=0,preview){
