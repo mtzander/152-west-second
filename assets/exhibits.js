@@ -259,8 +259,8 @@ function garden(){
     <g transform="translate(-25.2 490) scale(1.08 .55) translate(0 -455)"><path fill="url(#pavers)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H492Q508 455 508 461Q506 467 470 468H446Q441 468 441 473V512H378V473Q378 468 373 468H346Q328 467 328 461Q328 455 330 455Z"/></g>
     <g transform="translate(-95.2 -2.6) scale(.648)"><rect x="714" y="737" width="152" height="29" fill="#a6a7a2"/><rect x="714" y="737" width="152" height="4" fill="#c9c9c4"/></g>
     <g transform="translate(-25.2 -1.7) scale(1.08)">
-    <path fill="#a7b39b" d="M147 448Q150 432 170 433Q190 426 212 432Q236 425 258 431Q282 425 302 432Q322 429 326 446Z"/>
-    ${repeat(44,i=>{const x=150+i*4+(i*7)%3, y=437+(i*13)%9; return `<ellipse cx="${x}" cy="${y}" rx="${4.5+(i*3)%3}" ry="${2.6+(i%3)*.6}" transform="rotate(${(i*47)%60-30} ${x} ${y})" fill="${['#c9d1bd','#9fab93','#b6c0a9','#dde2d3','#8e9b85'][i%5]}"/>`;})}
+    <path fill="#3e6638" d="M147 448Q150 432 170 433Q190 426 212 432Q236 425 258 431Q282 425 302 432Q322 429 326 446Z"/>
+    ${repeat(44,i=>{const x=150+i*4+(i*7)%3, y=437+(i*13)%9; return `<ellipse cx="${x}" cy="${y}" rx="${4.5+(i*3)%3}" ry="${2.6+(i%3)*.6}" transform="rotate(${(i*47)%60-30} ${x} ${y})" fill="${['#4e7a45','#6a9757','#5a8a4c','#79a563','#476f40'][i%5]}"/>`;})}
     <path fill="url(#bricks)" stroke="#8f5848" stroke-width=".8" d="M146 443Q236 447 327 445V457Q236 460 146 456Z"/>
     <path fill="none" stroke="#d39a7c" stroke-width="1.2" d="M146 443Q236 447 327 445"/>
     </g>
