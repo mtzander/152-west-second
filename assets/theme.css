@@ -13,8 +13,8 @@ footer {font-size:17px}
 section:not(.dark):before {content:"";position:absolute;inset:0 -1980px auto;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}
 @media print{section:not(.dark):before {inset:0 0 auto}}
 nav {background:#312633;color:#fff9ee;--muted:#e1e7d8;--brick:#f3cb8a;--rule:#47333b}
-.front,.sewing {--paper:#461e35;--muted:#e9dcca;--rule:#a37577;--brick:#efce96}
-body:has(.front.active,.sewing.active) {background:#461e35}
+.front,.sewing,.kiss {--paper:#461e35;--muted:#e9dcca;--rule:#a37577;--brick:#efce96}
+body:has(.front.active,.sewing.active,.kiss.active) {background:#461e35}
 .front:before {content:"";pointer-events:none;position:absolute;inset:17px 23px;border:4px double #cca780}
 .front footer {margin-bottom:9px;border:none}
 .front header {border-bottom:1px solid #af846b}
@@ -197,6 +197,8 @@ section.transit {overflow:hidden}
 .theatre h2 {max-width:530px;font-size:73px}
 .theatre p {font-size:30px}
 .theatre .playbill {background:#f6efdfed}
+.kiss .opera {color:#efce96;opacity:.13}
+.kiss .playbill {background:#0000;border-color:#efce96}
 .grazing .pair {grid-template-columns:1.12fr 1fr;gap:60px}
 .grazing p,.investor p {font-size:27px}
 .fieldBook .scan,.fieldBook .scan img {width:100%}
