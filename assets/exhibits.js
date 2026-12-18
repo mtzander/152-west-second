@@ -326,9 +326,9 @@ function sectionTen(surface,holder){
   const grid=parcels?`<path d="M${257+w} 160V1095M${257+2*w} 160V1095M${257+3*w} 160V1095M257 ${160+h}H1200M257 ${160+2*h}H1200M257 ${160+3*h}H1200" stroke="#302834" stroke-opacity=".55" stroke-width="2.4" fill="none"/>`+
     claimed.map(i=>{
       const x=257+i%4*w,y=160+Math.floor(i/4)*h;
-      // The 152 marker sits in the west half of parcel 5.
+      // "40" in each parcel's bottom-right corner, like the Section 10 label.
       return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8c2850" fill-opacity=".5" stroke="#8c2850" stroke-width="3"/>
-        <text x="${x+w*(i===5?.82:.5)}" y="${y+h/2+26}" font-family="Arial,Liberation Sans,sans-serif" font-size="74" text-anchor="middle" fill="#fff8e8" stroke="#5c1a35" stroke-width="3" paint-order="stroke">40</text>`;
+        <text x="${x+w-22}" y="${y+h-22}" font-family="Arial,Liberation Sans,sans-serif" font-size="50" text-anchor="end" fill="#fff8e8" stroke="#5c1a35" stroke-width="3" paint-order="stroke">40</text>`;
     }).join(''):'';
   surface.insertAdjacentHTML('afterbegin', `<svg class="townLabels" viewBox="0 0 1450 1178" aria-hidden="true">
     <path d="M257 160H1200V1095H257Z" fill="#3f8a3a" fill-opacity="${parcels?0:.14}" stroke="#3f8a3a" stroke-opacity=".85" stroke-width="2.6"/>
