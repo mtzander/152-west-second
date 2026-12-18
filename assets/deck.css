@@ -90,14 +90,13 @@ nav {background:var(--paper);height:var(--bar);padding:0 3%;display:grid;grid-te
 nav button {display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 .25em}
 nav>div {display:flex;align-items:center;gap:inherit;min-width:0}
 .navside.end {justify-content:flex-end}
-nav svg {display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none}
+nav svg {display:block;width:22px;height:22px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #counter {display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;min-width:4.2em;line-height:1;text-align:center}
 #back,#forward {width:40px;height:38px;padding:0;border:1px solid color-mix(in srgb,var(--brick) 55%,transparent);background:#ffffff14;color:var(--brick);border-radius:4px;transition:background .15s,border-color .15s,color .15s}
 #back:hover:not(:disabled),#forward:hover:not(:disabled) {background:var(--brick);border-color:var(--brick);color:#312633}
 #back svg,#forward svg {width:20px;height:20px;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #back {margin-left:1vw}
 #full {margin-left:1vw}
-#home svg {width:26px;height:26px;stroke-width:1.31} /* same line weight as the 20px icons */
 @media(max-width:950px){nav {padding-inline:1%}}
 dialog {--ink:#302834;--muted:#475546;--paper:#faf8ef;--brick:#8c2850;--rule:#96a48d;background:var(--paper);color:var(--ink);border:none;width:min(94vw,920px);max-height:92vh;padding:0;box-shadow:0 12px 60px #071c1b40}
 dialog[open] {display:flex;flex-direction:column}
