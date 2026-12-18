@@ -249,7 +249,6 @@ function garden(){
     <g clip-path="url(#arch)">
     <rect width="630" height="530" fill="url(#sky)"/>
     <circle cx="433" cy="161" r="93" fill="#f9e8b9"/>
-    ${repeat(12,i=>`<path d="M${(i*137)%420} ${69+13*i}h${62+i*7}" stroke="#fff5de" stroke-opacity=".58"/>`)}
     <path fill="#98a06e" d="M0 376Q260 395 630 379V540H0Z"/>
     ${repeat(6,i=>`<use href="#crown" x="${i%2?600:0}" y="${214+i*41}"/>`)}
     <g transform="translate(-95.2 -2.6) scale(.648)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
