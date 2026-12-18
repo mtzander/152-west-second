@@ -244,13 +244,15 @@ function garden(){
     ${repeat(12,i=>`<path d="M${(i*137)%420} ${69+13*i}h${62+i*7}" stroke="#fff5de" stroke-opacity=".58"/>`)}
     <path fill="#98a06e" d="M0 376Q260 395 630 379V540H0Z"/>
     ${repeat(6,i=>`<use href="#crown" x="${i%2?600:0}" y="${214+i*41}"/>`)}
-    <g transform="translate(-64.8 -.8) scale(.6)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
-    <path fill="url(#bricks)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H500Q521 455 521 461Q519 467 470 468Q448 469 444 474C434 486 424 498 412 512H322C338 498 352 486 362 476Q364 469 344 468Q328 467 328 461Z"/>
+    <g transform="translate(-95.2 -2.6) scale(.648)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <g transform="translate(-25.2 490) scale(1.08 .55) translate(0 -455)"><path fill="url(#bricks)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H500Q521 455 521 461Q519 467 470 468Q448 469 444 474C434 486 424 498 412 512H322C338 498 352 486 362 476Q364 469 344 468Q328 467 328 461Z"/></g>
+    <g transform="translate(-25.2 -1.7) scale(1.08)">
     <path fill="#a7b39b" d="M147 448Q150 432 170 433Q190 426 212 432Q236 425 258 431Q282 425 302 432Q322 429 326 446Z"/>
     ${repeat(44,i=>{const x=150+i*4+(i*7)%3, y=437+(i*13)%9; return `<ellipse cx="${x}" cy="${y}" rx="${4.5+(i*3)%3}" ry="${2.6+(i%3)*.6}" transform="rotate(${(i*47)%60-30} ${x} ${y})" fill="${['#c9d1bd','#9fab93','#b6c0a9','#dde2d3','#8e9b85'][i%5]}"/>`;})}
     <path fill="url(#bricks)" stroke="#8f5848" stroke-width=".8" d="M146 443Q236 447 327 445V457Q236 460 146 456Z"/>
     <path fill="none" stroke="#d39a7c" stroke-width="1.2" d="M146 443Q236 447 327 445"/>
     ${repeat(13,i=>{const a=-160+i*11.5, x=474+Math.cos(a*Math.PI/180)*10, y=456+Math.sin(a*Math.PI/180)*11; return `<ellipse cx="${x}" cy="${y}" rx="9" ry="4.2" transform="rotate(${a} ${x} ${y})" fill="${['#4f7a4a','#6a9a58','#3f6a42','#5d8a50'][i%4]}"/>`;})}
+    </g>
     ${repeat(16,i=>`<use href="#frond" transform="translate(${i%2?588:55} 534) rotate(${i%2?(i*31)%100/2-6:(i*31)%100-50}) scale(${.74+(i%4)*.16})"/>`)}
     ${repeat(14,i=>`<use href="#rosette" transform="translate(${i%2?604-(i*29)%58:38+(i*41)%118} ${383+(i*43)%126}) scale(${.52+(i%5)*.134})"/>`)}
     </g>
