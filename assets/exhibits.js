@@ -152,8 +152,8 @@ function elevation(){
   const sash=(x,y,w,h)=>r(x,y,w,h,'#878b86')+r(x+2.5,y+2.5,w-5,h-5,'url(#glass)')+
     `<path d="M${x+3} ${y+h*.62}L${x+w-3} ${y+h*.3}V${y+h*.42}L${x+3} ${y+h*.74}Z" fill="#fff" opacity=".07"/>`+
     r(x,y+h*.48-2,w,4,'#878b86')+r(x,y+h*.24-.75,w,1.5,'#878b86')+r(x,y+h*.73-.75,w,1.5,'#878b86');
-  // Pair of sashes in a thin white casing with a centre mullion.
-  const pair=(x,y,w,h)=>{const o=(w-15)/2; return r(x,y,w,h,trim)+sash(x+4,y+4,o,h-6)+sash(x+11+o,y+4,o,h-6);};
+  // Pair of sashes in a thin white casing with a centre mullion; head=0 leaves no casing across the top.
+  const pair=(x,y,w,h,head=4)=>{const o=(w-15)/2; return r(x,y,w,h,trim)+sash(x+4,y+head,o,h-head-2)+sash(x+11+o,y+head,o,h-head-2);};
   const sill=(x,y,w)=>r(x,y,w,7,trim)+shade(x+3,y+7,w-6,4,.2);
   // Raised stucco course: olive body, lit top edge, shadow beneath.
   const course=(x,y,w,h)=>r(x,y,w,h,'#899080')+r(x,y,w,2,'#aab09f')+shade(x,y+h,w,3,.2);
@@ -185,7 +185,7 @@ function elevation(){
   <g clip-path="url(#mainGable)">${gable(627,38,1,308,188,116)}</g>
   ${gable(529,140,1,308,237)}
   ${shade(377,308,513,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
-  ${pair(486,312,86,138)+sill(480,450,98)}
+  ${pair(486,308,86,142,0)+shade(486,308,86,4,.18)+sill(480,450,98)}
   ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
   <path d="M745 337v84M727 365h36M727 393h36" stroke="#dedcd3" stroke-width="2"/>
   ${pair(482,529,94,111)+r(482,507,94,27,trim)+r(486,511,86,18,'url(#glass)')+sill(476,639,106)}
