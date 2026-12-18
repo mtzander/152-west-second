@@ -118,70 +118,93 @@ async function drawTerritory(){
   const [x,y]=regionalPoint([-104.99054,39.71912]);
   pin(target,x/630,y/516);
 }
-// Front elevation drawn over the front listing photograph (REcolorado front-1), in its pixel space.
+// Front elevation drawn over the front listing photograph (REcolorado front-1), in its pixel space,
+// with the house, porch and steps set on one ground line (y=760).
 function elevation(){
-  const wall='#949a8b', trim='#c4c5bc', rose='#9b2f63', board='#6e7472', glass='#2f2b33', rail='#dcdad1', slab='#a3a3a2';
-  // Gable with a rake board, a rose stripe, pale scales above the band and darker scales below.
+  const wall='#959b8b', wallDark='#868d7d', trim='#cfd0c7', rose='#9e2f63', rail='#e4e2d9', soffit='#7c837b';
+  const r=(x,y,w,h,fill,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`;
+  const shade=(x,y,w,h,o=.16)=>r(x,y,w,h,'#26232b',`opacity="${o}"`);
+  // Gable: pale rake board over a soffit line and a rose stripe; pale scales above the band, darker below.
   function gable(cx,top,k,foot,band,leftFoot=foot){
-    const at=y=>(y-top)/k, w=at(foot), lw=at(leftFoot), t=15, s=21;
+    const at=y=>(y-top)/k, w=at(foot), lw=at(leftFoot), s=22;
     const tri=(y0,y1)=>`M${cx} ${y0}L${cx+at(y1)-at(y0)} ${y1}H${cx-at(y1)+at(y0)}Z`;
-    const dot=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})" fill="${rose}" stroke="none"/>`;
-    const bandHalf=at(band)-at(top+s);
+    const edge=d=>`M${cx-lw+at(top+d)} ${leftFoot}L${cx} ${top+d}L${cx+w-at(top+d)} ${foot}`;
+    const dot=(dx,side=1)=>{const x=cx+side*dx, y=top+7+dx*k; return r(x-3.5,y-3.5,7,7,rose,`transform="rotate(45 ${x} ${y})"`);};
+    const db=at(band-7);
+    const bh=at(band)-at(top+s);
     return `<path fill="url(#scalesDark)" d="${tri(top+s,foot)}"/>
-    <path fill="url(#scalesPale)" stroke="none" d="${tri(top+s,band)}"/>
-    ${box(cx-bandHalf,band-4,bandHalf*2,8,rose,'none')}
-    <path fill="none" stroke="${rose}" stroke-width="5" d="M${cx-w+at(top+s)+4} ${foot}L${cx} ${top+s-3}L${cx+w-at(top+s)-4} ${foot}"/>
-    <path fill="${board}" d="M${cx} ${top}L${cx+w+4} ${foot+3}l-7 6L${cx} ${top+t}L${cx-lw+3} ${leftFoot+9}l-7-6Z"/>
-    <path fill="none" stroke="#c9cbc4" stroke-width="2" stroke-linecap="round" d="M${cx-lw-2} ${leftFoot+2}L${cx} ${top+1.5}L${cx+w+2} ${foot+2}"/>
-    ${dot(cx,top+9)+dot(cx+at(band)-at(top)-6,band-1)+dot(cx-at(band)+at(top)+6,band-1)+dot(cx+w-8,foot-2)+(lw===w?dot(cx-w+8,foot-2):'')}`;
+    <path fill="url(#scalesPale)" d="${tri(top+s,band)}"/>
+    ${r(cx-bh,band-4,bh*2,8,rose)}
+    <path fill="none" stroke="#26232b" stroke-opacity=".22" stroke-width="7" d="${edge(s+4)}"/>
+    <path fill="none" stroke="${rose}" stroke-width="5" d="${edge(s-1)}"/>
+    <path fill="none" stroke="${soffit}" stroke-width="4" d="${edge(s-5.5)}"/>
+    <path fill="#959a95" d="M${cx} ${top}L${cx+w+5} ${foot+4}h-9L${cx} ${top+14}L${cx-lw+4} ${leftFoot+4}h-9Z"/>
+    <path fill="none" stroke="#6c716c" stroke-width="2" d="M${cx-lw-4} ${leftFoot+3}L${cx} ${top+13}L${cx+w+4} ${foot+3}"/>
+    <path fill="none" stroke="#d6d8d1" stroke-width="2.5" d="M${cx-lw-4} ${leftFoot+3}L${cx} ${top+1}L${cx+w+4} ${foot+3}"/>
+    ${dot(0)+dot(db)+(lw>db+8?dot(db,-1):'')+dot(w-9)+(lw===w?dot(w-9,-1):'')}`;
   }
-  // Double-hung sash with its meeting rail.
-  const sash=(x,y,w,h)=>box(x,y,w,h,glass,trim)+`<path d="M${x} ${y+h*.5}h${w}" stroke="${trim}" stroke-width="5"/>`;
+  // One double-hung sash: thin frame, tinted glass with a faint reflection, meeting rail.
+  const sash=(x,y,w,h)=>r(x,y,w,h,'#e3e2db')+r(x+3,y+3,w-6,h-6,'url(#glass)')+
+    `<path d="M${x+3} ${y+h*.62}L${x+w-3} ${y+h*.3}V${y+h*.42}L${x+3} ${y+h*.74}Z" fill="#fff" opacity=".08"/>`+r(x,y+h/2-2,w,4,'#e3e2db');
+  const sill=(x,y,w)=>r(x,y,w,7,trim)+shade(x+3,y+7,w-6,4,.2);
+  // Porch column: square shaft and base, turned middle in white with rose rings.
   const column=x=>{
-    const bands=[[567,574,rose,18],[574,611,rail,15],[611,617,rose,18],[617,641,rail,14],[641,648,rose,18]];
-    return box(x-3,511,26,9,trim)+box(x,520,20,47,wall)+
-      bands.map(([a,b,c,w])=>`<rect x="${x+10-w/2}" y="${a}" width="${w}" height="${b-a}" rx="${c===rail?6:2}" fill="${c}" stroke="#302834" stroke-width="1.2"/>`).join('')+
-      box(x,647,20,6,trim)+box(x-1,653,22,47,wall)+box(x-3,690,26,10,'#878d80');
+    const parts=[[566,572,rose,19,1],[572,608,rail,17,5],[608,614,rose,19,1],[614,640,rail,16,4],[640,646,rose,19,1],[646,651,trim,18,0]];
+    return r(x-3,518,24,8,trim)+r(x,526,18,40,wallDark)+
+      parts.map(([a,b,c,w,rx])=>r(x+9-w/2,a,w,b-a,c,`rx="${rx}"`)+r(x+9-w/2,a,w,b-a,'url(#round)',`rx="${rx}"`)).join('')+
+      r(x,651,18,43,wallDark)+r(x+12,526,6,40,'#26232b','opacity=".12"')+r(x+12,651,6,43,'#26232b','opacity=".12"')+r(x-3,694,24,6,trim);
   };
   const scales=(id,fill,line)=>`<pattern id="${id}" width="16" height="22" patternUnits="userSpaceOnUse"><rect width="16" height="22" fill="${fill}"/>
-    <path d="M0 0q0 10 8 10t8-10M-8 11q0 10 8 10t8-10M8 11q0 10 8 10t8-10" fill="none" stroke="${line}" stroke-width="1.3"/></pattern>`;
-  return `<svg viewBox="345 105 590 690" role="img" aria-label="Front elevation of the two-story house with two gables, a porch and a balcony" stroke-linejoin="round">
-  <defs>${scales('scalesPale','#bdb7b4','#958f8f')+scales('scalesDark','#7f8f90','#5f6f72')}
-  <pattern id="shakes" width="22" height="19" patternUnits="userSpaceOnUse"><rect width="22" height="19" fill="#7c9493"/>
-    <path d="M0 9.5h22M0 19h22M6 0v9.5M17 9.5v9.5" stroke="#566f70" stroke-width="1.4"/><path d="M0 1h22M0 10.5h22" stroke="#a2b5b2"/></pattern></defs>
-  <g stroke="${ink}" stroke-width="1.6">
-  ${box(377,335,513,370,wall)}
-  ${box(377,660,513,55,'#8a9082')}
-  <path d="M377 457H662M377 648H890" stroke="#7a8073" stroke-width="2"/>
-  ${gable(627,120,.79,338,246,240)}
+    <path d="M0 0q0 10 8 10t8-10M-8 11q0 10 8 10t8-10M8 11q0 10 8 10t8-10" fill="none" stroke="${line}" stroke-width="1.1"/></pattern>`;
+  const stained=r(726,617,54,76,'url(#amber)')+`<path d="M744 617v76M762 617v76M726 642h54M726 667h54" stroke="#d9ceb6" stroke-width="2"/>`;
+  return `<svg viewBox="345 105 590 660" role="img" aria-label="Front elevation of the two-story house with two gables, a porch and a balcony">
+  <defs>${scales('scalesPale','#c2bcb8','#aaa4a0')+scales('scalesDark','#84928f','#6f7d7b')}
+  <linearGradient id="amber" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#b8743a"/><stop offset=".45" stop-color="#cf9a4a"/><stop offset=".75" stop-color="#a9583a"/><stop offset="1" stop-color="#c88d45"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#4a535a"/><stop offset="1" stop-color="#25292f"/></linearGradient>
+  <linearGradient id="round"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#26232b" stop-opacity=".28"/></linearGradient>
+  <linearGradient id="underPorch" x2="0" y2="1"><stop stop-color="#26232b" stop-opacity=".3"/><stop offset=".25" stop-color="#26232b" stop-opacity=".12"/><stop offset="1" stop-color="#26232b" stop-opacity=".1"/></linearGradient>
+  <pattern id="shakes" width="62" height="37" patternUnits="userSpaceOnUse" y="466"><rect width="62" height="37" fill="#7f9696"/>
+    <path d="M0 0h16v18H0ZM31 0h17v18H31Z" fill="#87a09f"/><path d="M8 18.5h21v18H8ZM44 18.5h14v18H44Z" fill="#87a09f"/>
+    <path d="M16 0v18M31 0v18M48 0v18M8 18.5v18M29 18.5v18M44 18.5v18M58 18.5v18" stroke="#647c7c" stroke-width="1.3"/>
+    <path d="M0 17.5h62M0 36h62" stroke="#5d7474" stroke-width="2"/></pattern></defs>
+  <g stroke="none">
+  ${r(377,337,513,423,wall)}
+  ${r(377,710,513,50,wallDark)+r(377,706,513,5,'#a3a998')}
+  ${r(377,646,272,4,'#a3a998')+shade(377,650,272,3,.12)+r(377,455,282,4,'#a3a998')+shade(377,459,282,3,.1)}
+  ${r(884,337,6,423,'#26232b','opacity=".08"')}
+  ${gable(627,120,.79,338,246,232)}
   ${gable(529,186,.94,345,277)}
-  ${box(377,333,513,7,rose,'none')}
-  ${box(482,343,94,109,trim)+sash(490,350,34,96)+sash(534,350,34,96)+box(476,450,106,8,trim)}
-  ${box(716,343,58,112,trim)+box(723,349,44,12,glass,trim)+box(723,365,44,90,'#d9d6cb')+box(729,371,32,66,glass,'#d9d6cb')}
-  <path d="M745 371v66M729 393h32M729 415h32" stroke="#d9d6cb" stroke-width="3"/>
-  <path d="M471 503Q529 476 587 503V489Q529 459 471 489Z" fill="${trim}"/><path d="M477 492Q529 466 581 492" fill="none" stroke="#a9aba2" stroke-width="2"/>
-  ${box(482,501,94,144,trim)+box(490,509,78,22,'#3d3438',trim)+sash(490,540,35,97)+sash(533,540,35,97)+box(476,642,106,8,trim)}
-  <path d="M497 520h64M510 509v22M529 509v22M548 509v22" stroke="#8f6a5a" stroke-width="1.5"/>
-  ${box(658,441,244,17,wall)+[662,776,890].map(x=>box(x,443,14,14,rail)).join('')}
-  ${box(664,357,234,8,'#a7aca2')+box(664,437,234,6,'#a7aca2')}
-  ${[664,778,888].map(x=>box(x,357,9,86,'#a7aca2')).join('')}
-  ${repeat(7,i=>box(682+i*13.5,365,4.5,72,rail))+repeat(7,i=>box(793+i*13.5,365,4.5,72,rail))}
-  ${box(650,457,272,9,wall)}
+  ${r(377,332,513,8,rose)+shade(377,340,513,7,.14)}
+  ${r(481,344,96,108,trim)+sash(489,351,37,96)+sash(532,351,37,96)+sill(475,450,108)}
+  ${r(715,343,60,115,trim)+r(721,349,48,12,'url(#glass)')+r(721,364,48,94,'#dedcd3')+r(727,370,36,64,'url(#glass)')}
+  <path d="M745 370v64M727 391h36M727 413h36" stroke="#dedcd3" stroke-width="2"/>
+  ${shade(469,503,120,5,.18)}
+  <path d="M470 503Q529 477 588 503V490Q529 461 470 490Z" fill="${trim}"/>
+  <path d="M475 491Q529 466 583 491" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
+  ${r(481,503,96,142,trim)+r(489,510,80,21,'url(#glass)')}
+  <path d="M509 510v21M529 510v21M549 510v21" stroke="#6b6a6c" stroke-width="1.2"/>
+  ${sash(489,537,37,101)+sash(532,537,37,101)+sill(475,643,108)}
+  ${r(650,457,272,9,wallDark)}
+  ${r(650,518,270,182,'url(#underPorch)')}
+  ${r(714,513,78,187,trim)+r(720,518,66,11,'url(#glass)')+r(719,532,68,168,'#d9ceb6')}
+  ${r(726,539,54,75,'url(#glass)')+stained}
+  <path d="M744 539v75M762 539v75M726 554h54M726 569h54M726 584h54M726 599h54" stroke="#d9ceb6" stroke-width="2"/>
+  ${r(723,606,3,9,'#4a4650')}
+  ${r(693,553,8,15,'#2c2a30')+r(695,557,4,7,'#e8c77a','opacity=".8"')+r(689,582,17,16,'#5e4436')}<circle cx="697.5" cy="590" r="4.5" fill="none" stroke="${trim}" stroke-width="1.5"/>
+  <ellipse cx="826" cy="578" rx="15" ry="11.5" fill="#2c2a30" stroke="${trim}" stroke-width="1.2"/>
+  <text x="826" y="582.5" font-size="12" font-family="Georgia, serif" text-anchor="middle" fill="#f2f1ea">152</text>
+  ${r(811,597,30,14,'#875a37')+r(811,597,30,3,'#a06d45')}
+  ${r(658,441,244,17,wall)+shade(658,454,244,4,.15)+[662,776,888].map(x=>r(x,443,14,14,rail)).join('')}
+  ${[664,778,889].map(x=>r(x,356,10,87,'#adb3a7')).join('')}
+  ${repeat(7,i=>r(681+i*13.6,364,6,73,rail))+repeat(7,i=>r(792+i*13.6,364,6,73,rail))}
+  ${r(662,355,238,9,'#b6bbb0')+r(662,355,238,2,'#d9dcd2')+r(664,437,234,5,'#adb3a7')}
   <path fill="url(#shakes)" d="M650 466H922L934 503H636Z"/>
-  ${box(636,503,298,8,trim)+box(652,511,266,7,'#848a7d')}
-  ${box(715,513,76,170,trim)+box(721,517,64,10,glass,trim)+box(720,531,66,150,'#d8cfbb')}
-  ${box(727,538,52,74,glass,'#d8cfbb')+box(727,615,52,60,'#b8642e','#d8cfbb')}
-  <path d="M744 538v137M761 538v137M727 553h52M727 568h52M727 583h52M727 598h52M727 635h52M727 655h52" stroke="#e5dbc5" stroke-width="2"/>
-  <path d="M727 615h52v22h-52Z" fill="#d89a3f" stroke="none" opacity=".7"/>
-  ${box(692,556,10,14,ink)+box(690,583,17,15,'#6a4a3a')}<circle cx="698.5" cy="590.5" r="4" fill="${trim}" stroke="none"/>
-  <ellipse cx="826" cy="578" rx="15" ry="11.5" fill="${ink}"/>
-  <text x="826" y="582.5" font-size="12" font-family="Georgia, serif" text-anchor="middle" stroke="none" fill="white">152</text>
-  ${box(812,597,29,15,'#8a5a33')}
-  <path d="M692 513l16 4-16 14ZM887 513l-16 4 16 14Z" fill="${rose}"/>
+  <path fill="#809797" d="M636 503${repeat(15,i=>`h${i%3?20:19}v${[3,1,4,2,3][i%5]}v-${[3,1,4,2,3][i%5]}`)}V506H636Z" opacity=".9"/>
+  ${r(636,505,298,7,trim)+r(650,512,270,6,'#bcbfb5')+shade(650,518,270,5,.22)}
+  <path d="M676 518h17q-14 3-15 16ZM897 518h-17q14 3 15 16Z" fill="${rose}"/>
   ${column(660)+column(895)}
-  ${box(652,700,280,76,'#979a92')+box(648,700,288,10,slab)}
-  ${box(722,721,144,28,'#999a9a')+box(718,749,152,28,'#8f9090')}
-  <path d="M722 723h144M718 751h152" stroke="#c3c3c1" stroke-width="2"/>
+  ${r(652,708,280,52,'#a0a299')+r(648,700,288,9,'#b9b8b2')+shade(652,709,280,3,.2)}
+  ${r(722,710,136,25,'#b0b1ac')+r(722,710,136,4,'#cfcfca')+r(714,735,152,25,'#a6a7a2')+r(714,735,152,4,'#c9c9c4')+shade(722,731,136,4,.12)}
   </g></svg>`;
 }
 // House colors and decorative motifs follow the front listing photographs.
@@ -211,7 +234,7 @@ function garden(){
     <path fill="#98a06e" d="M0 376Q260 395 630 379V540H0Z"/>
     <path fill="#c28467" d="M380 464H472Q474 494 540 514H359Z"/>
     ${repeat(6,i=>`<use href="#crown" x="${i%2?600:0}" y="${214+i*41}"/>`)}
-    <g transform="translate(111 23) scale(${418/590}) translate(-345 -105)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <g transform="translate(-115.4 -41.6) scale(.68)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
     ${repeat(16,i=>`<use href="#frond" transform="translate(${i%2?588:55} 534) rotate(${i%2?(i*31)%100/2-6:(i*31)%100-50}) scale(${.74+(i%4)*.16})"/>`)}
     ${repeat(14,i=>`<use href="#rosette" transform="translate(${i%2?604-(i*29)%58:38+(i*41)%118} ${383+(i*43)%126}) scale(${.52+(i%5)*.134})"/>`)}
     </g>
