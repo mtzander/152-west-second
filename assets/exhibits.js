@@ -270,21 +270,29 @@ $('#prairie').innerHTML=prairie();
 $('.sewing').insertAdjacentHTML('afterbegin',stitch());
 $('.house').innerHTML=garden();
 // The October and September plats meet at y=320. Label the three surveyed
-// town sites at the centroid of each outline (Highland: its part on the sheet)
-// and keep their original place names and the confluence visible.
+// town sites, tint each outline, point each label at its centroid (Highland:
+// the part on the sheet) and keep their original place names and the confluence visible.
 function townDetail(surface){
-  const leaders='M190 70H226M187 424H392M640 250H612L590 227';
+  const leaders='M190 71H222M187 423H392M640 250H612L590 227';
+  // Town outlines: survey lines, Cherry Creek and the South Platte.
+  const creek='L550 447.5L540 434L530 415L515 395L495 375L480 350L470 320L465 302.5L460 286L455 270L452.5 250L449 232.5L444 212.5L437.5 196L427.5 184L415 172.5L400 163';
+  const towns=[
+    ['#3f8a3a','M62.5 0H381L386 26L376 32.5L395 70L175 197.5Z'],
+    ['#3d5aa8','M277.5 227.5L269 240L260 260L251.5 280L246 300L250 320L255 330L265 350L272.5 375L280 400L287.5 425L282.5 450L265 475L260 500L265 525L275 550L295 575L325 590L350 605L370 630L382.5 650L387.5 662.5L617.5 525L600 505L575 492.5L560 475'+creek+'L397.5 165Z'],
+    ['#c0392b','M397.5 102.5L472.5 147.5L605 20L619 33L700 116L785 205'+creek+'L395 160Z']
+  ];
   surface.insertAdjacentHTML('afterbegin', `<svg class="townLabels" viewBox="0 0 840 688" aria-hidden="true">
+    ${towns.map(([color,d])=>`<path d="${d}" fill="${color}" fill-opacity=".17" stroke="${color}" stroke-opacity=".85" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}
     <g fill="#34483f" stroke="#fff8e8" stroke-width="2.5">
       <path d="${leaders}" fill="none" stroke-width="6"/>
       <path d="${leaders}" fill="none" stroke="#34483f"/>
-      <circle cx="233" cy="70" r="7"/><circle cx="399" cy="424" r="7"/><circle cx="585" cy="222" r="7"/>
+      <circle cx="229" cy="71" r="7"/><circle cx="399" cy="423" r="7"/><circle cx="585" cy="222" r="7"/>
     </g>
     <g font-family="Georgia,serif" text-anchor="middle" font-size="27" fill="#fff8e8">
-      <rect x="34" y="48" width="156" height="44" rx="3" fill="#34483f"/>
-      <text x="112" y="79">Highland</text>
-      <rect x="50" y="402" width="137" height="44" rx="3" fill="#34483f"/>
-      <text x="118" y="433">Auraria</text>
+      <rect x="34" y="49" width="156" height="44" rx="3" fill="#34483f"/>
+      <text x="112" y="80">Highland</text>
+      <rect x="50" y="401" width="137" height="44" rx="3" fill="#34483f"/>
+      <text x="118" y="432">Auraria</text>
       <rect x="640" y="228" width="184" height="44" rx="3" fill="#34483f"/>
       <text x="732" y="259">Denver City</text>
     </g>
