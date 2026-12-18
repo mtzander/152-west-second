@@ -324,6 +324,21 @@ function weldDetail(surface){
   </svg>`);
   pin(surface,345/445,260/340);
 }
+// Section 10 on the 1450 × 1178 detail of the township plat: its section lines
+// run at x 257 and 1200, y 160 and 1095. Tint the square and label its centre.
+function sectionTen(surface){
+  surface.insertAdjacentHTML('afterbegin', `<svg class="townLabels" viewBox="0 0 1450 1178" aria-hidden="true">
+    <path d="M257 160H1200V1095H257Z" fill="#3f8a3a" fill-opacity=".14" stroke="#3f8a3a" stroke-opacity=".85" stroke-width="2.6"/>
+    <g fill="#34483f" stroke="#fff8e8" stroke-width="4.3">
+      <path d="M870 860H812L734 634" fill="none" stroke-width="10"/>
+      <path d="M870 860H812L734 634" fill="none" stroke="#34483f"/>
+      <circle cx="729" cy="628" r="12"/>
+    </g>
+    <rect x="870" y="816" width="292" height="88" rx="5" fill="#34483f"/>
+    <text x="1016" y="877" font-family="Georgia,serif" font-size="54" text-anchor="middle" fill="#fff8e8">Section 10</text>
+  </svg>`);
+  pin(surface,.39671,.49029); // data/sources.yaml display.pins['1']
+}
 // First six census rows, measured on the 1950 sheet (727 × 820 proof).
 function markHouseholds(surface){
   const outline=document.createElement('span');
@@ -349,6 +364,7 @@ Deck.scans['survey-plat-1862-0-weld']={
   alt:'Camp Weld and the site of 152 West Second, about a mile and a third apart in a straight line.',
   draw:weldDetail
 };
+Deck.scans['survey-plat-1862-1']={draw:sectionTen};
 Deck.scans['sanborn-1903-1-block']={draw:surface=>pin(surface,173/761,147/588)};
 Deck.scans['sanborn-1903-1']={draw(surface){
   // Sheet 82, scaled from its original pixel coordinates after cropping.
