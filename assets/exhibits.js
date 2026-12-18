@@ -32,14 +32,6 @@ graphic('#acre',600,390,'One acre holds ten 30 by 144 foot lots and 360 square f
   '<path d="M27 66V50H571.5V66" stroke="#475546" fill="none"/>'+
   repeat(10,i=>box(27+i*54,76,54,259.2,i?shade:brick)+label(54+i*54,212,i+1,22,i?ink:paper))+
   box(567,76,4.5,259.2,'#cf9c43')+label(300,373,'10 lots × 4,320 square feet',20));
-graphic('#survey',550,516,'The patent covers four forty-acre tracts. The northern two later formed Broadway Terrace.',
-  label(272,26,'S E C T I O N  1 0')+repeat(16,i=>{
-    const x=58+i%4*108,y=48+Math.floor(i/4)*108;
-    return box(x,y,108,108,[1,5,9,10].includes(i)?brick:shade)+([1,5,9,10].includes(i)?label(x+(i===5?82:54),y+62,'40',28,paper):'');
-  })+label(274,508,'One mile',17));
-
-// The survey detail uses a 494-by-491 pixel section, with 152 at (301.5,303).
-pin($('#survey'),(58+432*(301.5-134)/494)/550,(48+432*(303-84)/491)/516);
 // Compare just the 184 × 144 ft purchase. The north 44 feet of lot 3
 // complete the two 50-foot lots. The new frontages follow the row diagram.
 function drawPurchase(houses){
@@ -326,9 +318,21 @@ function weldDetail(surface){
 }
 // Section 10 on the 1450 × 1178 detail of the township plat: its section lines
 // run at x 257 and 1200, y 160 and 1095. Tint the square and label its corner.
-function sectionTen(surface){
+// With data-overlay="parcels", divide it into sixteen 40-acre parcels and mark
+// the four that Dailey claimed with Pineda's warrant.
+function sectionTen(surface,holder){
+  const parcels=holder.dataset.overlay==='parcels';
+  const w=943/4,h=935/4,claimed=[1,5,9,10];
+  const grid=parcels?`<path d="M${257+w} 160V1095M${257+2*w} 160V1095M${257+3*w} 160V1095M257 ${160+h}H1200M257 ${160+2*h}H1200M257 ${160+3*h}H1200" stroke="#302834" stroke-opacity=".55" stroke-width="2.4" fill="none"/>`+
+    claimed.map(i=>{
+      const x=257+i%4*w,y=160+Math.floor(i/4)*h;
+      // The 152 marker sits in the west half of parcel 5.
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8c2850" fill-opacity=".5" stroke="#8c2850" stroke-width="3"/>
+        <text x="${x+w*(i===5?.82:.5)}" y="${y+h/2+26}" font-family="Arial,Liberation Sans,sans-serif" font-size="74" text-anchor="middle" fill="#fff8e8" stroke="#5c1a35" stroke-width="3" paint-order="stroke">40</text>`;
+    }).join(''):'';
   surface.insertAdjacentHTML('afterbegin', `<svg class="townLabels" viewBox="0 0 1450 1178" aria-hidden="true">
-    <path d="M257 160H1200V1095H257Z" fill="#3f8a3a" fill-opacity=".14" stroke="#3f8a3a" stroke-opacity=".85" stroke-width="2.6"/>
+    <path d="M257 160H1200V1095H257Z" fill="#3f8a3a" fill-opacity="${parcels?0:.14}" stroke="#3f8a3a" stroke-opacity=".85" stroke-width="2.6"/>
+    ${grid}
     <rect x="884" y="983" width="292" height="88" rx="5" fill="#34483f"/>
     <text x="1030" y="1044" font-family="Georgia,serif" font-size="54" text-anchor="middle" fill="#fff8e8">Section 10</text>
   </svg>`);
@@ -359,7 +363,10 @@ Deck.scans['survey-plat-1862-0-weld']={
   alt:'Camp Weld and the site of 152 West Second, about a mile and a third apart in a straight line.',
   draw:weldDetail
 };
-Deck.scans['survey-plat-1862-1']={draw:sectionTen};
+Deck.scans['survey-plat-1862-1']={
+  draw:sectionTen,
+  alt:'Section 10 on the 1862 township plat, with Cherry Creek crossing its northeast corner.'
+};
 Deck.scans['sanborn-1903-1-block']={draw:surface=>pin(surface,173/761,147/588)};
 Deck.scans['sanborn-1903-1']={draw(surface){
   // Sheet 82, scaled from its original pixel coordinates after cropping.
