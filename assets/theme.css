@@ -270,7 +270,9 @@ section.transit {overflow:hidden}
 /* Records and streets surrounding the rental years */
 .resale h2,.station h2,.broadway h2,.corridor h2,.rooms h2 {font-size:62px;margin-bottom:25px}
 .resale p,.broadway p,.station p,.district p,.vacant p,.lawlor>div>p,.theatre p {font-size:27px}
-.corridor .pair {grid-template-columns:1.25fr 1fr}
+.corridor .pair {grid-template-columns:1.1fr 1fr}
+.corridor .scan img {height:auto}
+.corridor figure+p {margin-top:24px}
 .tenure .pair {grid-template-columns:1.1fr 1fr}
 .tenure .shares {padding-block:14px}
 .wigman .pair {grid-template-columns:1.12fr 1fr}
