@@ -118,8 +118,9 @@ async function drawTerritory(){
   const [x,y]=regionalPoint([-104.99054,39.71912]);
   pin(target,x/630,y/516);
 }
-// Front elevation drawn over the front listing photograph (REcolorado front-1), in its pixel space,
-// with the house, porch and steps set on one ground line (y=760).
+// Front elevation in the pixel space of the front listing photograph (REcolorado front-1), seen head-on:
+// widths and the ground floor follow that photograph; heights above the porch follow the more distant
+// Street View front (both gables then share a 12-in-12 pitch). House, porch and steps share one ground line (y=760).
 function elevation(){
   const wall='#959b8b', wallDark='#868d7d', trim='#cfd0c7', rose='#9e2f63', rail='#e4e2d9', soffit='#7c837b';
   const r=(x,y,w,h,fill,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`;
@@ -150,45 +151,46 @@ function elevation(){
   const sash=(x,y,w,h)=>r(x,y,w,h,'#e3e2db')+r(x+3,y+3,w-6,h-6,'url(#glass)')+
     `<path d="M${x+3} ${y+h*.62}L${x+w-3} ${y+h*.3}V${y+h*.42}L${x+3} ${y+h*.74}Z" fill="#fff" opacity=".08"/>`+r(x,y+h/2-2,w,4,'#e3e2db');
   const sill=(x,y,w)=>r(x,y,w,7,trim)+shade(x+3,y+7,w-6,4,.2);
+  // Raised stucco course: olive body, lit top edge, shadow beneath.
+  const course=(x,y,w,h)=>r(x,y,w,h,'#899080')+r(x,y,w,2,'#aab09f')+shade(x,y+h,w,3,.2);
   // Porch column: square shaft and base, turned middle in white with rose rings.
   const column=x=>{
-    const parts=[[566,572,rose,19,1],[572,608,rail,17,5],[608,614,rose,19,1],[614,640,rail,16,4],[640,646,rose,19,1],[646,651,trim,18,0]];
-    return r(x-3,518,24,8,trim)+r(x,526,18,40,wallDark)+
+    const parts=[[582,588,rose,19,1],[588,622,rail,17,5],[622,628,rose,19,1],[628,651,rail,16,4],[651,657,rose,19,1],[657,662,trim,18,0]];
+    return r(x-3,531,24,8,trim)+r(x,539,18,43,wallDark)+
       parts.map(([a,b,c,w,rx])=>r(x+9-w/2,a,w,b-a,c,`rx="${rx}"`)+r(x+9-w/2,a,w,b-a,'url(#round)',`rx="${rx}"`)).join('')+
-      r(x,651,18,43,wallDark)+r(x+12,526,6,40,'#26232b','opacity=".12"')+r(x+12,651,6,43,'#26232b','opacity=".12"')+r(x-3,694,24,6,trim);
+      r(x,662,18,32,wallDark)+r(x+12,539,6,43,'#26232b','opacity=".12"')+r(x+12,662,6,32,'#26232b','opacity=".12"')+r(x-3,694,24,6,trim);
   };
   const scales=(id,fill,line)=>`<pattern id="${id}" width="16" height="22" patternUnits="userSpaceOnUse"><rect width="16" height="22" fill="${fill}"/>
     <path d="M0 0q0 10 8 10t8-10M-8 11q0 10 8 10t8-10M8 11q0 10 8 10t8-10" fill="none" stroke="${line}" stroke-width="1.1"/></pattern>`;
   const stained=r(726,617,54,76,'url(#glass)')+`<path d="M744 617v76M762 617v76M726 636h54M726 655h54M726 674h54" stroke="#d9ceb6" stroke-width="2"/>`;
-  return `<svg viewBox="345 105 590 660" role="img" aria-label="Front elevation of the two-story house with two gables, a porch and a balcony">
+  return `<svg viewBox="345 25 590 740" role="img" aria-label="Front elevation of the two-story house with two gables, a porch and a balcony">
   <defs>${scales('scalesPale','#c9c3c4','#b0aaab')+scales('scalesGray','#9a9792','#827f7b')+scales('scalesDark','#84928f','#6f7d7b')}
-  <clipPath id="mainGable"><path d="M453 0H940V420H453Z"/></clipPath>
+  <clipPath id="mainGable"><path d="M529 0H940V420H249L529 140Z"/></clipPath>
   <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#4a535a"/><stop offset="1" stop-color="#25292f"/></linearGradient>
   <linearGradient id="round"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#26232b" stop-opacity=".28"/></linearGradient>
   <linearGradient id="underPorch" x2="0" y2="1"><stop stop-color="#26232b" stop-opacity=".3"/><stop offset=".25" stop-color="#26232b" stop-opacity=".12"/><stop offset="1" stop-color="#26232b" stop-opacity=".1"/></linearGradient>
-  <pattern id="shakes" width="62" height="37" patternUnits="userSpaceOnUse" y="466"><rect width="62" height="37" fill="#7f9696"/>
-    <path d="M0 0h16v18H0ZM31 0h17v18H31Z" fill="#87a09f"/><path d="M8 18.5h21v18H8ZM44 18.5h14v18H44Z" fill="#87a09f"/>
-    <path d="M16 0v18M31 0v18M48 0v18M8 18.5v18M29 18.5v18M44 18.5v18M58 18.5v18" stroke="#647c7c" stroke-width="1.3"/>
-    <path d="M0 17.5h62M0 36h62" stroke="#5d7474" stroke-width="2"/></pattern></defs>
+  <pattern id="shakes" width="62" height="47" patternUnits="userSpaceOnUse" y="469"><rect width="62" height="47" fill="#7f9696"/>
+    <path d="M0 0h16v23H0ZM31 0h17v23H31Z" fill="#87a09f"/><path d="M8 23.5h21v23H8ZM44 23.5h14v23H44Z" fill="#87a09f"/>
+    <path d="M16 0v23M31 0v23M48 0v23M8 23.5v23M29 23.5v23M44 23.5v23M58 23.5v23" stroke="#647c7c" stroke-width="1.3"/>
+    <path d="M0 22.5h62M0 46h62" stroke="#5d7474" stroke-width="2"/></pattern></defs>
   <g stroke="none">
-  ${r(377,337,513,423,wall)}
-  ${r(377,710,513,50,wallDark)+r(377,706,513,5,'#a3a998')}
-  ${r(377,646,272,4,'#a3a998')+shade(377,650,272,3,.12)+r(377,455,282,4,'#a3a998')+shade(377,459,282,3,.1)}
-  ${r(884,337,6,423,'#26232b','opacity=".08"')}
-  <g clip-path="url(#mainGable)">${gable(627,120,.83,344,246,192)}</g>
-  ${gable(529,186,.94,344,277)}
-  ${shade(377,344,513,7,.14)+r(672,344,5,113,'#26232b','opacity=".1"')}
-  ${r(481,344,96,108,trim)+sash(489,351,37,96)+sash(532,351,37,96)+sill(475,450,108)}
-  ${r(715,343,60,115,trim)+r(721,349,48,12,'url(#glass)')+r(721,364,48,94,'#dedcd3')+r(727,370,36,64,'url(#glass)')}
-  <path d="M745 370v64M727 391h36M727 413h36" stroke="#dedcd3" stroke-width="2"/>
+  ${r(377,300,513,460,wall)}
+  ${r(377,684,513,76,wallDark)}
+  ${course(377,452,285,11)+course(377,503,273,7)+course(377,642,513,11)+course(377,680,513,4)}
+  ${r(884,300,6,460,'#26232b','opacity=".08"')}
+  <g clip-path="url(#mainGable)">${gable(627,38,1,308,188,116)}</g>
+  ${gable(529,140,1,308,237)}
+  ${shade(377,308,513,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
+  ${r(481,314,96,140,trim)+sash(489,321,37,126)+sash(532,321,37,126)+sill(475,452,108)}
+  ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
+  <path d="M745 337v84M727 365h36M727 393h36" stroke="#dedcd3" stroke-width="2"/>
   ${shade(469,503,120,5,.18)}
   <path d="M470 503Q529 477 588 503V490Q529 461 470 490Z" fill="${trim}"/>
   <path d="M475 491Q529 466 583 491" fill="none" stroke="#f2f1ea" stroke-width="1.5"/>
   ${r(481,503,96,142,trim)+r(489,510,80,21,'url(#glass)')}
   <path d="M509 510v21M529 510v21M549 510v21" stroke="#6b6a6c" stroke-width="1.2"/>
   ${sash(489,537,37,101)+sash(532,537,37,101)+sill(475,643,108)}
-  ${r(650,457,272,9,wallDark)}
-  ${r(650,518,270,182,'url(#underPorch)')}
+  ${r(650,531,270,169,'url(#underPorch)')}
   ${r(714,513,78,187,trim)+r(720,518,66,11,'url(#glass)')+r(719,532,68,168,'#d9ceb6')}
   ${r(726,539,54,75,'url(#glass)')+stained}
   <path d="M744 539v75M762 539v75M726 554h54M726 569h54M726 584h54M726 599h54" stroke="#d9ceb6" stroke-width="2"/>
@@ -197,14 +199,14 @@ function elevation(){
   <ellipse cx="826" cy="578" rx="15" ry="11.5" fill="#2c2a30" stroke="${trim}" stroke-width="1.2"/>
   <text x="826" y="582.5" font-size="12" font-family="Georgia, serif" text-anchor="middle" fill="#f2f1ea">152</text>
   ${r(811,597,30,14,'#875a37')+r(811,597,30,3,'#a06d45')}
-  ${r(658,441,244,17,wall)+shade(658,454,244,4,.15)+[662,776,888].map(x=>r(x,443,14,14,rail)).join('')}
-  ${[664,778,889].map(x=>r(x,356,10,87,'#adb3a7')).join('')}
-  ${repeat(7,i=>r(681+i*13.6,364,6,73,rail))+repeat(7,i=>r(792+i*13.6,364,6,73,rail))}
-  ${r(662,355,238,9,'#b6bbb0')+r(662,355,238,2,'#d9dcd2')+r(664,437,234,5,'#adb3a7')}
-  <path fill="url(#shakes)" d="M650 466H922L934 503H636Z"/>
-  <path fill="#809797" d="M636 503${repeat(15,i=>`h${i%3?20:19}v${[3,1,4,2,3][i%5]}v-${[3,1,4,2,3][i%5]}`)}V506H636Z" opacity=".9"/>
-  ${r(636,505,298,7,trim)+r(650,512,270,6,'#bcbfb5')+shade(650,518,270,5,.22)}
-  <path d="M676 518h17q-14 3-15 16ZM897 518h-17q14 3 15 16Z" fill="${rose}"/>
+  ${r(658,453,244,16,wall)+shade(658,465,244,4,.15)+[662,776,888].map(x=>r(x,455,14,14,rail)).join('')}
+  ${[664,778,889].map(x=>r(x,397,10,56,'#adb3a7')).join('')}
+  ${repeat(7,i=>r(681+i*13.6,405,6,42,rail))+repeat(7,i=>r(792+i*13.6,405,6,42,rail))}
+  ${r(662,396,238,9,'#b6bbb0')+r(662,396,238,2,'#d9dcd2')+r(664,447,234,6,'#adb3a7')}
+  <path fill="url(#shakes)" d="M650 469H922L934 516H636Z"/>
+  <path fill="#809797" d="M636 516${repeat(15,i=>`h${i%3?20:19}v${[3,1,4,2,3][i%5]}v-${[3,1,4,2,3][i%5]}`)}V519H636Z" opacity=".9"/>
+  ${r(636,518,298,7,trim)+r(650,525,270,6,'#bcbfb5')+shade(650,531,270,5,.22)}
+  <path d="M676 531h17q-14 3-15 16ZM897 531h-17q14 3 15 16Z" fill="${rose}"/>
   ${column(660)+column(895)}
   ${r(652,708,280,52,'#a0a299')+r(648,700,288,9,'#b9b8b2')+shade(652,709,280,3,.2)}
   ${r(722,710,136,25,'#b0b1ac')+r(722,710,136,4,'#cfcfca')+r(714,735,152,25,'#a6a7a2')+r(714,735,152,4,'#c9c9c4')+shade(722,731,136,4,.12)}
@@ -237,7 +239,7 @@ function garden(){
     <path fill="#98a06e" d="M0 376Q260 395 630 379V540H0Z"/>
     <path fill="#c28467" d="M380 464H472Q474 494 540 514H359Z"/>
     ${repeat(6,i=>`<use href="#crown" x="${i%2?600:0}" y="${214+i*41}"/>`)}
-    <g transform="translate(-115.4 -41.6) scale(.68)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <g transform="translate(-95.2 -2.6) scale(.648)">${elevation().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
     ${repeat(16,i=>`<use href="#frond" transform="translate(${i%2?588:55} 534) rotate(${i%2?(i*31)%100/2-6:(i*31)%100-50}) scale(${.74+(i%4)*.16})"/>`)}
     ${repeat(14,i=>`<use href="#rosette" transform="translate(${i%2?604-(i*29)%58:38+(i*41)%118} ${383+(i*43)%126}) scale(${.52+(i%5)*.134})"/>`)}
     </g>
