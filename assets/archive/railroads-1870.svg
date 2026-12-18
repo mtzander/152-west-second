@@ -79,9 +79,6 @@
       <text x="235" y="160" font-size="21">Denver Pacific</text>
       <text x="390" y="310">Kansas Pacific</text>
     </g>
-    <g fill="#314c40" text-anchor="middle">
-      <text x="697" y="39" font-size="19">N</text><path d="M697 46l-9 32 9-7 9 7Z"/>
-    </g>
 <g transform="translate(117.1 218.3)">
           <circle r="6" fill="#f6f0df" stroke="#302834" stroke-width="2.6"/>
           <circle r="2.4" fill="#302834"/>
