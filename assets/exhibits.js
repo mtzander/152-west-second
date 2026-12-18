@@ -252,7 +252,7 @@ function garden(){
     <g transform="translate(486 490)">${repeat(13,i=>{const a=-84+i*14, L=[20,23,19,24,21][i%5], f=['#3e6638','#4e7a45','#5a8a4c','#476f40'][(i*3)%4];
       return `<g transform="rotate(${a}) scale(${L/20})"><path d="M0 0C-10-2-11-15 0-20C11-15 10-2 0 0Z" fill="${f}"/><path d="M0-1Q.8-10 0-18" fill="none" stroke="#8fb575" stroke-width=".7" opacity=".6"/></g>`;})}
       ${repeat(6,i=>{const a=-55+i*22; return `<g transform="rotate(${a}) scale(.68)"><path d="M0 0C-10-2-11-15 0-20C11-15 10-2 0 0Z" fill="${['#6a9757','#79a563'][i%2]}"/><path d="M0-1Q.8-10 0-18" fill="none" stroke="#b0d096" stroke-width=".8" opacity=".6"/></g>`;})}</g>
-    <g transform="translate(-25.2 490) scale(1.08 .55) translate(0 -455)"><path fill="url(#pavers)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H492Q508 455 508 461Q506 467 470 468Q448 469 444 474C434 486 424 498 412 512H322C338 498 352 486 362 476Q364 469 344 468Q328 467 328 461Z"/></g>
+    <g transform="translate(-25.2 490) scale(1.08 .55) translate(0 -455)"><path fill="url(#pavers)" stroke="#9a5a47" stroke-width="2" stroke-linejoin="round" d="M330 455H492Q508 455 508 461Q506 467 470 468H446Q441 468 441 473V512H378V473Q378 468 373 468H346Q328 467 328 461Q328 455 330 455Z"/></g>
     <g transform="translate(-25.2 -1.7) scale(1.08)">
     <path fill="#a7b39b" d="M147 448Q150 432 170 433Q190 426 212 432Q236 425 258 431Q282 425 302 432Q322 429 326 446Z"/>
     ${repeat(44,i=>{const x=150+i*4+(i*7)%3, y=437+(i*13)%9; return `<ellipse cx="${x}" cy="${y}" rx="${4.5+(i*3)%3}" ry="${2.6+(i%3)*.6}" transform="rotate(${(i*47)%60-30} ${x} ${y})" fill="${['#c9d1bd','#9fab93','#b6c0a9','#dde2d3','#8e9b85'][i%5]}"/>`;})}
