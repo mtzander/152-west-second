@@ -288,18 +288,13 @@ function bibliography(all=false){
     });
   }
 }
-// A source already marked earlier on the same slide is left out (seen); a claim citing only such
-// sources gets no mark. The slide's source list still shows every claim.
-function flag(node,refs,page=0,seen=new Set()){
-  const ids=refs.split(/\s+/).map(idOf);
+function flag(node,refs,page=0){
+  const ids=refs.split(' ').map(idOf);
   for(const id of ids)if(!numbers.has(id))throw new Error('Missing reference '+id);
-  const shown=[...new Set(ids)].filter(id=>!seen.has(id));
-  if(!shown.length)return;
-  shown.forEach(id=>seen.add(id));
   const group=document.createElement('span');
   group.className='cite';
   group.append('[');
-  shown.forEach((id,i)=>{
+  [...new Set(ids)].forEach((id,i)=>{
     if(i)group.append(', ');
     const b=action(numbers.get(id),event=>{
       event.stopPropagation();
@@ -314,16 +309,14 @@ function flag(node,refs,page=0,seen=new Set()){
   node.append(group);
 }
 function attachClaims(root){
-  const custom=Deck.citeAnchors.join(', '),marked=new Map();
+  const custom=Deck.citeAnchors.join(', ');
   root.querySelectorAll('[data-ref]').forEach(node=>{
     if(node.querySelector('.cite'))return;
-    const slide=node.closest('section')||root;
-    if(!marked.has(slide))marked.set(slide,new Set());
     const anchor=(custom && node.querySelector(custom)) ||
       node.querySelector('figcaption,small:last-child,.directory>b') ||
       node.querySelector('p:last-child, small, b') || node;
     node.dataset.label ||= node.textContent.trim().replace(/\s+/g,' ');
-    flag(anchor,node.dataset.ref,+node.dataset.page||locPage(node.dataset.ref.trim().split(/\s+/)[0]),marked.get(slide));
+    flag(anchor,node.dataset.ref,+node.dataset.page||locPage(node.dataset.ref.trim().split(/\s+/)[0]));
   });
 }
 function switchViews(root,draw){
