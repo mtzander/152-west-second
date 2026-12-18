@@ -124,24 +124,24 @@ function elevation(){
   const wall='#959b8b', wallDark='#868d7d', trim='#cfd0c7', rose='#9e2f63', rail='#e4e2d9', soffit='#7c837b';
   const r=(x,y,w,h,fill,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`;
   const shade=(x,y,w,h,o=.16)=>r(x,y,w,h,'#26232b',`opacity="${o}"`);
-  // Gable: pale rake board over a soffit line and a rose stripe; pale scales above the band, darker below.
-  function gable(cx,top,k,foot,band,leftFoot=foot){
-    const at=y=>(y-top)/k, w=at(foot), lw=at(leftFoot), s=22;
-    const tri=(y0,y1)=>`M${cx} ${y0}L${cx+at(y1)-at(y0)} ${y1}H${cx-at(y1)+at(y0)}Z`;
-    const edge=d=>`M${cx-lw+at(top+d)} ${leftFoot}L${cx} ${top+d}L${cx+w-at(top+d)} ${foot}`;
-    const dot=(dx,side=1)=>{const x=cx+side*dx, y=top+7+dx*k; return r(x-3.5,y-3.5,7,7,rose,`transform="rotate(45 ${x} ${y})"`);};
-    const db=at(band-7);
-    const bh=at(band)-at(top+s);
-    return `<path fill="url(#scalesDark)" d="${tri(top+s,foot)}"/>
-    <path fill="url(#scalesPale)" d="${tri(top+s,band)}"/>
+  // Gable: gray rake board, soffit line and rose stripe as parallel bands of constant depth,
+  // so neighbouring bands share their edges; pale scales above the band, darker below.
+  function gable(cx,top,k,foot,band){
+    const at=y=>(y-top)/k, w=at(foot);
+    const strip=(d0,d1,end,fill,more='')=>[1,-1].map(sd=>
+      `<path fill="${fill}" ${more} d="M${cx} ${top+d0}L${cx+sd*at(end-d0)} ${end}H${cx+sd*at(end-d1)}L${cx} ${top+d1}Z"/>`).join('');
+    const tri=(d,y1)=>`M${cx} ${top+d}L${cx+at(y1-d)} ${y1}H${cx-at(y1-d)}Z`;
+    const dot=(dx,sd=1)=>{const x=cx+sd*dx, y=top+7+dx*k; return r(x-3.5,y-3.5,7,7,rose,`transform="rotate(45 ${x} ${y})"`);};
+    const db=at(band-7), bh=at(band)-at(top+22);
+    return `<path fill="url(#scalesDark)" d="${tri(22,foot)}"/>
+    <path fill="url(#scalesPale)" d="${tri(22,band)}"/>
     ${r(cx-bh,band-4,bh*2,8,rose)}
-    <path fill="none" stroke="#26232b" stroke-opacity=".22" stroke-width="7" d="${edge(s+4)}"/>
-    <path fill="none" stroke="${rose}" stroke-width="5" d="${edge(s-1)}"/>
-    <path fill="none" stroke="${soffit}" stroke-width="4" d="${edge(s-5.5)}"/>
-    <path fill="#959a95" d="M${cx} ${top}L${cx+w+5} ${foot+4}h-9L${cx} ${top+14}L${cx-lw+4} ${leftFoot+4}h-9Z"/>
-    <path fill="none" stroke="#6c716c" stroke-width="2" d="M${cx-lw-4} ${leftFoot+3}L${cx} ${top+13}L${cx+w+4} ${foot+3}"/>
-    <path fill="none" stroke="#d6d8d1" stroke-width="2.5" d="M${cx-lw-4} ${leftFoot+3}L${cx} ${top+1}L${cx+w+4} ${foot+3}"/>
-    ${dot(0)+dot(db)+(lw>db+8?dot(db,-1):'')+dot(w-9)+(lw===w?dot(w-9,-1):'')}`;
+    ${strip(22.5,29,foot,'#26232b','opacity=".16"')}
+    ${strip(17.5,23,foot,rose)}
+    ${strip(13.5,18,foot,soffit)}
+    ${strip(0,14,foot+5,'#959a95')}
+    <path fill="none" stroke="#d6d8d1" stroke-width="2.5" d="M${cx-at(foot+4)} ${foot+4}L${cx} ${top+1.2}L${cx+at(foot+4)} ${foot+4}"/>
+    ${dot(0)+dot(db)+dot(db,-1)+dot(w-9)+dot(w-9,-1)}`;
   }
   // One double-hung sash: thin frame, tinted glass with a faint reflection, meeting rail.
   const sash=(x,y,w,h)=>r(x,y,w,h,'#e3e2db')+r(x+3,y+3,w-6,h-6,'url(#glass)')+
@@ -159,6 +159,7 @@ function elevation(){
   const stained=r(726,617,54,76,'url(#amber)')+`<path d="M744 617v76M762 617v76M726 642h54M726 667h54" stroke="#d9ceb6" stroke-width="2"/>`;
   return `<svg viewBox="345 105 590 660" role="img" aria-label="Front elevation of the two-story house with two gables, a porch and a balcony">
   <defs>${scales('scalesPale','#c2bcb8','#aaa4a0')+scales('scalesDark','#84928f','#6f7d7b')}
+  <clipPath id="mainGable"><path d="M453 0H940V420H453Z"/></clipPath>
   <linearGradient id="amber" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#b8743a"/><stop offset=".45" stop-color="#cf9a4a"/><stop offset=".75" stop-color="#a9583a"/><stop offset="1" stop-color="#c88d45"/></linearGradient>
   <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#4a535a"/><stop offset="1" stop-color="#25292f"/></linearGradient>
   <linearGradient id="round"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#26232b" stop-opacity=".28"/></linearGradient>
@@ -172,7 +173,7 @@ function elevation(){
   ${r(377,710,513,50,wallDark)+r(377,706,513,5,'#a3a998')}
   ${r(377,646,272,4,'#a3a998')+shade(377,650,272,3,.12)+r(377,455,282,4,'#a3a998')+shade(377,459,282,3,.1)}
   ${r(884,337,6,423,'#26232b','opacity=".08"')}
-  ${gable(627,120,.79,338,246,232)}
+  <g clip-path="url(#mainGable)">${gable(627,120,.79,338,246)}</g>
   ${gable(529,186,.94,345,277)}
   ${r(377,332,513,8,rose)+shade(377,340,513,7,.14)}
   ${r(481,344,96,108,trim)+sash(489,351,37,96)+sash(532,351,37,96)+sill(475,450,108)}
