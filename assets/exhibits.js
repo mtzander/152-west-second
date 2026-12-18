@@ -270,21 +270,23 @@ $('#prairie').innerHTML=prairie();
 $('.sewing').insertAdjacentHTML('afterbegin',stitch());
 $('.house').innerHTML=garden();
 // The October and September plats meet at y=320. Label the three surveyed
-// town sites and keep their original place names and the confluence visible.
+// town sites at the centroid of each outline (Highland: its part on the sheet)
+// and keep their original place names and the confluence visible.
 function townDetail(surface){
+  const leaders='M190 70H226M187 424H392M640 250H612L590 227';
   surface.insertAdjacentHTML('afterbegin', `<svg class="townLabels" viewBox="0 0 840 688" aria-hidden="true">
     <g fill="#34483f" stroke="#fff8e8" stroke-width="2.5">
-      <path d="M170 76H253L273 95M173 244H294L321 225M602 103H560L538 143" fill="none" stroke-width="6"/>
-      <path d="M170 76H253L273 95M173 244H294L321 225M602 103H560L538 143" fill="none" stroke="#34483f"/>
-      <circle cx="273" cy="95" r="7"/><circle cx="321" cy="225" r="7"/><circle cx="538" cy="143" r="7"/>
+      <path d="${leaders}" fill="none" stroke-width="6"/>
+      <path d="${leaders}" fill="none" stroke="#34483f"/>
+      <circle cx="233" cy="70" r="7"/><circle cx="399" cy="424" r="7"/><circle cx="585" cy="222" r="7"/>
     </g>
     <g font-family="Georgia,serif" text-anchor="middle" font-size="27" fill="#fff8e8">
-      <rect x="34" y="54" width="156" height="44" rx="3" fill="#34483f"/>
-      <text x="112" y="85">Highland</text>
-      <rect x="50" y="222" width="137" height="44" rx="3" fill="#34483f"/>
-      <text x="118" y="253">Auraria</text>
-      <rect x="599" y="81" width="184" height="44" rx="3" fill="#34483f"/>
-      <text x="691" y="112">Denver City</text>
+      <rect x="34" y="48" width="156" height="44" rx="3" fill="#34483f"/>
+      <text x="112" y="79">Highland</text>
+      <rect x="50" y="402" width="137" height="44" rx="3" fill="#34483f"/>
+      <text x="118" y="433">Auraria</text>
+      <rect x="640" y="228" width="184" height="44" rx="3" fill="#34483f"/>
+      <text x="732" y="259">Denver City</text>
     </g>
     <g font-family="Georgia,serif" font-style="italic" font-size="26" fill="#214d60" paint-order="stroke" stroke="#fff8e8" stroke-width="6">
       <text transform="translate(504 45)">South Platte River</text>
