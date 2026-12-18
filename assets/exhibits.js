@@ -1,28 +1,8 @@
 'use strict';
-const $ = selector => document.querySelector(selector);
-const slides = [...document.querySelectorAll('section')];
-const chapters = [
-  ['Intro','The house, its lot and historic maps'],
-  ['Land','Cheyenne and Arapaho homeland, the land claim and railroads'],
-  ['Broadway','The subdivision, farms and streetcars'],
-  ['Building','The six houses, first sales and foreclosure'],
-  ['Residents','Tenants, families and landlords from 1891 to 1950'],
-  ['Baker','Postwar rentals, South Broadway and historic preservation'],
-  ['Today','Renovations, sale prices and the house today']
-];
-const sources = new Map();
-const dialog = $('dialog'), panel = $('#panel');
-let current = 0;
-const pad = i => String(i).padStart(2,'0');
-const repeat = (count, fn) => Array.from({length:count}, (_,i)=>fn(i)).join('');
-const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const action = (caption,fn,cls='') => {
-  const btn = document.createElement('button');
-  btn.textContent = caption;
-  btn.className = cls;
-  btn.onclick = fn;
-  return btn;
-};
+// Exhibits for 152 West Second Avenue: drawings, maps, charts and the chain of title.
+// Runs after engine/runtime/deck.js (which provides $, action, pin, read, flag, openPanel,
+// switchViews, ...) and before Deck.start(). Everything project-specific in the runtime
+// plugs in through the Deck hooks registered here.
 
 // Parcel diagrams follow the deed measurements and the axes in data/neighborhood.yaml.
 const brick='#8c2850', ink='#302834', paper='#faf8ef', shade='#d8e1d3';
@@ -57,15 +37,6 @@ graphic('#survey',550,516,'The patent covers four forty-acre tracts. The norther
     const x=58+i%4*108,y=48+Math.floor(i/4)*108;
     return box(x,y,108,108,[1,5,9,10].includes(i)?brick:shade)+([1,5,9,10].includes(i)?label(x+(i===5?82:54),y+62,'40',28,paper):'');
   })+label(274,508,'One mile',17));
-// Share the same pointer and anchor with the map comparison. The dot
-// marks the supplied position within the drawn or scanned sheet.
-function pin(surface,x,y){
-  const marker=document.createElement('span');
-  marker.className='marker';marker.textContent='152';
-  marker.style.left=x*100+'%';marker.style.top=y*100+'%';
-  marker.setAttribute('aria-label','Site of 152 West Second Avenue');
-  surface.append(marker);
-}
 
 // The survey detail uses a 494-by-491 pixel section, with 152 at (301.5,303).
 pin($('#survey'),(58+432*(301.5-134)/494)/550,(48+432*(303-84)/491)/516);
@@ -195,6 +166,7 @@ const ornament=`<svg viewBox="0 0 128 40" aria-hidden="true" fill="none" stroke=
   <path d="M1 32h33L64 2l30 30h33M17 36h19L64 8l28 28h19M47 20l-9-9-21 21m9 0 12-12 5 5M51 29q13 15 26 0M58 22l6-6 6 6-6 6Z"/>
   <circle cx="64" cy="22" r="2" fill="currentColor"/><path d="M39 8v-6m-1 24v6m47-9 6-6 15 15"/>
 </svg>`;
+Deck.ornament=ornament;
 function garden(){
   const leaf=repeat(11,i=>{
     const y=-11-i*14;
@@ -297,86 +269,6 @@ function stitch(){
 $('#prairie').innerHTML=prairie();
 $('.sewing').insertAdjacentHTML('afterbegin',stitch());
 $('.house').innerHTML=garden();
-
-function openPanel(title,expanded=false){
-  $('#panelTitle').textContent = title;
-  panel.replaceChildren();
-  dialog.classList.toggle('expanded',expanded);
-  if(!dialog.open) dialog.showModal();
-  panel.scrollTop=0;
-}
-$('#dismiss').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{if(!dialog.open)panel.replaceChildren()});
-dialog.addEventListener('click',event=>{
-  const r=dialog.getBoundingClientRect();
-  if(event.target===dialog && (event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)) dialog.close();
-});
-
-
-const {files, titles, chain} = window.ARCHIVE;
-const numbers=new Map(Object.keys(titles).map((k,i)=>[k,i+1]));
-const records=new Set(window.ARCHIVE.records);
-function registerSources(entries){
-  entries.forEach(s=>sources.set(s.id,s));
-  sources.get('fag-reathel-kallstrom').cite+=' Family photograph 307020348, circa 1929, contributed by Shanda Berhow, 6 November 2024.';
-}
-
-async function request(url){
-  const response=await fetch(url);
-  if(!response.ok)throw Error(response.status);
-  return response;
-}
-async function withSources(container,resume){
-  const note=document.createElement('p');
-  note.setAttribute('role','status');
-  note.textContent='Loading sources…';
-  container.replaceChildren(note);
-  try{
-    const response=await request('assets/sources.json');
-    registerSources(await response.json());
-  }catch{
-    note.replaceChildren('Could not load sources. ',action('Try again',resume));
-    return;
-  }
-  if(note.isConnected && note.closest('dialog').open)resume();
-}
-const reader=$('#reader');
-const idOf=token=>token.split('@')[0];
-// A token such as "nrhp-baker@19" opens PDF page 19 when the reader holds it.
-const locPage=(token,fallback=0)=>{
-  const [id,loc]=token.split('@'),n=parseInt(loc);
-  const k=loc?(files[id]||[]).findIndex(f=>f.page===n||f.n===n):-1;
-  return k>=0?k:fallback;
-};
-function setImage(img,key,index=0,preview){
-  img.alt=titles[key];
-  img.onerror=()=>{img.alt='Could not load '+titles[key]+'.'};
-  img.src=preview ? 'assets/images/'+preview+'.webp' : 'assets/archive/'+key+'-'+index+'.jpg';
-}
-function refLink(id,label,open){
-  const a=document.createElement('a');
-  a.href=id; a.target='_blank';a.rel='noopener';a.textContent=label+' →';open.append(a);
-}
-function citeText(token){
-  const [id,loc]=token.split('@');
-  const source=sources.get(id);
-  const cite=source.cite.replace(/,? https?:\/\/[^ ]+\./g,'.').replaceAll('..','.');
-  return `<b>${numbers.get(id)} · ${escapeHTML(source.group)}${loc?' · p'+(/[-,]/.test(loc)?'p':'')+'. '+loc.replaceAll('-','–'):''}</b><p>${cite}</p>`;
-}
-function sourceButton(id,fn){
-  const b=action('',fn,'refrow');
-  b.innerHTML=`<span>${numbers.get(id)}</span><div>${escapeHTML(titles[id])}</div>`;
-  return b;
-}
-// Coordinates relative to each north-up sheet, independent of display size.
-// Section 10 runs x=134–628 and y=84–575 on the 760px survey detail.
-// The house is ~1790 ft east and ~2356 ft south of its NW corner.
-const sheetPins={
-  'survey-plat-1862-0':[(415+395)/2300,(279+337)/1929],
-  'survey-plat-1862-1':[301.5/760,303/618],
-  'nrhp-baker-12':[403/660,346/860],
-  'robinson-1887-1':[190/500,230/420]
-};
 // The October and September plats meet at y=320. Label the three surveyed
 // town sites and keep their original place names and the confluence visible.
 function townDetail(surface){
@@ -430,202 +322,40 @@ function markHouseholds(surface){
   outline.setAttribute('aria-hidden','true');
   surface.append(outline);
 }
-function read(tokens,first=0,start=0){
-  const refs=tokens.trim().split(/\s+/);
-  reader.innerHTML=`<div class="bar"><h2 id="readerTitle">Source</h2></div>
-    <div class="readbody"><div class="repro"><div class="canvas"></div><div class="pages"></div></div>
-    <div class="annotation"><div class="citation"></div><div class="other"></div></div></div>`;
-  const close=action('×',()=>reader.close(),'close');
-  close.setAttribute('aria-label','Close source');reader.firstChild.append(close);
-  if(!reader.open)reader.showModal();
-  const view=$('.canvas'), row=$('.pages'), cite=$('.citation'), list=$('.other');
-  if(!sources.size)return withSources(view,()=>read(tokens,first,start));
-  function select(n,i=0){
-    const token=refs[n], id=idOf(token), s=sources.get(id),pages=files[id]||[];
-    const hasText=records.has(id);
-    reader.classList.toggle('single',!pages.length&&!hasText);
-    view.replaceChildren();row.replaceChildren();list.replaceChildren();
-    cite.innerHTML=citeText(token);
-    if(s.url)refLink(s.url,'Original source',cite);
-    if(refs.length>1){
-      list.innerHTML='<b>Other sources for this passage</b>';
-      refs.forEach((t,j)=>{
-        if(n!==j)list.append(sourceButton(idOf(t),()=>select(j,j===0?start:locPage(t))));
-      });
-    }
-    $('.annotation').scrollTop=0;
-    if(pages.length && i!==-1){
-      const page=pages[i]||pages[0];
-      const img=new Image();
-      if(id==='news-1890-01-01-eye'||id.startsWith('eye-')||id==='news-1940-12-01'){
-        img.className='newsprint';
-      }
-      const status=document.createElement('span');status.textContent='Loading scan…';
-      const index=pages.indexOf(page),stem=id+'-'+index,point=sheetPins[stem];
-      const census=stem==='census-1950-0';
-      const surface=(point||census)?document.createElement('div'):view;
-      if(surface!==view){
-        surface.className='registered';
-        view.append(surface);
-      }
-      surface.append(status,img);
-      img.onload=()=>{
-        status.remove();
-        if(surface!==view)surface.style.setProperty('--aspect',img.naturalWidth/img.naturalHeight);
-        if(census)markHouseholds(surface);
-        if(point){
-          pin(surface,...point);
-          if(stem==='survey-plat-1862-0'){
-            const camp=document.createElement('span');
-            camp.className='weldRing';
-            camp.setAttribute('aria-label','Camp Weld');
-            surface.append(camp);
-          }
-        }
-      };
-      img.addEventListener('error',()=>status.replaceChildren('Could not load the scan. ',action('Try again',()=>select(n,i))));
-      // The nomination was printed sideways. Show the north-up version
-      // on both the slide and the corresponding page in the reader.
-      setImage(img,id,index,stem==='nrhp-baker-12'?stem:undefined);
-      if(pages.length>1){
-        const prev=action('← Previous',()=>select(n,i-1)),next=action('Next →',()=>select(n,i+1));
-        prev.disabled=i===0;next.disabled=i===pages.length-1;
-        row.append(prev,(i+1)+' / '+pages.length,next);
-      }
-      if(page.page)row.append('PDF p. '+page.page);
-      if(hasText && start===-1)row.append(action('Transcript',()=>select(n,-1)));
-    }else if(hasText){
-      if(pages.length)row.append(action('Original clipping',()=>select(n,0)));
-      const article=document.createElement('article');
-      view.append(article);
-      article.textContent='Loading record…';
-      request('assets/texts/'+id+'.txt').then(response=>response.text()).then(t=>article.textContent=t)
-        .catch(()=>article.replaceChildren('Could not load the record. ',action('Try again',()=>select(n,i))));
-    }
-    view.scrollTop=view.scrollLeft=0;
-  }
-  select(first,first===0?start:locPage(refs[first]));
-}
-reader.onclose=()=>{if(!reader.open)reader.replaceChildren()};
-function bibliography(all=false){
-  openPanel(all?'Sources':'Sources for this slide');
-  if(!sources.size)return withSources(panel,()=>bibliography(all));
-  panel.append(action(all?'← This slide':'Search all '+sources.size+' sources',()=>bibliography(!all),'action'));
-  const list=document.createElement('div');
-  function entry(token,page=0){
-    const id=idOf(token),count=files[id]?.length,url=sources.get(id).url;
-    if(!count&&!records.has(id)){
-      // Nothing to open beyond the citation itself: show it, with a link out.
-      const d=document.createElement('div');
-      d.className='source';d.innerHTML=citeText(token);
-      if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
-        a.innerHTML='<span>Original source →</span>';d.append(a);}
-      return d;
-    }
-    const b=action('',()=>read(token,0,page),'source');
-    b.innerHTML=citeText(token)+`<span>${count?count+(count===1?' image':' images'):'Record'} →</span>`;
-    return b;
-  }
-  if(all){
-    const input=document.createElement('input');
-    input.placeholder='Search by name, year, title or record number';
-    input.setAttribute('aria-label','Search bibliography');
-    input.type='text';
-    const groups=document.createElement('select'), result=document.createElement('small');
-    groups.setAttribute('aria-label','Source type');
-    groups.add(new Option('All collections',''));
-    [...new Set([...sources.values()].map(s=>s.group))].sort().forEach(g=>groups.add(new Option(g,g)));
-    const filter=document.createElement('div');filter.className='filter';
-    const scope=document.createElement('select');
-    scope.setAttribute('aria-label','Where sources appear');
-    scope.add(new Option('All sources',''));
-    scope.add(new Option('Slides','slides'));
-    scope.add(new Option('Maps','maps'));
-    const uses={slides:new Set(),maps:new Set(atlas.map(item=>item[2]))};
-    uses.maps.add('robinson-1887-south');
-    const locations=new Map();
-    slides.forEach((slide,n)=>{
-      slide.querySelectorAll('[data-ref],[data-story]').forEach(el=>{
-        const toks=(el.dataset.ref||el.dataset.story).split(/\s+/),ids=toks.map(idOf);
-        ids.forEach((id,i)=>{
-          uses.slides.add(id);
-          if(!locations.has(id))locations.set(id,new Map());
-          if(!locations.get(id).has(n))locations.get(id).set(n,i?locPage(toks[i]):+el.dataset.page||locPage(toks[i]));
-        });
-      });
-    });
-    loadChart().then(()=>{
-      if(!scope.isConnected)return;
-      uses.chart=window.ownershipSources();
-      uses.extra=new Set([...sources.keys()].filter(id=>!uses.slides.has(id)&&!uses.chart.has(id)&&!uses.maps.has(id)));
-      scope.add(new Option('Ownership chart','chart'));
-      scope.add(new Option('Other records','extra'));
-    }).catch(()=>{loadingChart=null});
-    filter.append(input,scope,groups);panel.append(filter,result,list);
-    input.oninput=scope.onchange=groups.onchange=()=>{
-      const term=input.value.trim().toLowerCase();
-      const matches=[...sources.values()].filter(s=>(!scope.value||uses[scope.value].has(s.id))&&
-        (!groups.value||groups.value===s.group)&&
-        (numbers.get(s.id)+' '+s.id+' '+s.group+' '+s.cite+' '+titles[s.id]).toLowerCase().includes(term));
-      list.replaceChildren(...matches.map(s=>{
-        const spots=locations.get(s.id);
-        const item=entry(s.id,spots?.values().next().value||0);
-        if(!spots)return item;
-        const wrap=document.createElement('div'),links=document.createElement('div');
-        links.className='sourceJumps';
-        links.append('In the slides');
-        for(const n of spots.keys()){
-          const b=action(pad(n+1),()=>{dialog.close();show(n)});
-          b.title=slides[n].dataset.name;
-          b.setAttribute('aria-label','Slide '+(n+1)+' · '+b.title);
-          links.append(b);
-        }
-        wrap.append(item,links);return wrap;
-      }));
-      result.textContent=matches.length+' of '+sources.size+' sources';
-    };
-    input.oninput();input.focus();
-  }else {
-    panel.append(list);
-    slides[current].querySelectorAll('[data-ref]').forEach(claim=>{
-      const title=document.createElement('p');
-      title.className='excerpted';
-      title.textContent=claim.dataset.label;
-      list.append(title,...claim.dataset.ref.split(/\s+/).map((t,i)=>entry(t,i?locPage(t):+claim.dataset.page||locPage(t))));
-    });
-  }
-}
-$('#sources').onclick=()=>bibliography(true);
-function flag(node,refs,page=0){
-  const ids=refs.split(' ').map(idOf);
-  for(const id of ids)if(!numbers.has(id))throw new Error('Missing reference '+id);
-  const group=document.createElement('span');
-  group.className='cite';
-  group.append('[');
-  [...new Set(ids)].forEach((id,i)=>{
-    if(i)group.append(', ');
-    const b=action(numbers.get(id),event=>{
-      event.stopPropagation();
-      read(refs,ids.indexOf(id),page);
-    });
-    b.title=titles[id];
-    b.setAttribute('aria-label','Source '+numbers.get(id)+' · '+titles[id]);
-    group.append(b);
-  });
-  group.append(']');
-  group.onclick=event=>{event.stopPropagation();read(refs,0,page)};
-  node.append(group);
-}
-function attachClaims(root){
-  root.querySelectorAll('[data-ref]').forEach(node=>{
-    if(node.querySelector('.cite'))return;
-    const anchor=node.querySelector('.atlas figcaption span, .weld blockquote cite') ||
-      node.querySelector('figcaption,small:last-child,.directory>b') ||
-      node.querySelector('p:last-child, small, b') || node;
-    node.dataset.label ||= node.textContent.trim().replace(/\s+/g,' ');
-    flag(anchor,node.dataset.ref,+node.dataset.page||locPage(node.dataset.ref.trim().split(/\s+/)[0]));
-  });
-}
+
+// Slide scans and reader views with drawings over them (engine: Deck.scans, Deck.reader).
+Deck.scans['survey-plat-1862-0-towns']={
+  title:'Open the original survey for this part of the map',
+  alt:'Auraria and Denver City on opposite banks of Cherry Creek, Highland across the South Platte and the future site of 152 to the south.',
+  refs:holder=>holder.closest('figure').dataset.ref,
+  // The October and September plats meet at y=320: open the one that was clicked.
+  pick(event,img){
+    if(!event.detail)return 0;
+    const bounds=img.getBoundingClientRect();
+    return event.clientY<bounds.top+bounds.height*320/688?1:0;
+  },
+  draw:townDetail
+};
+Deck.scans['survey-plat-1862-0-weld']={
+  alt:'Camp Weld and the site of 152 West Second, about a mile and a third apart in a straight line.',
+  draw:weldDetail
+};
+Deck.scans['sanborn-1903-1-block']={draw:surface=>pin(surface,173/761,147/588)};
+Deck.scans['sanborn-1903-1']={draw(surface){
+  // Sheet 82, scaled from its original pixel coordinates after cropping.
+  pin(surface,103/1320,141/565);
+  surface.insertAdjacentHTML('beforeend','<span class="lumber">Fleming Brothers</span>');
+}};
+Deck.scans['census-1950-0']={draw:markHouseholds};
+Deck.reader['census-1950-0']=markHouseholds;
+Deck.reader['survey-plat-1862-0']=surface=>{
+  const camp=document.createElement('span');
+  camp.className='weldRing';
+  camp.setAttribute('aria-label','Camp Weld');
+  surface.append(camp);
+};
+Deck.citeAnchors.push('.atlas figcaption span','.weld blockquote cite');
+
 // The instrument follows every grid sample. Keep both axes linear and apply
 // the same 20x vertical exaggeration even though the transects differ in length.
 function profileLine(name){
@@ -691,14 +421,9 @@ function profileLine(name){
   };
   seek(house);
 }
-function switchViews(root,draw){
-  const buttons=[...root.querySelectorAll('.viewSwitch button')];
-  buttons.forEach((btn,i)=>btn.onclick=()=>{
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-    draw(i,btn);
-  });
-}
-function landscape(slide){
+
+// Lazy exhibits, drawn when their slide is first shown (engine: Deck.prepare).
+Deck.prepare.push(slide=>{
   if(slide.classList.contains('landform')){
     switchViews(slide,(i,b)=>{
       slide.querySelectorAll('.wide>p').forEach((p,j)=>p.hidden=i!==j);
@@ -706,18 +431,6 @@ function landscape(slide){
     });
     profileLine('Downtown');
   }
-  slide.querySelectorAll('aside').forEach(aside=>{
-    if(aside.querySelector('.viewSwitch')){
-      switchViews(aside,i=>aside.querySelectorAll(':scope > :not(.viewSwitch)').forEach((el,j)=>el.hidden=i!==j));
-    }
-  });
-}
-
-// Hidden slides must not start image requests, even when opening a deep link.
-function prepareSlide(slide){
-  if(slide.dataset.ready)return;
-  slide.dataset.ready='true';
-  landscape(slide);
   if(slide.querySelector('#territory'))drawTerritory();
   const lake=slide.querySelector('#lakeMap');
   if(lake){
@@ -775,45 +488,7 @@ function prepareSlide(slide){
   slide.querySelectorAll('.atlas img').forEach(img=>{
     img.src=mapAsset('block',img.closest('.atlas').dataset.map);
   });
-  slide.querySelectorAll('[data-scan]').forEach(holder=>{
-    const id=holder.dataset.scan,i=+holder.dataset.page||0;
-    const detail=holder.dataset.detail;
-    const refs=detail==='towns'?holder.closest('figure').dataset.ref:id;
-    const btn=action('',event=>{
-      let first=0;
-      if(detail==='towns' && event.detail){
-        const bounds=img.getBoundingClientRect();
-        if(event.clientY<bounds.top+bounds.height*320/688)first=1;
-      }
-      read(refs,first,i);
-    },'scan');
-    btn.title=detail==='towns'?'Open the original survey for this part of the map':'Open source · '+titles[id];
-    const img=new Image();
-    setImage(img,id,i,id+'-'+i+(detail?'-'+detail:''));
-    const surface=document.createElement('span');
-    surface.className='sheet';surface.append(img);
-    if(holder.hasAttribute('aria-label'))img.alt=holder.getAttribute('aria-label');
-    if(detail==='block')pin(surface,173/761,147/588);
-    else if(id==='sanborn-1903' && i===1){
-      // Sheet 82, scaled from its original pixel coordinates after cropping.
-      pin(surface,103/1320,141/565);
-      surface.insertAdjacentHTML('beforeend','<span class="lumber">Fleming Brothers</span>');
-    }
-    if(id==='census-1950')markHouseholds(surface);
-    const point=sheetPins[id+'-'+i];
-    if(detail==='towns'){
-      img.alt='Auraria and Denver City on opposite banks of Cherry Creek, Highland across the South Platte and the future site of 152 to the south.';
-      townDetail(surface);
-    }else if(detail==='weld'){
-      img.alt='Camp Weld and the site of 152 West Second, about a mile and a third apart in a straight line.';
-      weldDetail(surface);
-    }else if(point)pin(surface,...point);
-    btn.append(surface);holder.append(btn);
-  });
-}
-function preparePrint(){slides.forEach(prepareSlide)}
-addEventListener('beforeprint',preparePrint);
-
+});
 
 function mapAsset(mode,year){
   return 'assets/archive/'+mode+'-'+year+'.webp';
@@ -955,7 +630,6 @@ document.querySelectorAll('.atlas').forEach(fig=>{
   fig.lastChild.append(action('Compare years →',()=>explore(y)));
 });
 
-document.querySelectorAll('[data-story]').forEach(button=>button.onclick=()=>read(button.dataset.story,0,records.has(button.dataset.story)?-1:0));
 $('#platCompare').onclick=()=>explore(null,{...mapState,a:'1873',b:'1890'});
 // The ownership chart and all transaction notes load on first use.
 let loadingChart;
@@ -983,10 +657,6 @@ function ownership(index=0){
 document.querySelectorAll('[data-graph]').forEach(b=>b.onclick=()=>ownership(+b.dataset.graph));
 $('#tree').onclick=()=>ownership();
 drawSalePrices();
-// Capture the text before adding citation numbers or loading the maps.
-const slideText=slides.map(slide=>slide.textContent.replace(/\s+/g,' '));
-attachClaims($('#stage'));
-
 // Use the date of the money, which can differ from the date of the slide.
 function purchasingPower(year,value){
   const {years,start,august2026}=window.ARCHIVE.prices;
@@ -1028,98 +698,24 @@ function priceBand(host,pairs){
     host.append(pair);
   }
 }
-function contents(){
-  openPanel('Contents');
-  panel.innerHTML=`<div class="slideIndex">
-    <div><input type="search" aria-label="Search slides" placeholder="Find a name, year or topic">
-      <div class="chapters"></div></div>
-    <div class="results"></div></div>
-    <p class="hint">Use ← and → to move, C for contents, S for sources, M for maps, O for title and F for full screen.</p>`;
-  const field=$('.slideIndex input'), results=$('.slideIndex .results'), buttons=$('.chapters');
-  const rows=slides.map((slide,n)=>{
-    const {era,name,date}=slide.dataset;
-    const button=action('',()=>{dialog.close();show(n)},'jump');
-    const when=date.split('/').at(-1).trim();
-    button.innerHTML=`<span>${pad(n+1)}</span>${escapeHTML(name)}<span>${escapeHTML(when)}</span>`;
-    if(n===current)button.setAttribute('aria-current','page');
-    return {button,chapter:Number(era),text:[name,date,slideText[n]].join(' ').toLowerCase()};
-  });
-  function list(chapter){
-    const query=field.value.trim().toLowerCase();
-    [...buttons.children].forEach((b,i)=>b.setAttribute('aria-pressed',!query&&i===chapter));
-    const found=rows.filter(r=>query?r.text.includes(query):r.chapter===chapter);
-    results.replaceChildren(...found.map(r=>r.button));
-    if(!found.length)results.textContent='No slides found. Try a different name or year.';
-    results.scrollTop=0;
-    if(!query)results.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
-  }
-  chapters.forEach(([title,detail],i)=>{
-    const btn=action(title,()=>{field.value='';list(i)});
-    const summary=document.createElement('span');
-    summary.textContent=detail;
-    btn.append(summary);
-    buttons.append(btn);
-  });
-  field.oninput=()=>list(Number(slides[current].dataset.era));
-  list(Number(slides[current].dataset.era));
-}
-$('#contents').onclick=contents;
-slides.forEach((slide,n)=>{
-  const title=slide.dataset.title || slide.querySelector('h1,h2').innerHTML.replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
-  slide.dataset.name=title;
-  slide.setAttribute('aria-label',(n+1)+' of '+slides.length+' · '+title);
-  const head=document.createElement('header');
-  head.innerHTML='<b>152 West 2nd Avenue</b>'+ornament+'<span>'+slide.dataset.date+'</span>';
-  const foot=document.createElement('footer');
-  if(slide.dataset.money){
-    priceBand(foot,slide.dataset.money.split(' ').map(p=>p.split(':')));
-    foot.title=slide.dataset.credit;
-  }else foot.innerHTML='<span>'+slide.dataset.credit+'</span>';
-  slide.prepend(head);slide.append(foot);
-});
-function fit(){
-  const scale=Math.min(innerWidth/1440,$('main').clientHeight/810);
-  $('#stage').style.transform='scale('+scale+')';
-  $('#stage').style.width=1440*scale+'px';
-  $('#stage').style.height=810*scale+'px';
-}
-function show(n){
-  current=Math.min(slides.length-1,Math.max(0,n));
-  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
-  const slide=slides[current];
-  prepareSlide(slide);
-  document.body.classList.toggle('night',slide.classList.contains('dark'));
-  $('#counter').textContent=pad(current+1)+' / '+slides.length;
-  $('#back').disabled=current===0;
-  $('#forward').disabled=current===slides.length-1;
-  const hash='#'+(current+1);
-  if(location.hash!==hash && location.protocol!=='about:') history.replaceState(null,'',hash);
-}
-function fromHash(){show((parseInt(location.hash.slice(1),10)||1)-1)}
-function toggleScreen(){
-  if(document.fullscreenElement) document.exitFullscreen();
-  else document.documentElement.requestFullscreen().catch(()=>$('#full').hidden=true);
-}
-$('#full').hidden=!document.fullscreenEnabled;
-$('#full').onclick=toggleScreen;
-$('#back').onclick=()=>show(current-1);
-$('#forward').onclick=()=>show(current+1);
-addEventListener('keydown',e=>{
-  if(dialog.open || reader.open || e.target.matches("input,select") || e.ctrlKey || e.metaKey || e.altKey) return;
-  const key=e.key.toLowerCase();
-  if(key===' ' && e.target.closest('button')) return;
-  const handlers={
-    arrowleft:()=>show(current-1),pageup:()=>show(current-1),
-    arrowright:()=>show(current+1),pagedown:()=>show(current+1),' ':()=>show(current+1),
-    home:()=>show(0),end:()=>show(slides.length-1),
-    c:contents,s:()=>bibliography(true),m:()=>explore(),o:()=>ownership(),f:()=>{if(document.fullscreenEnabled)toggleScreen()}
-  };
-  if(Object.hasOwn(handlers,key)){e.preventDefault();handlers[key]()}
-});
-addEventListener('hashchange',fromHash);
-addEventListener('resize',fit);
-fromHash();fit();
-if(new URLSearchParams(location.search).get('view')==='maps')explore();
+
+// Inflation-adjusted prices in the footer of slides with data-money (engine: Deck.footer).
+Deck.footer=(slide,foot)=>{
+  if(!slide.dataset.money)return false;
+  priceBand(foot,slide.dataset.money.split(' ').map(p=>p.split(':')));
+  foot.title=slide.dataset.credit;
+  return true;
+};
+// Where sources appear, for the bibliography filter (engine: Deck.scopes).
+Deck.scopes.push(
+  ()=>({key:'maps',label:'Maps',ids:new Set([...atlas.map(item=>item[2]),'robinson-1887-south'])}),
+  ()=>({key:'chart',label:'Ownership chart',
+        ids:loadChart().then(()=>window.ownershipSources()).catch(error=>{loadingChart=null;throw error})})
+);
+Deck.keys.m=()=>explore();
+Deck.keys.o=()=>ownership();
+Deck.ready.push(()=>{if(new URLSearchParams(location.search).get('view')==='maps')explore()});
+Deck.ready.push(()=>{
 
 // A schematic cable car and the route south from downtown.
 $('#streetcar').innerHTML=`<svg viewBox="0 0 620 506" role="img" aria-label="Illustrated Broadway cable car. Horse cars to Alameda in 1878, cable cars to Alameda in 1888 and electric service south from Alameda in 1889.">
@@ -1141,3 +737,4 @@ ${repeat(10,i=>`<g transform="translate(${78+47.5*i} 131)"><path d="M0 64V8Q19-7
 <path d="M73 416H550" stroke="#efc88c" stroke-width="3"/>
 ${['Horse cars','Cable cars','Electric cars'].map((s,i)=>`<circle cx="${80+230*i}" cy="416" r="9" fill="#8c2850" stroke="#f6cb87" stroke-width="3"/><text x="${80+230*i}" y="453" font-size="24" fill="#fcf6e6">${s}</text><text x="${80+230*i}" y="483" font-size="21" fill="#fcf6e6">${i===2?"from":"to"} Alameda</text><text x="${80+230*i}" y="391" font-size="21">${['1878','1888','1889'][i]}</text>`).join('')}
 </g></svg>`;
+});
