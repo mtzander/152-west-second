@@ -169,7 +169,7 @@ function elevation(){
   const stained=r(726,617,54,76,'url(#glass)')+`<path d="M744 617v76M762 617v76M726 636h54M726 655h54M726 674h54" stroke="#d9ceb6" stroke-width="2"/>`;
   return `<svg viewBox="345 25 590 740" role="img" aria-label="Front elevation of the two-story house with two gables, a porch and a balcony">
   <defs>${scales('scalesPale','#c9c3c4','#b0aaab')+scales('scalesGray','#9a9792','#827f7b')+scales('scalesDark','#84928f','#6f7d7b')}
-  <clipPath id="mainGable"><path d="M529 0H940V420H238L529 129Z"/></clipPath>
+  <clipPath id="mainGable"><path d="M529 0H940V420H277L529 129Z"/></clipPath>
   <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#4a535a"/><stop offset="1" stop-color="#25292f"/></linearGradient>
   <linearGradient id="round"><stop stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#26232b" stop-opacity=".28"/></linearGradient>
   <linearGradient id="underPorch" x2="0" y2="1"><stop stop-color="#26232b" stop-opacity=".3"/><stop offset=".25" stop-color="#26232b" stop-opacity=".12"/><stop offset="1" stop-color="#26232b" stop-opacity=".1"/></linearGradient>
@@ -183,7 +183,7 @@ function elevation(){
   ${course(386,450,276,10)+course(386,503,264,7)+course(386,640,504,10)+course(386,680,504,4)}
   ${r(884,300,6,460,'#26232b','opacity=".08"')}
   <g clip-path="url(#mainGable)">${gable(627,38,1,308,188,116)}</g>
-  ${gable(529,129,1,308,232)}
+  ${gable(529,129,1.155,308,232)}
   ${shade(386,308,504,7,.14)+r(672,308,5,144,'#26232b','opacity=".1"')}
   ${pair(486,308,86,142,0)+shade(486,308,86,4,.18)+sill(480,449,98,10)}
   ${r(715,310,60,156,trim)+r(721,316,48,12,'url(#glass)')+r(721,331,48,135,'#dedcd3')+r(727,337,36,84,'url(#glass)')}
