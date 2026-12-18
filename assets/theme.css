@@ -23,6 +23,7 @@ body:has(.front.active,.sewing.active) {background:#461e35}
 .front h1 em {font:152px/1.21 BakerNumerals,Georgia,serif;display:flex;justify-content:center;align-items:center;gap:24px;letter-spacing:0}
 .front h1 em:before,.front h1 em:after {content:"";height:4px;border-block:1px solid;width:82px}
 .front p {font:30px/1.32 var(--serif);text-align:center;max-width:615px;margin-inline:auto;text-wrap:balance}
+.front p.est {font:600 29px/1 Cormorant,serif;text-transform:uppercase;letter-spacing:.32em;padding-left:.32em;color:var(--brick)}
 .front p.introNote {grid-column:1/-1;margin-top:-4px;font:19px/1.45 var(--sans);color:var(--muted);max-width:none}
 .front .finding {font:italic 600 29px/1.18 Cormorant,serif;max-width:510px}
 .front .house .garden {max-height:none}
