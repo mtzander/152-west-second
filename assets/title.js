@@ -37,7 +37,7 @@ const instruments=[
   ['deed','Warranty deed · $950,000','2022099204  ·  joint tenancy']
 ];
 const descriptions={
-  0:['Homeland recognized in 1851'],1:['Treaty of Fort Wise','Assigned the land warrant'],
+  0:['Homeland recognized in 1851'],1:['Treaty of Fort Wise','Warrant assigned by 1864'],
   2:['Printer and publisher'],3:['Broadway Terrace · Block 14'],
   4:['Mortgagor','Co-signer'],5:['Lots 1, 2 and part of 3'],
   6:['Co-owner','Carpenter and builder'],7:['Nos. 156 and 152'],
@@ -47,10 +47,10 @@ const descriptions={
   15:['Investment company'],16:['Owner in Unit 1','Managed the apartments'],
   17:['Signed the 1942 deed','On mortgage'],
   18:['Joint tenant','Joint tenant'],19:['Unit 1 in 1950','Unit 2 in 1950'],
-  20:['Unit 1','Unit 1','Unit 2','Unit 2'],21:['Joint tenant','Joint tenant'],
+  20:['Joint tenant','Joint tenant','Joint tenant','Joint tenant'],21:['Joint tenant','Joint tenant'],
   22:['Sole owner'],23:['Rental property'],24:['Joint tenant','Joint tenant'],
   25:['Sole owner'],26:['Formerly Manufacturers Hanover'],27:['Owner and resident'],
-  28:['Burke Rental Project','Burke Rental Project'],29:['Buyer','Buyer'],
+  28:['Buyer','Buyer'],29:['Buyer','Buyer'],
   30:['Continuing owner','New co-owner'],31:['Joint tenant','Joint tenant']
 };
 // Columns are deliberately separate. A loan's end can be several rows later.
@@ -174,7 +174,7 @@ function drawGraph(target,start,end,onPick){
 const notes=[
   ['Homeland','The 1851 treaty recognized this territory as Cheyenne and Arapaho homeland.','fort-laramie-1851'],
   ['Fort Wise treaty','A group of Cheyenne and Arapaho leaders signed the treaty. The United States claimed the land beneath the future house. Pineda separately assigned Dailey the right to locate a warrant for 160 acres.','fort-wise-1861 nps-sand-overview patent-1865'],
-  ['Federal patent','Dailey used Pedro Pineda’s warrant to claim 160 acres in 1864. In 1865 the government gave him ownership of the four parcels.','tract-book'],
+  ['Federal patent','Dailey used Pedro Pineda’s warrant to claim 160 acres in 1864. In 1865 the government gave him title to the 160 acres.','tract-book'],
   ['Subdivision plat','Dailey filed a map of Broadway Terrace with the county. It divided the northern 80 acres of his grant into streets, blocks and lots.','robinson-1887'],
   ['Trust deed','Helen and John Dailey both signed an 1876 trust deed on the land. It was released in 1882.'],
   ['Warranty deed','John alone conveyed Lots 1 and 2 and the north 44 feet of Lot 3. Dan Pike paid him $7,000.','news-1889-02-21'],
@@ -195,10 +195,10 @@ const notes=[
   ['Joint tenancy','The two couples became joint tenants, a form of shared ownership. If one died, the survivors would inherit that person’s share automatically.','census-1950 news-1948-11-10'],
   ['Joint tenancy','All four grantors conveyed the property to Leonard and Ruth Whitten as joint tenants.'],
   ['Quitclaim','Leonard conveyed his interest to Ruth. She held the property alone until 1977.','wd-1977'],
-  ['Warranty deed','Ruth sold to the collective for $18,000. Leonard later signed a separate deed to clear any claim he might still have before the next sale. The Whittens lent the group $16,000.','dot-1977-whitten wd-1979-leonard-whitten'],
+  ['Warranty deed','Ruth sold to the collective for $18,000. The Whittens lent the group $16,000. Just before the 1979 sale, Leonard also signed his own deed to the collective.','dot-1977-whitten wd-1979-leonard-whitten'],
   ['Joint tenancy','Judy Wells and Karen Cravens borrowed $39,900 from First Federal to buy the house from Womanswork for $49,900.','wd-1979-leonard-whitten dot-1979-firstfed'],
   ['Quitclaim','Cravens conveyed her interest to Wells. The 1984 filing corrected the acknowledgment on this same deed. That morning Wells borrowed $38,200 from Manufacturers Hanover.','index-wells dot-1984'],
-  ['Public trustee’s deed','First Federal foreclosed on Wells and Cravens’s 1979 loan. Wells’s second lender, now called American General, paid $40,277.05 to take First Federal’s place as the buyer. The public trustee gave American General the deed.','redemption-1989 cert-1989 swd-1989 ned-1989 dot-1984'],
+  ['Public trustee’s deed','First Federal foreclosed on Wells and Cravens’s 1979 loan. Wells’s 1984 lender, now called American General, paid $40,277.05 to take First Federal’s place as the buyer. The public trustee gave American General the deed.','redemption-1989 cert-1989 swd-1989 ned-1989 dot-1984'],
   ['Special warranty deed','American General conveyed the property to Randall Wigman for $53,000. His estate later handled the sale.','prd-2002'],
   ['Estate deed','Frances Moreno, personal representative of Wigman’s estate, conveyed the house for $150,000. The Burkes’ rental project later received historic tax credit approval.','letters-2002-wigman htc-2006'],
   ['Special warranty deed','The Burkes sold to the Gansers for $445,000.'],
