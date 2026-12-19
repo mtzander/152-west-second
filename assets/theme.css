@@ -444,6 +444,8 @@ body.night .titleGuide .cta:hover {background:#f6deb0;color:#202c26}
 #lakeMap .streetLabels {z-index:1}
 #lakeMap .marker {z-index:2;font-size:15px;padding:4px 9px;outline:2px solid var(--paper)}
 .archer figcaption {margin-top:17px;font-size:17px}
-.oil .voice h2 {font-size:64px;margin-bottom:26px}
-.oil .voice p {font-size:27px;max-width:1120px;margin-top:14px}
-.oil .voice .link {margin-top:22px}
+.oil .pair {grid-template-columns:1.08fr 1fr;gap:56px}
+.oil h2 {font-size:62px;margin-bottom:20px}
+.oil p {font-size:26px}
+.oil .scan img {height:auto}
+.oil .link {margin-top:20px}
