@@ -243,7 +243,7 @@ function titlePrices(i){
   return [...amounts.values()];
 }
 function openHistory(index=0){
-  openPanel('Who owned 152 West Second Avenue?',true);
+  openPanel('Chain of title',true);
   panel.innerHTML=`<div class="ledgerView">
     <div class="scrollgraph" tabindex="0" aria-label="Chain of title">
       <div class="chainChart"></div>
