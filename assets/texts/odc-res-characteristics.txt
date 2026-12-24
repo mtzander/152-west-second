@@ -1,0 +1,10 @@
+152 West Second Avenue
+Denver residential property record
+
+Residential units     1
+Above ground     1,975 square feet
+Basement     358 square feet
+Remodel year     2017
+
+Parcel     0510234030000
+BROADWAY TERRACE B14 E 30FT W 65FT N 144FT L1 TO 3

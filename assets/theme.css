@@ -1,0 +1,498 @@
+/* Theme for 152 West Second Avenue. Loads after engine/runtime/deck.css. */
+/* The twin gables, porch trim and scalloped shingles at 152. */
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2');font-style:italic;font-weight:600;font-display:swap}
+@font-face{font-family:Rye;src:url(fonts/rye-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:BakerNumerals;src:url(fonts/baker-numerals.woff2) format('woff2');font-display:swap}
+h1,h2,.permit h3,.deals h3 {font-family:Cormorant,Georgia,serif;font-weight:600;letter-spacing:-.025em}
+h2{font-size:64px}
+header {position:relative;border-bottom:3px double var(--rule)}
+header b,header span {font:600 19px Cormorant,Georgia,serif;letter-spacing:2px}
+header svg {width:106px;position:absolute;left:50%;top:-10px;transform:translateX(-50%);color:var(--brick)}
+section:has(>footer:empty) {grid-template-rows:49px minmax(0,1fr)}
+footer:empty {display:none}
+footer {font-size:17px}
+section:not(.dark):before {content:"";position:absolute;inset:0 -1980px auto;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath fill='%2382978a' d='M2 0a9 9 0 0 0 18 0Z'/%3E%3C/svg%3E") repeat-x;border-top:4px solid #8c2850}
+@media print{section:not(.dark):before {inset:0 0 auto}}
+nav {background:#312633;color:#fff9ee;--muted:#e1e7d8;--brick:#f3cb8a;--rule:#47333b}
+.front,.sewing,.plum {--paper:#461e35;--muted:#e9dcca;--rule:#a37577;--brick:#efce96}
+body:has(.front.active,.sewing.active,.plum.active) {background:#461e35}
+.front:before {content:"";pointer-events:none;position:absolute;inset:17px 23px;border:4px double #cca780}
+.front header {border-bottom:1px solid #af846b}
+.front .opening {grid-template-columns:1.08fr 1fr;gap:30px}
+.front h1 {font-size:70px;letter-spacing:-2px;line-height:1;text-align:center;margin:0 0 36px}
+.front h1 em {font:152px/1.21 BakerNumerals,Georgia,serif;display:flex;justify-content:center;align-items:center;gap:24px;letter-spacing:0}
+.front h1 em:before,.front h1 em:after {content:"";height:4px;border-block:1px solid;width:82px}
+.front p {font:30px/1.32 var(--serif);text-align:center;max-width:615px;margin-inline:auto;text-wrap:balance}
+.front p.est {font:600 29px/1 Cormorant,serif;text-transform:uppercase;letter-spacing:.32em;padding-left:.32em;color:var(--brick)}
+.front .finding {font:italic 600 29px/1.18 Cormorant,serif;max-width:510px}
+.front .house .garden {max-height:none}
+.front .house img {background:#faf8ef}
+.prairie .voice {position:static;align-self:start;padding:77px 0 0 56px}
+.prairie .voice h2 {font-size:65px;margin:0 0 22px;font-style:normal}
+.prairie blockquote {font:italic 600 52px/1.04 Cormorant,Georgia,serif;margin-bottom:20px}
+.address .pair {grid-template-columns:1fr 1.16fr}
+.address #strip svg {max-height:408px}
+.sewing .voice .finding {font:italic 600 35px/1.1 Cormorant,Georgia,serif}
+.prairie p {max-width:960px;font-size:30px}
+.prairie header,.prairie .voice>:not(#prairie),.sewing .book {position:relative;z-index:1}
+#prairie,.sewing>svg {pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.sewing .voice h2 {font-size:58px;margin:0 0 25px}
+.sewing .voice p {font-size:27px}
+.sewing figcaption {font-size:16px}
+.sewing .book {gap:72px}
+
+.permit {background:#edf0e5;padding:30px 28px;border:5px double #647367;outline:1px solid #647367;outline-offset:5px}
+.window .layer img {max-width:none}
+.window .layer {background:#dfdacc}
+
+
+/* A common street grid for the original sheets and the redrawn plans. */
+.window {touch-action:none;cursor:ew-resize;user-select:none}
+.window .layer img {max-height:none;max-width:none;object-fit:fill}
+.window .marker {z-index:1}
+.window .divider {z-index:2}
+.window .divider {pointer-events:auto;outline-offset:3px}
+.window .divider:focus-visible span {outline:4px solid var(--brick)}
+.mapView {margin-top:26px}
+/* The map column is sized for the wider view; a narrower map sits centered in it. */
+.compare .mapFrame {display:flex;justify-content:center;aspect-ratio:var(--ratio);touch-action:none;cursor:ew-resize;user-select:none}
+.compare .window {width:calc(100% * var(--fit,1));height:100%}
+/* On a slide the map takes the full 646px between header and footer, with the scale on the map. */
+.swipe .compare {gap:40px}
+.swipe .mapCanvas {position:relative;width:calc(646px * var(--ratio))}
+.swipe .distance,.beforeAfter .distance {position:absolute;bottom:12px;right:calc((1 - var(--fit,1)) * 50% + 12px);margin:0;padding:5px 9px 6px;box-sizing:content-box;background:#fffdf6e6;color:#2b2622;box-shadow:0 1px 4px #0003}
+/* A fixed before/after pair in a slide's figure. */
+.beforeAfter {position:relative}
+.beforeAfter .mapFrame {touch-action:none;cursor:ew-resize;user-select:none}
+.beforeAfter .window {outline:1px solid var(--rule)}
+.mapMark {position:absolute;z-index:1;pointer-events:none;border:3px solid #c2410c;box-shadow:0 0 0 1px #fffdf6cc,inset 0 0 0 1px #fffdf6cc}
+.mapMark span {position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;font:600 14px/1 var(--sans);padding:4px 7px 5px;background:#fffdf6eb;color:#2b2622;box-shadow:0 1px 4px #0003}
+/* Slides built around one neighborhood before/after map. */
+.mapPair .pair {grid-template-columns:1fr 560px;gap:56px}
+.mapView b {display:block;margin-bottom:8px;font-size:14px;letter-spacing:1.7px}
+@media(max-width:1000px){#panel .tools button{font-size:14px;padding:8px}}
+
+/* The same gable, painted trim and warm paper as the slides. */
+.ledgerView {display:grid;grid-template-columns: minmax(0,1fr) clamp(320px,32vw,510px);height:100%;width:100%;overflow:hidden}
+.scrollgraph,.docket {overflow:auto;overscroll-behavior:contain}
+.docket {border-left:3px double var(--rule);padding:0 2.25vw 44px;background:#f2f0e4}
+.pages button:disabled {opacity:.38}
+.details>svg {width:94px;color:var(--brick)}
+.details h3 {font:600 clamp(29px,2.6vw,45px)/1 Cormorant,Georgia,serif;margin:12px 0 18px}
+.docket .details p {font:21px/1.38 var(--serif)}
+.docket .details b {margin:20px 0 9px}
+.locator {font:15px/1.5 var(--sans);color:var(--muted);margin:14px 0}
+.finance {text-align:left;border-top:1px solid var(--rule);width:100%;font:600 16px/1.35 var(--sans);padding:11px 0}
+.finance span {display:block;font:15px/1.4 var(--sans);color:var(--muted)}
+.finance:hover,.filing:hover,.refrow:hover {color:var(--brick);text-decoration:underline}
+.lineage {position:relative;width:100%;max-width:1050px;margin:0 auto;padding:24px 3.5% 75px}
+.lineage>svg {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.lineage .parties,.lineage .filings {display:flex;justify-content:center;align-items:stretch;gap:2%;position:relative}
+.lineage .parties {margin-top:37px}
+.lineage .parties+.filings {margin-top:44px}
+.lineage .filings {gap:48px}
+.filing {font:600 clamp(13px,1vw,17px)/1.3 var(--sans);color:var(--brick);padding:7px 12px;border-block:1px solid #c4ac97;background:#f3eedf}
+.holder {padding:12px 8px 14px;background:#f5f2e8;border:1px solid var(--rule);border-top:4px solid #507161;flex:1 1 0;max-width:445px}
+.holder span {display:block;font:600 clamp(19px,1.65vw,29px)/1.04 Cormorant,Georgia,serif;text-wrap:balance}
+.holder small {display:block;letter-spacing:.25px;text-transform:none;font:14px/1.23 var(--sans);color:var(--muted);margin-top:7px}
+.holder.collateral {border-top-color:var(--brick);background:#f6ede7}
+.lineage .holder:is(:hover,[aria-pressed=true]) {background:#34483f;color:var(--paper);border-top-color:#d39b66}
+.holder:is(:hover,[aria-pressed=true]) small {color:#f4ddac}
+.chainKey {display:flex;justify-content:center;flex-wrap:wrap;gap:10px 30px;font:15px/1.2 var(--sans);color:var(--muted);margin-bottom:20px}
+.chainKey span {display:flex;align-items:center;gap:9px}
+.chainKey svg {width:34px;height:10px;stroke:#416554;stroke-width:1.7}
+.chainKey .related svg {stroke:#913155;stroke-dasharray:4 3}
+.chainKey i {width:24px;height:14px;box-sizing:border-box;border:1px solid var(--rule);border-top:4px solid var(--brick);background:#f6ede7}
+.filing.aside {border-block:1px dashed #913155;background:#f6ede7}
+.lineage .during {display:flex;flex-direction:column;justify-content:center;gap:8px;flex:0 1 240px}
+.lineage .parties:has(>.inline) {gap:30px}
+.lineage .parties>.filing.inline {flex:0 1 180px;align-self:center;text-align:center}
+/* A row with a record between its owners and notes beside them keeps the notes narrow. */
+.lineage .parties:has(>.inline)>.during {flex-basis:160px}
+.lineage .parties:has(>.inline):has(>.during)>.filing.inline {flex-basis:150px}
+/* New owners sit below the deed that brings them in; the owners who signed stay level with the deed. */
+.lineage .joins {align-items:flex-start}
+.lineage .joining {display:flex;flex-direction:column;align-items:center;gap:44px;flex:0 1 auto}
+.lineage .joining>div {display:flex;gap:20px}
+.lineage .joining .holder {min-width:210px}
+.lineage .joins>.holder {align-self:flex-start}
+.lineage .joining>.filing {margin-top:34px;text-align:center}
+.lineage .joins+.filings,.titleHistory .lineage .joins+.filings {margin-top:90px}
+.filing.note {font-size:14px;text-align:left;border-block:1px dashed #c4ac97;background:transparent}
+.lineage .beside {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:48px}
+.lineage .beside>:first-child {grid-column:2}
+.lineage .beside .aside {grid-column:3;justify-self:start}
+.lineage .auction {display:grid;grid-template-columns:1fr 1fr;gap:40px 8%}
+.lineage .auction .filing:last-child {grid-column:1}
+.pages {display:flex;gap:22px;justify-content:center;align-items:center;font:15px var(--sans);padding:15px 0}
+.pages:empty {display:none}
+.pages button {color:var(--brick);font-weight:600}
+.canvas>span {position:absolute;inset:48% auto auto 42%;font:16px var(--sans)}
+#reader.single[open] {height:max-content;min-height:0;max-height:85vh;width:min(780px,87vw)}
+#reader.single .readbody {display:flex;overflow:auto}
+#reader.single .annotation {width:100%;padding:32px 40px;border:0}
+#reader.single .citation {font-size:24px}
+#reader.single .repro,.other:empty {display:none}
+.transit figcaption {color:var(--muted)}
+
+
+/* Plates and excerpts */
+section .scan {width:fit-content;max-width:100%}
+section .scan, .lotMat, :is(#strip,#plat,#acre)>svg {
+  background:#fffdf6;border:1px solid #7e9082;padding:6px;box-shadow:0 3px 8px #34263518}
+section .scan img {height:auto;width:auto;max-height:495px;max-width:100%}
+section .scan:after {
+  content:"";opacity:1;top:6px;right:6px;width:32px;height:32px;
+  background:#302834e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M10 7v6M7 10h6'/%3E%3C/svg%3E") center no-repeat;
+}
+section .scan:is(:hover,:focus-visible):after {background-color:#8c2850}
+/* Leave the ends of lines legible on short newspaper and directory clippings. */
+:is(.ads,.listings,.roomOffers,.stripclip,.bulletin,.press,.fieldBook) .scan {padding-right:44px;min-height:46px}
+section :is(.ads,.dispatch,.stripclip) .scan img {width:100%;height:auto}
+.permit dl {align-items:stretch}
+.permit :is(dt,dd) {display:flex;align-items:center;line-height:1.2;min-height:60px;padding:10px 0}
+.permit dd {justify-content:flex-end}
+.permit h3 {font-size:52px}
+.silver .pair {grid-template-columns:1.25fr 1fr;gap:86px}
+.silver p {font-size:28px}
+.growth {padding:42px 22px;border-block:4px double var(--brick)}
+.growth dl {display:grid;grid-template-columns:auto auto;margin:20px 0}
+.growth :is(dt,dd) {border:none;padding:12px 0 0}
+.growth dt {font:600 30px Cormorant,serif}
+.growth dd {font:600 62px Cormorant,serif}
+.growth dd:after {content:"";display:block;height:10px;margin:4px 0 16px;background:var(--brick)}
+.growth dd:first-of-type:after {width:33.4%}
+.growth dd {display:contents}
+.growth dd:after {grid-column:1/-1}
+.playbill {text-align:center;border:5px double #8c2850;padding:38px 42px;background:#f6efdf;outline:1px solid var(--rule);outline-offset:7px}
+.playbill b {font:600 40px Cormorant,serif;letter-spacing:-1px;text-transform:none}
+.playbill small {margin:4px 0 0}
+.playbill small:after {content:"✦";display:block;color:var(--brick);font-size:24px;margin:12px 0}
+.playbill blockquote {font:italic 34px/1.23 var(--serif)}
+.playbill .link {margin:24px auto 0}
+
+/* Geographic plates */
+.sheet,#territory,#plat {display:block;position:relative}
+.lotDetail svg,.foothills {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.silver>.pair {position:relative}
+.homeland .pair {grid-template-columns:1fr 1.08fr;gap:44px}
+.homeland h2 {font-size:57px;margin-bottom:20px}
+.homeland p {font-size:26px;line-height:1.27}
+.homeland p+p {margin-top:16px}
+#territory,#plat {box-shadow:0 0 0 6px #fffdf6,0 0 0 7px #7e9082,0 3px 12px #34263518}
+#territory svg {width:100%;display:block}
+#plat {width:262px;margin:auto}
+#plat img {width:100%;display:block}
+#plat .marker {font-size:13px;padding:3px 7px}
+#plat+figcaption,#territory+figcaption {margin-top:21px}
+section:has(#plat) .pair {grid-template-columns:1.24fr 1fr;gap:36px}
+section:has(#plat) p {max-width:650px}
+section:has([data-scan="nrhp-baker"]) .scan img {max-height:541px}
+.borders .annals p {font-size:25px}
+.obit {font:italic 28px/1.25 var(--serif);color:var(--brick);padding-left:20px;margin-top:24px;border-left:3px double var(--rule)}
+section:has(.obit) p {font-size:27px}
+.prices {padding:38px 44px;border-block:4px double var(--ink)}
+.prices small {margin-top:30px}
+.prices strong {display:block;font:600 65px Cormorant,Georgia,serif}
+.prices strong:after {content:"";display:block;height:16px;background:#466453;margin-top:5px}
+.prices div+div strong:after {width:35%;background:var(--brick)}
+.lawlor>p {max-width:1180px;margin-bottom:31px}
+
+.canvas:has(.registered) {container-type:size}
+.canvas .registered {margin:auto;position:relative;flex:none;aspect-ratio:var(--aspect,1);width:min(100cqw,calc(100cqh * var(--aspect,1)))}
+.canvas .registered img {position:absolute;inset:0}
+.prairie #prairie {clip-path:inset(0 0 74px)}
+
+.oldStreets table {width:100%;text-align:left;border-spacing:0;border-bottom:3px double var(--rule);font-size:28px}
+.oldStreets caption,.listings>b {font:600 43px Cormorant,Georgia,serif;letter-spacing:-1px;text-transform:none;color:var(--brick)}
+.oldStreets caption {padding-bottom:25px}
+.oldStreets th {background:#34483f;color:#fff8e9;font:600 16px var(--sans);letter-spacing:2px;text-transform:uppercase}
+.oldStreets th,.oldStreets td {padding:17px 13px}
+.oldStreets td {border-top:1px solid var(--rule)}
+.oldStreets figcaption {line-height:1.5}
+.listings {padding:24px 42px 25px;border-block:4px double var(--rule);background:#f4efdf}
+.listings small {margin:25px 0 8px}
+.listings .scan,.listings .scan img {width:100%}
+.listings p {font:20px/1.35 var(--sans);color:var(--muted);margin-top:22px}
+.sewing .scan {outline:2px dashed #ebc99e;outline-offset:8px}
+.sewing .scan:focus-visible {outline:4px solid var(--brick)}
+.sewing .scan img {max-height:395px}
+.sewing figcaption {margin-top:30px;line-height:1.5}
+.sewing .book {padding:0 43px 24px;gap:55px}
+.sewing .voice p {font-size:25px;line-height:1.3}
+section [data-scan="robinson-1887"][data-page="1"] .sheet:after {content:"";position:absolute;left:34.7%;top:64.6%;width:12.7%;height:14.4%;background:#92224e22;box-shadow:inset 0 0 0 2px #92224e}
+.opera {
+  position:absolute;left:-116px;top:109px;width:1210px;height:620px;pointer-events:none;
+  color:#633b35;opacity:.15;
+  mask-image:linear-gradient(to right,transparent 11%,#0005 27%,#0005 57%,#000 65%,#000 71%,transparent 78%);
+}
+section:has(.theatre) {overflow:hidden}
+.cableLine {position:absolute;left:78px;right:78px;bottom:22px;height:84px;pointer-events:none;color:#efc88c;border-bottom:2px solid #efc88c55}
+.cableLine::after {content:"";position:absolute;left:0;right:0;bottom:-8px;border-bottom:2px solid #efc88c55}
+.cableCar {position:absolute;right:0;bottom:0;height:84px;width:auto;opacity:.7}
+.cableCar :is(path,circle) {vector-effect:non-scaling-stroke;stroke-width:1.5px}
+section.transit {overflow:hidden}
+.transit .pair {position:relative}
+.theatre {position:relative;grid-template-columns:1.1fr 1fr;gap:98px}
+.theatre h2 {max-width:530px;font-size:73px}
+.theatre p {font-size:30px}
+.theatre .playbill {background:#f6efdfed}
+.kiss .opera {color:#efce96;opacity:.13}
+.kiss .playbill {background:#0000;border-color:#efce96}
+.grazing .pair {grid-template-columns:1.12fr 1fr;gap:60px}
+.grazing p,.investor p {font-size:27px}
+.fieldBook .scan,.fieldBook .scan img {width:100%}
+.founding .pair {grid-template-columns:1fr 650px;gap:50px}
+.founding h2 {font-size:60px;margin-bottom:22px}
+.founding p {font-size:26px;line-height:1.34}
+.founding .scan,.founding .scan img {width:100%;max-height:none}
+.founding figcaption {max-width:610px;margin-inline:auto}
+.founding figcaption,.investor figcaption {line-height:1.36}
+.fieldBook {border-block:4px double #8b977c;text-align:center;padding:33px 21px;background:#f4f0df}
+.fieldBook b {display:block;margin-bottom:26px}
+.fieldBook blockquote {margin:27px auto 0;font:italic 600 32px/1.23 Cormorant,Georgia,serif}
+.fieldBook .scan img {mix-blend-mode:multiply}
+.railway .pair {grid-template-columns:1fr 1.31fr;gap:46px}
+.railway h2 {font-size:59px;margin-bottom:22px}
+.railway p {font-size:26px}
+#railLinks {box-shadow:0 0 0 6px #fffdf6,0 0 0 7px #7e9082,0 3px 12px #34263518}
+#railLinks img {display:block;width:100%;aspect-ratio:744/456}
+.railway figcaption {margin-top:23px;line-height:1.36}
+.bulletin {text-align:center;padding:30px;border-block:4px double var(--ink);background:#f6f1e4}
+.bulletin strong {font:600 48px/1.1 Cormorant,Georgia,serif;letter-spacing:-1px}
+.bulletin small {border-block:1px solid var(--rule);padding:8px;margin:16px 0 25px}
+.bulletin h3 {margin:0 0 21px;font:bold 26px var(--serif)}
+.bulletin .scan,.bulletin .scan img {width:100%}
+.bulletin figcaption {font-size:19px;text-align:left}
+.investor p {font-size:26px}
+
+.weld .pair {grid-template-columns:1fr 1.08fr;gap:54px}
+.weld h2 {margin-bottom:22px;font-size:60px}
+.weld p {font-size:26px;line-height:1.31}
+.weld blockquote {margin:24px 0 0;border-left:3px solid var(--brick);padding-left:20px;color:var(--brick);font:italic 600 31px/1.13 Cormorant,Georgia,serif}
+.weld cite {display:block;margin-top:12px;font:600 15px/1.28 var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.weld .scan,.weld .scan img {width:100%}
+.weldRoute,.townLabels {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.weldRing {position:absolute;left:calc(57200% / 2300);top:calc(46500% / 1929);width:3.6%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #86264a;box-shadow:0 0 0 1px white;border-radius:50%;pointer-events:none}
+
+/* House details and the changing use of the six lots. */
+.market .pair,.builder .pair,.pay .pair,.division .pair,.alterations .pair {gap:58px}
+.alterations .pair {grid-template-columns:1.14fr 1fr}
+.foreclosure h2,.market h2,.pay h2,.builder h2,.division h2,.district h2,.alterations h2 {font-size:62px;margin-bottom:22px}
+.foreclosure p,.division p,.builder p,.pay p,.market p,.district p,.alterations p {font-size:27px}
+.address .scan,.address .scan img,.alterations .scan,.alterations .scan img {width:100%}
+:is(.address,.alterations) figure:not([hidden]) {display:grid;grid-template-rows:448px auto;align-items:center}
+.market .pair {grid-template-columns:1.14fr 1fr}
+.market h2 {font-style:italic;color:#f0ce90;font-size:76px}
+#cuts {margin:0 auto 12px}
+#divisionPlan svg {display:block;width:550px;margin:auto}
+.press,.salary {border-block:4px double var(--rule);padding:35px 20px;text-align:center}
+.press b {font:600 44px Cormorant,Georgia,serif;letter-spacing:0;text-transform:none;display:block;margin-bottom:24px}
+.press blockquote {font:italic 28px/1.32 var(--serif);margin:28px 0}
+.press .scan,.press .scan img {width:100%}
+.salary b {display:block}
+.salary strong {display:block;font:600 83px/1.05 Cormorant,Georgia,serif}
+.salary figcaption {margin-top:21px}
+.paybars {display:flex;gap:7px;margin:26px 0 32px}
+.paybars i {flex:1;height:40px;border:2px solid #f0ce90;background:repeating-linear-gradient(-45deg,#f0ce9033 0 3px,transparent 3px 7px)}
+.paybars i:first-child {flex:2;background:#f0ce90}
+.uses h2 {font-size:65px;margin:0 0 37px}
+.occupancy {display:grid;grid-template-columns:repeat(3,1fr);gap:30px 38px}
+.occupancy>div {border-top:3px double var(--rule);padding:18px 0 6px}
+.occupancy strong {display:block;font:600 48px/1.12 Cormorant,Georgia,serif;margin:10px 0}
+.occupancy p {font-size:25px}
+.docket .details .link {text-align:left;font-size:18px}
+
+/* Records and streets surrounding the rental years */
+.resale h2,.station h2,.broadway h2,.corridor h2,.rooms h2 {font-size:62px;margin-bottom:25px}
+.resale p,.broadway p,.station p,.district p,.vacant p,.lawlor>div>p,.theatre p {font-size:27px}
+.corridor .inset {align-self:center}
+.corridor .inset figure {float:right;width:60%;margin:4px 0 14px 44px}
+.corridor .scan img {height:auto}
+.tenure .pair {grid-template-columns:1.1fr 1fr}
+.tenure .shares {padding-block:14px}
+.roomsRent .ads {padding-top:16px}
+.roomsRent .ads>div {padding-block:11px}
+.theatre h2 {font-size:65px;margin-bottom:24px}
+.resale .scan img {max-height:475px}
+.station .pair,.broadway .pair {grid-template-columns:1.1fr 1fr;gap:85px}
+.marquee {text-align:center;position:relative;border:4px double var(--brick);padding:37px 38px;outline:1px solid var(--brick);outline-offset:7px}
+.marquee h3 {font:600 46px/1.1 Cormorant,Georgia,serif;letter-spacing:-.02em;margin:15px 0}
+.marquee p {font-size:24px;margin:20px 0 0}
+.marquee {padding:30px 40px}
+.marquee strong {display:block;color:var(--brick);font:600 78px/1.08 Cormorant,Georgia,serif;letter-spacing:10px;margin:20px 0 14px;padding:12px 0 9px;border-block:4px double}
+.marquee h3 {font-size:36px;margin:17px 0 5px;font-style:italic}
+.marquee h3+p {margin:0}
+.marquee p+p {border-top:1px solid var(--rule);padding-top:20px}
+.rooms .pair {grid-template-columns:1fr 1.3fr;gap:64px}
+.roomOffers {display:grid;gap:30px}
+.roomOffers article {border-top:3px double var(--rule);padding-top:16px}
+.roomOffers b {display:block;margin-bottom:12px}
+.roomOffers .scan,.roomOffers .scan img {width:100%;height:auto}
+.roomNote {font-size:27px}
+.householdOutline {position:absolute;left:8%;top:23.45%;width:84.8%;height:8.15%;box-shadow:0 0 0 2px #92224e,0 0 0 3px #fff9ec;pointer-events:none}
+.sourceJumps {display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:14px var(--sans);color:var(--muted);padding:0 0 14px;border-bottom:1px solid var(--rule)}
+#panel .source:has(+.sourceJumps) {border:0;padding-bottom:9px}
+.sourceJumps button {font-weight:bold;color:var(--brick);border:1px solid var(--rule);padding:4px 7px}
+.sourceJumps button:hover,.sourceJumps button:focus-visible {background:var(--brick);color:var(--paper)}
+#panel .filter input {min-width:0}
+#panel .filter select {max-width:30%}
+
+
+/* Denver housing tables and the West Second photographs */
+.rent div:first-child strong:after {width:82.38%}
+.rent div+div strong:after {width:100%}
+.rent div+div {margin-top:32px}
+.rent p {font-size:24px;margin-top:8px}
+.shares,.housing {padding:28px 18px;border-block:4px double var(--rule)}
+.shares h3 {font-size:38px}
+.keys {display:flex;gap:28px;margin:16px 0 20px;font:20px var(--sans)}
+.keys span:before {content:"";display:inline-block;width:18px;height:14px;margin-right:8px;background:#426451}
+.keys span+span:before {background:var(--brick)}
+.share {display:grid;grid-template-columns:122px 1fr;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.share>div {box-shadow:inset 1px 0 var(--rule),inset -1px 0 var(--rule)}
+.share>div>div {background:#426451;color:white;width:var(--share);text-align:right;padding:4px 10px;font:19px var(--sans)}
+.share>div>div+div {background:var(--brick);margin-top:4px}
+.shares small {display:block;margin-top:14px;font:16px/1.35 var(--sans);color:var(--muted)}
+.housing table {width:100%;border-collapse:collapse;margin-top:20px;text-align:right;font-variant-numeric:tabular-nums}
+.housing :is(td,th) {font-weight:400;padding:14px 0;border-bottom:1px solid var(--rule)}
+.housing th:first-child {text-align:left}
+.housing tr:last-child td,.housing tbody tr:last-child th {color:var(--brick)}
+.neighbors h2 {font-size:60px;margin-bottom:20px}
+.neighbors .scan img {max-height:332px}
+.neighbors p {margin-top:22px;font-size:26px}
+.review dd {text-align:left;padding-left:24px;font-size:25px;justify-content:flex-start}
+
+/* Baker and the rise from downtown */
+.landform .profileHead {display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.landform h2 {font-size:59px;margin:0}
+.landform .wide>p {font-size:27px;margin:0;min-height:83px}
+.viewSwitch {display:flex;width:fit-content;align-items:center;gap:9px;min-height:53px}
+/* The map comparison toolbar already has a visible View heading. */
+.viewSwitch:not(.tools):before {content:"VIEW";font:700 15px var(--sans);color:var(--brick);letter-spacing:1.7px;margin-right:4px}
+.viewSwitch button {
+  display:flex;align-items:center;justify-content:center;gap:9px;min-width:90px;min-height:47px;
+  font:600 18px var(--sans);padding:11px 16px;color:var(--brick);background:#fffdf6;border:1px solid currentColor;border-radius:3px;
+}
+.viewSwitch svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}
+.viewSwitch button[aria-pressed=true] {background:#34483f;border-color:#34483f;color:#fff9ee}
+.viewSwitch button[aria-pressed=false]:hover {background:#f6e6e4;text-decoration:underline;text-underline-offset:4px}
+.mapExhibit .viewSwitch {margin:0 auto 22px}
+@media print {.viewSwitch {display:none}}
+.captionViews {display:inline-grid}
+.captionViews>span {grid-area:1/1}
+#profile {cursor:crosshair;touch-action:none;user-select:none}
+#profile svg {display:block;width:100%}
+.profileFoot {display:flex;align-items:center;justify-content:flex-end;border-top:1px solid var(--rule);padding:15px 8px 0;color:var(--muted);font:19px var(--sans)}
+#reading {font:600 25px var(--serif);color:var(--brick);font-variant-numeric:tabular-nums}
+.yard h2 {font-size:58px;margin-bottom:14px}
+.yard .scan img {width:986px;max-height:none}
+.yard p {font-size:26px;margin-top:20px}
+.lumber {position:absolute;left:69%;top:40%;transform:translate(-50%,-100%);background:#34483f;color:#fff9ee;font:600 18px var(--sans);padding:6px 10px}
+/* Stem and dot match the 152 marker. */
+.lumber:before {content:"";position:absolute;width:2px;height:21px;top:100%;left:calc(50% - 1px);background:#34483f}
+.lumber:after {content:"";position:absolute;top:calc(100% + 14px);left:calc(50% - 6px);width:8px;height:8px;background:#34483f;border:2px solid white;border-radius:50%}
+:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.roomsRent,.tenure,.transit,.annex,.outskirts) aside {min-height:490px}
+aside>.viewSwitch {margin:0 auto 18px}
+.neighbors .scan img {max-height:290px}
+:is(.homestead,.byers,.hotel,.blood,.transit,.annex,.outskirts) figure:not([hidden]) {display:grid;grid-template-rows:408px auto;align-items:center}
+:is(.homestead,.byers,.hotel,.blood,.address,.alterations,.transit,.annex,.outskirts) figcaption {margin-top:12px}
+:is(.homestead,.byers,.blood,.transit,.annex,.outskirts) .scan img {max-height:400px}
+.buying {font:20px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.buying>span {white-space:nowrap}
+.buying>span:first-child {font-size:17px;font-weight:bold;color:var(--muted)}
+.buying .cite {vertical-align:baseline}
+.buying strong {color:var(--brick)}
+.buying time {color:var(--muted);font-size:.83em;margin-right:5px}
+footer.buying {justify-content:flex-start;gap:30px;border-top:3px double var(--rule)}
+footer.buying>span+span {border-left:1px solid var(--rule);padding-left:28px}
+footer.buying:has(>span:nth-child(5)) {font-size:18px;gap:18px}
+footer.buying:has(>span:nth-child(5))>span+span {padding-left:17px}
+.details .buying {display:grid;gap:5px;margin-top:16px;font-size:17px}
+.acre figcaption {line-height:1.4}
+
+/* Keep narrow newspaper columns legible while scrolling long clippings. */
+.canvas img.newsprint {height:auto;width:auto;max-width:max(1050px,100%);min-width:min(420px,100%)}
+.cornerAd .scan img {max-height:414px}
+.cornerAd blockquote {font:italic 32px/1.13 var(--serif);color:var(--brick);margin:0 0 18px;text-align:center}
+
+/* The printed headline and the narrow display type below it occupy
+   the same column, as in the March 1885 advertisement. */
+.pitch .bulletin {padding:22px 14px 26px}
+.pitch .bulletin b {display:block;font:23px Rye,serif;text-transform:none;letter-spacing:0;color:inherit}
+.pitch .bulletin strong {display:block;border-top:3px double var(--rule);margin:12px 12px 0;padding-top:12px;font:700 48px/1.1 var(--serif)}
+.pitch .bulletin h3 {font-size:30px;margin:14px 0 3px}
+.pitch .bulletin h3:before {content:'';display:block;margin:0 auto 14px;width:78px;border-top:2px solid}
+.pitch .bulletin p {font:23px/1.13 var(--serif)}
+.pitch .bulletin em {display:block;font:600 64px/1.3 Cormorant,serif;white-space:nowrap;width:150%;margin-left:-25%;transform:scaleX(.7)}
+.pitch .bulletin small {margin:19px 10px 0;border-bottom:none;padding:13px 0 0;font-size:19px;letter-spacing:1px}
+.homestead .pair p,.pitch .pair>div>p,.transit .pair p {font-size:26px}
+.homestead figcaption,.pitch figcaption {line-height:1.35}
+
+/* Use the same listing image for the gable detail and the street view. */
+.facade .features em {white-space:nowrap}
+
+/* Deeds in signing order. Bar length uses the unrounded CPI equivalent. */
+.salePrices>div {align-self:center}
+.salePrices h2 {font-size:62px;margin-bottom:11px}
+.salePrices p {font-size:26px}
+.salePrices p+p {margin-top:4px}
+.salePrices table {width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;margin-top:20px;font:23px var(--sans);font-variant-numeric:tabular-nums}
+.salePrices thead th {font:700 16px var(--sans);letter-spacing:1.6px;text-transform:uppercase;padding-bottom:10px;color:var(--muted);border-bottom:2px solid var(--rule)}
+.salePrices th:first-child {width:234px}
+.salePrices tr>:nth-child(2) {text-align:right;width:177px;padding-right:46px}
+.salePrices tbody tr {border-bottom:1px solid #96a48d60;height:37px}
+.salePrices tbody th {font-weight:400;white-space:nowrap}
+.salePrices tbody tr:last-child {border-bottom:0}
+.salePrices tbody td:last-child {padding:0 150px 0 0;border-left:1px solid var(--rule);white-space:nowrap;font-weight:600}
+.priceBar {display:inline-block;height:20px;background:#476958;margin-right:14px;vertical-align:middle}
+.salePrices tbody tr:is(:first-child,:last-child) .priceBar {background:var(--brick)}
+.salePrices .cite {vertical-align:middle}
+.salePrices footer {font-size:16px}
+
+/* Keep the chapter list in view while browsing or searching the slides. */
+dialog:has(.slideIndex) {width:min(94vw,1110px)}
+.slideIndex {display:grid;grid-template-columns:34% 1fr;gap:26px}
+.slideIndex .results,.slideIndex>div:first-child {height:min(640px,65vh);overflow:auto;overscroll-behavior:contain}
+.slideIndex>div:first-child {display:flex;flex-direction:column}
+.chapters {margin-top:12px;display:grid;flex:1;grid-template-rows:repeat(7,1fr)}
+.chapters button {font:600 23px/1.05 Cormorant,serif;text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.chapters button[aria-pressed=true] {background:#34483f;color:#fbf6eb}
+.chapters button span {display:block;font:14px/1.3 var(--sans);margin-top:4px}
+#panel .results .jump {width:100%;grid-template-columns:30px 1fr auto;font-size:21px;padding:12px 6px}
+.results .jump[aria-current] {background:#efe6dc}
+
+.borders .annals p {font-size:25px}
+
+section:has(.obit) p {font-size:27px}
+
+.titleHistory {display:grid;grid-template-columns:minmax(0,1fr) 480px;grid-template-rows:minmax(0,1fr);min-height:0}
+.titleHistory .ledgerView {display:contents}
+.titleHistory .docket {grid-column:2;grid-row:1/-1;padding:24px 30px 44px}
+.titleHistory .details h3 {font-size:36px}
+.titleHistory .details b {font-size:14px;letter-spacing:1.5px}
+.titleHistory .filing {font-size:16px}
+.titleHistory .filing.note {font-size:14px}
+.titleHistory .holder span {font-size:25px}
+.titleHistory .lineage .parties {margin-top:30px}
+.titleHistory .lineage .parties+.filings {margin-top:34px}
+
+.financing .scan img {width:100%;max-height:440px}
+.financing figcaption {line-height:1.4}
+
+.archer .pair {grid-template-columns:560px 1fr;gap:42px}
+.archer h2 {font-size:57px;margin-bottom:18px}
+.archer p {font-size:26px;line-height:1.26}
+.archer p+p {margin-top:16px}
+#lakeMap {position:relative;max-width:648px;margin:auto;aspect-ratio:15/11;background:#f1eddc;outline:1px solid #859078;outline-offset:4px;overflow:hidden}
+#lakeMap img {position:absolute;width:100%;height:100%;left:0;top:0}
+#lakeMap .streetBase {width:98%;top:8.72727%;height:92.72727%;mask-image:linear-gradient(transparent,#000 6%),linear-gradient(to left,transparent,#000 3%);mask-composite:intersect}
+#lakeMap .streetLabels {z-index:1}
+#lakeMap .marker {z-index:2;font-size:15px;padding:4px 9px;outline:2px solid var(--paper)}
+.archer figcaption {margin-top:17px;font-size:17px}
+.oil .pair {grid-template-columns:1.08fr 1fr;gap:56px}
+.oil h2 {font-size:62px;margin-bottom:20px}
+.oil p {font-size:26px}
+.oil .scan img {height:auto}
+.oil .link {margin-top:20px}
